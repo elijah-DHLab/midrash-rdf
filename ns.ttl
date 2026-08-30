@@ -1,0 +1,169 @@
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix mdr: <https://elijah-dhlab.github.io/midrash-rdf/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mdr:Absent a mdr:CoverageStatus ;
+    rdfs:label "Absent"@en,
+        "חוסר"@he ;
+    skos:altLabel "חסר"@he .
+
+mdr:Attested a mdr:AttestationStatus ;
+    rdfs:label "Attested"@en,
+        "מאושש"@he ;
+    rdfs:comment "Asserted on a Hibbur whose existence is directly attested. Every Hibbur in this dataset carries an explicit mdr:attestationStatus: all 159 rows of the source spreadsheet were reviewed, so absence of the property would mean not yet reviewed, never 'attested by default'."@en .
+
+mdr:Hypothetical a mdr:AttestationStatus ;
+    rdfs:label "Hypothetical"@en,
+        "חיבור משוער"@he ;
+    rdfs:comment "Asserted on a Hibbur whose existence is inferred rather than directly attested. Independent of catalog coverage: a hypothetical Hibbur may still hold a Standalone entry in one or more catalogs. Where the source spreadsheet marks a cell '<חיבור משוער>', no IndexEntry is created for that Hibbur-Catalog pair."@en .
+
+mdr:Standalone a mdr:CoverageStatus ;
+    rdfs:label "Standalone"@en,
+        "עצמאי"@he ;
+    skos:altLabel "עצמאי"@he .
+
+mdr:Subsumed a mdr:CoverageStatus ;
+    rdfs:label "Subsumed"@en,
+        "פירוט ו/או הכללה"@he ;
+    rdfs:comment "The short Hebrew form 'כלול' (skos:altLabel) is the display label used in the HTML portal; the source spreadsheet marker is '<פירוט ו/או הכללה>'."@en ;
+    skos:altLabel "כלול"@he .
+
+mdr:aboutRabbinicText a owl:ObjectProperty ;
+    rdfs:label "about rabbinic text"@en,
+        "עוסק בטקסט רבני"@he ;
+    rdfs:comment "Links a Hibbur to a concept in MishnahScheme or TalmudScheme. Distinct from mdr:aboutScripture (Tanakh only)."@en ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range skos:Concept ;
+    rdfs:subPropertyOf bf:subject .
+
+mdr:aboutScripture a owl:ObjectProperty ;
+    rdfs:label "about scripture unit"@en,
+        "עוסק ביחידה מקראית"@he ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range skos:Concept ;
+    rdfs:subPropertyOf bf:subject .
+
+mdr:attestationStatus a owl:ObjectProperty ;
+    rdfs:label "attestation status"@en,
+        "סטטוס אישוש"@he ;
+    rdfs:comment "Stated explicitly on every Hibbur. Absence of this property carries no meaning other than 'not yet reviewed', consistent with the rest of the dataset, where a missing statement never stands for a default value."@en ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range mdr:AttestationStatus .
+
+mdr:contains a owl:ObjectProperty ;
+    rdfs:label "contains"@en,
+        "מכיל את"@he ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range mdr:Hibbur ;
+    rdfs:subPropertyOf bf:hasPart ;
+    owl:inverseOf mdr:containedIn .
+
+mdr:coverageStatus a owl:ObjectProperty ;
+    rdfs:label "coverage status"@en,
+        "סטטוס כיסוי"@he ;
+    rdfs:domain mdr:IndexEntry ;
+    rdfs:range mdr:CoverageStatus .
+
+mdr:hasMazal a owl:ObjectProperty ;
+    rdfs:label "has authority identity record"@en,
+        "יש לו מז\"ל"@he ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range mdr:Mazal .
+
+mdr:inAuthorityFile a owl:ObjectProperty ;
+    rdfs:label "in authority file"@en,
+        "בקובץ סמכות"@he ;
+    rdfs:domain mdr:Mazal ;
+    rdfs:range mdr:AuthorityFile .
+
+mdr:inCatalog a owl:ObjectProperty ;
+    rdfs:label "in catalog"@en,
+        "במאגר"@he ;
+    rdfs:domain mdr:IndexEntry ;
+    rdfs:range mdr:Catalog .
+
+mdr:memberOfFamily a owl:ObjectProperty ;
+    rdfs:label "member of family"@en,
+        "חלק ממשפחת"@he ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range mdr:Mishpacha ;
+    rdfs:subPropertyOf bf:relation ;
+    owl:inverseOf mdr:hasFamilyMember .
+
+mdr:subbedUnder a owl:ObjectProperty ;
+    rdfs:label "subsumed under"@en,
+        "מוכלל תחת"@he ;
+    rdfs:domain mdr:IndexEntry ;
+    rdfs:range mdr:IndexEntry .
+
+mdr:AuthorityFile a owl:Class ;
+    rdfs:label "Authority file"@en,
+        "קובץ סמכות"@he ;
+    rdfs:comment "A national or institutional authority file assigning persistent identifiers to works."@en .
+
+mdr:Catalog a owl:Class ;
+    rdfs:label "Catalog"@en,
+        "מאגר"@he ;
+    rdfs:comment "An external catalog or reference work that indexes midrashic compositions."@en .
+
+mdr:catalogEntryFor a owl:ObjectProperty ;
+    rdfs:label "catalog entry for"@en,
+        "רשומת קטלוג עבור"@he ;
+    rdfs:comment "Inverse of mdr:hasCatalogEntry — links an IndexEntry back to its Hibbur."@en ;
+    rdfs:domain mdr:IndexEntry ;
+    rdfs:range mdr:Hibbur ;
+    owl:inverseOf mdr:hasCatalogEntry .
+
+mdr:containedIn a owl:ObjectProperty ;
+    rdfs:label "contained in"@en,
+        "מוכל ב"@he ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range mdr:Hibbur ;
+    rdfs:subPropertyOf bf:partOf .
+
+mdr:hasCatalogEntry a owl:ObjectProperty ;
+    rdfs:label "has catalog entry"@en,
+        "יש לו רשומת קטלוג"@he ;
+    rdfs:comment "Links a Hibbur to an IndexEntry recording its coverage in a Catalog."@en ;
+    rdfs:domain mdr:Hibbur ;
+    rdfs:range mdr:IndexEntry ;
+    owl:inverseOf mdr:catalogEntryFor .
+
+mdr:hasFamilyMember a owl:ObjectProperty ;
+    rdfs:label "has family member"@en,
+        "יש לו חבר משפחה"@he ;
+    rdfs:domain mdr:Mishpacha ;
+    rdfs:range mdr:Hibbur .
+
+mdr:Mazal a owl:Class ;
+    rdfs:label "Authority identity record"@en,
+        "מז\"ל"@he ;
+    rdfs:comment "External authority identifier for a Hibbur (מז\"ל = מזהה זהות לאומי). Models identity, not catalog coverage."@en .
+
+mdr:Mishpacha a owl:Class ;
+    rdfs:label "Family"@en,
+        "משפחה"@he ;
+    rdfs:comment "A named grouping of related Hibburim. Subclass of bf:Hub."@en ;
+    rdfs:subClassOf bf:Hub .
+
+mdr:AttestationStatus a owl:Class ;
+    rdfs:label "Attestation status"@en,
+        "סטטוס אישוש"@he .
+
+mdr:CoverageStatus a owl:Class ;
+    rdfs:label "Coverage status"@en,
+        "סטטוס כיסוי"@he .
+
+mdr:IndexEntry a owl:Class ;
+    rdfs:label "Index entry"@en,
+        "ערך אינדקס"@he ;
+    rdfs:comment "How one Hibbur is recorded (or confirmed absent) in one Catalog. Implements the W3C n-ary relation pattern. NOT a subclass of bf:Instance."@en .
+
+mdr:Hibbur a owl:Class ;
+    rdfs:label "Composition"@en,
+        "חיבור"@he ;
+    rdfs:comment "A discrete midrashic composition. Subclass of bf:Work."@en ;
+    rdfs:subClassOf bf:Work .
+
