@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite the archived version and its DOI."
+title: "Midrashic Compositions RDF Dataset"
+abstract: >-
+  A BIBFRAME-aligned RDF knowledge graph describing 159 midrashic compositions,
+  their coverage in eight reference catalogs of rabbinic literature, textual-family
+  membership, external authority identifiers, and scriptural and rabbinic subject
+  indexing. Catalog coverage is modelled as a reified n-ary relation, allowing
+  positive, subsumed and negative findings to be asserted explicitly.
+type: dataset
+version: "1.0.0"
+date-released: "TO-BE-COMPLETED"     # YYYY-MM-DD, set on deposit
+
+authors:
+  - family-names: "Kashi"
+    given-names: "Noam"
+    email: "noam.kashi@mail.huji.ac.il"
+    affiliation: "The Hebrew University of Jerusalem"
+    orcid: "https://orcid.org/TO-BE-COMPLETED"
+  # - family-names: "TO-BE-COMPLETED"
+  #   given-names: "TO-BE-COMPLETED"
+  #   affiliation: "TO-BE-COMPLETED"
+  #   orcid: "https://orcid.org/TO-BE-COMPLETED"
+
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.TO-BE-RESERVED"
+    description: "Version 1.0.0"
+
+keywords:
+  - Midrash
+  - Rabbinic literature
+  - Jewish Studies
+  - Digital Humanities
+  - RDF
+  - BIBFRAME
+  - SKOS
+  - Linked Open Data
+  - Knowledge graph
+  - Bibliographic metadata
+
+license: "TO-BE-CHOSEN"              # e.g. CC-BY-4.0 or CC0-1.0
+repository-code: "https://github.com/elijah-DHLab/midrash-rdf"
+url: "https://elijah-dhlab.github.io/midrash-rdf/"

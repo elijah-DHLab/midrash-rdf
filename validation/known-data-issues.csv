@@ -1,0 +1,76 @@
+severity,issue_type,resource,detail
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadotHatalmudYalkut,hasCatalogEntry count=7; expected 8
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_GenesisRabbati,hasCatalogEntry count=7; expected 8
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_MidrashHabeur,hasCatalogEntry count=7; expected 8
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_MidrashJob,hasCatalogEntry count=2; expected 8
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_PerekShirah,hasCatalogEntry count=7; expected 8
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_PesiktaRabbatiSectionsBeginningZehuSheNeEmrahBeRuahHaKodesh,hasCatalogEntry count=7; expected 8
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_SederOlam,hasCatalogEntry count=7; expected 8
+warning,catalog_link_count,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_YelamdenuMidrashim,hasCatalogEntry count=3; expected 8
+error,duplicate_hibbur_identifier,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah,identifier=150:T; resources=https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,duplicate_hibbur_identifier,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah,identifier=150:T; resources=https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,multiple_coverage_status,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_EJ_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Absent | https://elijah-dhlab.github.io/midrash-rdf/ns#Standalone
+error,multiple_coverage_status,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_FB_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Absent | https://elijah-dhlab.github.io/midrash-rdf/ns#Standalone
+error,multiple_coverage_status,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_MRT_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Absent | https://elijah-dhlab.github.io/midrash-rdf/ns#Standalone
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_BL_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_EJ_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_FB_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_MRT_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_Reizel_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_Resp_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_Strack_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+error,reused_index_entry_uri,https://elijah-dhlab.github.io/midrash-rdf/ns#idx_Wiki_150_T,https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_AggadatHanukkah | https://elijah-dhlab.github.io/midrash-rdf/ns#Hibbur_StoryOfHanukkah
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_1.1-5_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_1.1-5_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_EJ_1.1-5_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_1.1-5_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_1.1-5_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_1.1-5_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_1.1-5_2_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_FB_1.1-5_2_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_FB_1.1-5_2_4.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_1.17-21_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_1.17-21_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_EJ_1.17-21_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_1.17-21_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_1.17-21_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_1.17-21_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_2_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_295_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_296_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_296_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_1.21_4_1.1
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_1.21_4_1.1
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_1.21_4_1.1
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_1.21_4_1.1
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_1.21_4_1.1
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_1.21_4_1.3
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_1.21_4_1.3
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_1.21_4_1.3
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_1.21_4_1.3
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_1.21_4_1.3
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_36_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_EJ_36_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_36_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_36_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_36_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_358_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_EJ_358_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_358_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_358_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_358_T
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_3_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_3_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_EJ_3_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_3_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_3_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_FB_3_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_2_1_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_MRT_1.21_8_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Strack_1.21_8_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_EJ_1.21_8_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_1.21_8_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_1.21_8_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Reizel_1.21_8_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Wiki_1.1-5_10_1.0
+warning,unresolved_todo,,TODO: determine mdr:subbedUnder for mdr:idx_Resp_1.1-5_10_1.0
