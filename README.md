@@ -36,9 +36,9 @@ Use the Zenodo DOI when citing. Use this repository when working.
 ├── index.html                        namespace document (served at the namespace URI)
 ├── ns.ttl                            the vocabulary — always current
 ├── rdf/
-│   ├── midrash-rdf-v1.ttl            authoritative graph, 9,224 triples
+│   ├── midrash-rdf-v1.ttl            authoritative graph, 9,563 triples
 │   ├── midrash-ontology-v1.ttl       schema only (TBox), 136 triples
-│   └── midrash-data-v1.ttl           instances only (ABox), 9,088 triples
+│   └── midrash-data-v1.ttl           instances only (ABox), 9,427 triples
 ├── documentation/
 │   └── midrash-rdf-guide-v1.html     technical reference
 ├── validation/
@@ -63,13 +63,13 @@ All three parse cleanly under rdflib and Apache Jena.
 
 ## Dataset summary
 
-- **9,224** RDF triples
+- **9,563** RDF triples
 - **159** compositions (`mdr:Hibbur`) — 157 attested, 2 hypothetical
 - **1,247** catalog entries (`mdr:IndexEntry`) across 8 catalogs —
   430 standalone, 138 subsumed, 682 confirmed absent
 - **85** authority identity records (National Library of Israel)
 - **28** SKOS concepts across 3 schemes (Tanakh, Mishnah, Talmud)
-- **2** textual families (Midrash Rabbah, Tanhuma–Yelamdenu)
+- **23** families (e.g. Midrash Rabbah, Tanhuma–Yelamdenu, Smaller Midrashim); a composition may belong to several
 
 ---
 

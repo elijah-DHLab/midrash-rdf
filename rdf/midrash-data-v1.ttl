@@ -26,6 +26,9 @@ mdr:Hibbur_AggadatBereshit a mdr:Hibbur ;
         mdr:idx_Strack_1.1_2_1.0,
         mdr:idx_Wiki_1.1_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Bereshit ;
     dcterms:identifier "1.1:2:1.0" .
 
@@ -43,6 +46,8 @@ mdr:Hibbur_AggadatEsther a mdr:Hibbur ;
         mdr:idx_Strack_1.21_8_1.0,
         mdr:idx_Wiki_1.21_8_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.21_8_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies,
+        mdr:Mishpacha_YemeniteMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:8:1.0" .
 
@@ -73,6 +78,7 @@ mdr:Hibbur_AggadicNarrativeToEsther a mdr:Hibbur ;
         mdr:idx_Resp_1.21_6_1.0,
         mdr:idx_Strack_1.21_6_1.0,
         mdr:idx_Wiki_1.21_6_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:6:1.0" .
 
@@ -88,6 +94,7 @@ mdr:Hibbur_AggadotHatalmudYalkut a mdr:Hibbur ;
         mdr:idx_Reizel_2_3_1.0,
         mdr:idx_Resp_2_3_1.0,
         mdr:idx_Strack_2_3_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_Likutim ;
     bf:subject mdr:Concept_Talmud ;
     dcterms:identifier "2:3:1.0" .
 
@@ -104,6 +111,8 @@ mdr:Hibbur_AlphabetOfBenSira a mdr:Hibbur ;
         mdr:idx_Strack_73_T,
         mdr:idx_Wiki_73_T ;
     mdr:hasMazal mdr:mazal_NLI_73_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "73:T" .
 
 mdr:Hibbur_AncientMidrashToEstherRabbah a mdr:Hibbur ;
@@ -119,6 +128,7 @@ mdr:Hibbur_AncientMidrashToEstherRabbah a mdr:Hibbur ;
         mdr:idx_Resp_1.21_5_1.0,
         mdr:idx_Strack_1.21_5_1.0,
         mdr:idx_Wiki_1.21_5_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:5:1.0" .
 
@@ -136,6 +146,8 @@ mdr:Hibbur_AvotDeRabbiNatan a mdr:Hibbur ;
         mdr:idx_Strack_2_1_1.0,
         mdr:idx_Wiki_2_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_2_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Avot ;
     dcterms:identifier "2:1:1.0" .
 
@@ -152,6 +164,8 @@ mdr:Hibbur_AvotDeRabbiNatanVersionA a mdr:Hibbur ;
         mdr:idx_Resp_2_1_2.0,
         mdr:idx_Strack_2_1_2.0,
         mdr:idx_Wiki_2_1_2.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Avot ;
     dcterms:identifier "2:1:2.0" .
 
@@ -168,6 +182,8 @@ mdr:Hibbur_AvotDeRabbiNatanVersionB a mdr:Hibbur ;
         mdr:idx_Resp_2_1_3.0,
         mdr:idx_Strack_2_1_3.0,
         mdr:idx_Wiki_2_1_3.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Avot ;
     dcterms:identifier "2:1:3.0" .
 
@@ -184,6 +200,7 @@ mdr:Hibbur_BaraitaDeMazalot a mdr:Hibbur ;
         mdr:idx_Strack_210_T,
         mdr:idx_Wiki_210_T ;
     mdr:hasMazal mdr:mazal_NLI_210_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "210:T" .
 
 mdr:Hibbur_BaraitaDeMelekhetHamishkan a mdr:Hibbur ;
@@ -199,6 +216,7 @@ mdr:Hibbur_BaraitaDeMelekhetHamishkan a mdr:Hibbur ;
         mdr:idx_Strack_215_T,
         mdr:idx_Wiki_215_T ;
     mdr:hasMazal mdr:mazal_NLI_215_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "215:T" .
 
 mdr:Hibbur_BaraitaDeYeshuah a mdr:Hibbur ;
@@ -214,6 +232,7 @@ mdr:Hibbur_BaraitaDeYeshuah a mdr:Hibbur ;
         mdr:idx_Strack_188_T,
         mdr:idx_Wiki_188_T ;
     mdr:hasMazal mdr:mazal_NLI_188_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "188:T" .
 
 mdr:Hibbur_BateiMidrashot a mdr:Hibbur ;
@@ -228,6 +247,7 @@ mdr:Hibbur_BateiMidrashot a mdr:Hibbur ;
         mdr:idx_Resp_3_20_1.0,
         mdr:idx_Strack_3_20_1.0,
         mdr:idx_Wiki_3_20_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:20:1.0" .
 
 mdr:Hibbur_BereshitRabbah a mdr:Hibbur ;
@@ -244,7 +264,9 @@ mdr:Hibbur_BereshitRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.1_1_1.1,
         mdr:idx_Wiki_1.1_1_1.1 ;
     mdr:hasMazal mdr:mazal_NLI_1.1_1_1.1 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AmoraicMidrash,
+        mdr:Mishpacha_MidrashRabbah ;
     bf:subject mdr:Concept_Bereshit ;
     dcterms:identifier "1.1:1:1.1" .
 
@@ -261,7 +283,9 @@ mdr:Hibbur_BereshitRabbahVayechi a mdr:Hibbur ;
         mdr:idx_Resp_1.1_1_1.2,
         mdr:idx_Strack_1.1_1_1.2,
         mdr:idx_Wiki_1.1_1_1.2 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Bereshit ;
     dcterms:identifier "1.1:1:1.2" .
 
@@ -278,6 +302,8 @@ mdr:Hibbur_BereshitZutaSamuelMasnut a mdr:Hibbur ;
         mdr:idx_Resp_1.1_4_1.0,
         mdr:idx_Strack_1.1_4_1.0,
         mdr:idx_Wiki_1.1_4_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicCommentary,
+        mdr:Mishpacha_SmallerMidrashim ;
     bf:subject mdr:Concept_Bereshit ;
     dcterms:identifier "1.1:4:1.0" .
 
@@ -293,6 +319,8 @@ mdr:Hibbur_BookOfEldadHadani a mdr:Hibbur ;
         mdr:idx_Resp_28_T,
         mdr:idx_Strack_28_T,
         mdr:idx_Wiki_28_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "28:T" .
 
 mdr:Hibbur_BookOfZerubbabel a mdr:Hibbur ;
@@ -308,6 +336,8 @@ mdr:Hibbur_BookOfZerubbabel a mdr:Hibbur ;
         mdr:idx_Strack_137_T,
         mdr:idx_Wiki_137_T ;
     mdr:hasMazal mdr:mazal_NLI_137_T ;
+    mdr:memberOfFamily mdr:Mishpacha_Eschatology,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "137:T" .
 
 mdr:Hibbur_ChroniclesOfMosesOurTeacher a mdr:Hibbur ;
@@ -323,6 +353,8 @@ mdr:Hibbur_ChroniclesOfMosesOurTeacher a mdr:Hibbur ;
         mdr:idx_Strack_238_T,
         mdr:idx_Wiki_238_T ;
     mdr:hasMazal mdr:mazal_NLI_238_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "238:T" .
 
 mdr:Hibbur_DerekhEretzRabbah a mdr:Hibbur ;
@@ -338,6 +370,7 @@ mdr:Hibbur_DerekhEretzRabbah a mdr:Hibbur ;
         mdr:idx_Strack_3_10_1.0,
         mdr:idx_Wiki_3_10_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_10_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "3:10:1.0" .
 
 mdr:Hibbur_DerekhEretzZuta a mdr:Hibbur ;
@@ -353,6 +386,7 @@ mdr:Hibbur_DerekhEretzZuta a mdr:Hibbur ;
         mdr:idx_Strack_3_9_1.0,
         mdr:idx_Wiki_3_9_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_9_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "3:9:1.0" .
 
 mdr:Hibbur_DeuteronomyRabbah a mdr:Hibbur ;
@@ -369,7 +403,10 @@ mdr:Hibbur_DeuteronomyRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.5_1_1.0,
         mdr:idx_Wiki_1.5_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.5_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Devarim ;
     dcterms:identifier "1.5:1:1.0" .
 
@@ -386,7 +423,9 @@ mdr:Hibbur_DeuteronomyRabbahLieberman a mdr:Hibbur ;
         mdr:idx_Resp_1.5_1_2.0,
         mdr:idx_Strack_1.5_1_2.0,
         mdr:idx_Wiki_1.5_1_2.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Devarim ;
     dcterms:identifier "1.5:1:2.0" .
 
@@ -404,6 +443,8 @@ mdr:Hibbur_DeuteronomyZuta a mdr:Hibbur ;
         mdr:idx_Strack_2_1.5,
         mdr:idx_Wiki_2_1.5 ;
     mdr:hasMazal mdr:mazal_NLI_2_1.5 ;
+    mdr:memberOfFamily mdr:Mishpacha_AshkenaziLibraryMidrashim,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Devarim ;
     dcterms:identifier "2:1.5" .
 
@@ -419,6 +460,7 @@ mdr:Hibbur_DreamOfMordecai a mdr:Hibbur ;
         mdr:idx_Resp_230_T,
         mdr:idx_Strack_230_T,
         mdr:idx_Wiki_230_T ;
+    mdr:memberOfFamily mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     dcterms:identifier "230:T" .
 
 mdr:Hibbur_EcclesiastesRabbah a mdr:Hibbur ;
@@ -435,7 +477,9 @@ mdr:Hibbur_EcclesiastesRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.20_1_1.0,
         mdr:idx_Wiki_1.20_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.20_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AmoraicMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Kohelet ;
     dcterms:identifier "1.20:1:1.0" .
 
@@ -453,6 +497,8 @@ mdr:Hibbur_EcclesiastesZuta a mdr:Hibbur ;
         mdr:idx_Strack_1.20_2_1.0,
         mdr:idx_Wiki_1.20_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.20_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Kohelet ;
     dcterms:identifier "1.20:2:1.0" .
 
@@ -469,6 +515,7 @@ mdr:Hibbur_EinYaakov a mdr:Hibbur ;
         mdr:idx_Resp_2_2_1.0,
         mdr:idx_Strack_2_2_1.0,
         mdr:idx_Wiki_2_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_Likutim ;
     bf:subject mdr:Concept_Talmud ;
     dcterms:identifier "2:2:1.0" .
 
@@ -486,7 +533,9 @@ mdr:Hibbur_EstherRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.21_1_1.0,
         mdr:idx_Wiki_1.21_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.21_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:1:1.0" .
 
@@ -503,7 +552,8 @@ mdr:Hibbur_EstherRabbahPart1 a mdr:Hibbur ;
         mdr:idx_Resp_1.21_1_1.1,
         mdr:idx_Strack_1.21_1_1.1,
         mdr:idx_Wiki_1.21_1_1.1 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:1:1.1" .
 
@@ -520,7 +570,8 @@ mdr:Hibbur_EstherRabbahPart2 a mdr:Hibbur ;
         mdr:idx_Resp_1.21_1_1.2,
         mdr:idx_Strack_1.21_1_1.2,
         mdr:idx_Wiki_1.21_1_1.2 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:1:1.2" .
 
@@ -538,6 +589,7 @@ mdr:Hibbur_EstherZuta a mdr:Hibbur ;
         mdr:idx_Strack_1.21_3_1.0,
         mdr:idx_Wiki_1.21_3_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.21_3_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:3:1.0" .
 
@@ -554,6 +606,9 @@ mdr:Hibbur_GenesisRabbati a mdr:Hibbur ;
         mdr:idx_Strack_1.1_3_1.0,
         mdr:idx_Wiki_1.1_3_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1_3_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     bf:subject mdr:Concept_Bereshit ;
     dcterms:identifier "1.1:3:1.0" .
 
@@ -571,6 +626,8 @@ mdr:Hibbur_HekhalotRabbatiAndHekhalotZutartiGreaterHekhalotAndLesserHekhalot a m
         mdr:idx_Wiki_120_T ;
     mdr:hasMazal mdr:mazal_NLI_120_T_1,
         mdr:mazal_NLI_120_T_2 ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "120:T" .
 
 mdr:Hibbur_HuppatEliyahu a mdr:Hibbur ;
@@ -585,6 +642,9 @@ mdr:Hibbur_HuppatEliyahu a mdr:Hibbur ;
         mdr:idx_Resp_29_T,
         mdr:idx_Strack_29_T,
         mdr:idx_Wiki_29_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicCommentary,
+        mdr:Mishpacha_EnumerationMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "29:T" .
 
 mdr:Hibbur_LamentationsRabbah a mdr:Hibbur ;
@@ -601,7 +661,9 @@ mdr:Hibbur_LamentationsRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.19_1_1.0,
         mdr:idx_Wiki_1.19_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.19_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AmoraicMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Eikhah ;
     dcterms:identifier "1.19:1:1.0" .
 
@@ -619,6 +681,9 @@ mdr:Hibbur_LamentationsZuta a mdr:Hibbur ;
         mdr:idx_Strack_1.19_2_1.0,
         mdr:idx_Wiki_1.19_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.19_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Eikhah ;
     dcterms:identifier "1.19:2:1.0" .
 
@@ -635,6 +700,8 @@ mdr:Hibbur_LekahTovPesiktaZutarta a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_10_1.0,
         mdr:idx_Strack_1.1-5_10_1.0,
         mdr:idx_Wiki_1.1-5_10_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicCommentary,
+        mdr:Mishpacha_YalqutimAnthologies ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:10:1.0" .
 
@@ -651,6 +718,8 @@ mdr:Hibbur_LettersOfRabbiAkiva a mdr:Hibbur ;
         mdr:idx_Strack_273_T,
         mdr:idx_Wiki_273_T ;
     mdr:hasMazal mdr:mazal_NLI_273_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "273:T" .
 
 mdr:Hibbur_LettersOfRabbiShimonBarYohai a mdr:Hibbur ;
@@ -665,6 +734,9 @@ mdr:Hibbur_LettersOfRabbiShimonBarYohai a mdr:Hibbur ;
         mdr:idx_Resp_337_T,
         mdr:idx_Strack_337_T,
         mdr:idx_Wiki_337_T ;
+    mdr:memberOfFamily mdr:Mishpacha_Eschatology,
+        mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "337:T" .
 
 mdr:Hibbur_MaasehBooksMaasehBook a mdr:Hibbur ;
@@ -680,6 +752,7 @@ mdr:Hibbur_MaasehBooksMaasehBook a mdr:Hibbur ;
         mdr:idx_Strack_3_13_1.0,
         mdr:idx_Wiki_3_13_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_13_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:13:1.0" .
 
 mdr:Hibbur_MaasehMerkavah a mdr:Hibbur ;
@@ -695,6 +768,8 @@ mdr:Hibbur_MaasehMerkavah a mdr:Hibbur ;
         mdr:idx_Strack_234_T,
         mdr:idx_Wiki_234_T ;
     mdr:hasMazal mdr:mazal_NLI_234_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "234:T" .
 
 mdr:Hibbur_MaasehRabbiYehoshuaBenLevi a mdr:Hibbur ;
@@ -709,6 +784,8 @@ mdr:Hibbur_MaasehRabbiYehoshuaBenLevi a mdr:Hibbur ;
         mdr:idx_Resp_166_T,
         mdr:idx_Strack_166_T,
         mdr:idx_Wiki_166_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "166:T" .
 
 mdr:Hibbur_MaasehTorah a mdr:Hibbur ;
@@ -739,6 +816,9 @@ mdr:Hibbur_MaasehTorahOfRabbenuHakadosh a mdr:Hibbur ;
         mdr:idx_Strack_3_6_1.0,
         mdr:idx_Wiki_3_6_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_6_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_EnumerationMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:6:1.0" .
 
 mdr:Hibbur_MarganitaDeVeiRav a mdr:Hibbur ;
@@ -754,6 +834,7 @@ mdr:Hibbur_MarganitaDeVeiRav a mdr:Hibbur ;
         mdr:idx_Strack_229_T,
         mdr:idx_Wiki_229_T ;
     mdr:hasMazal mdr:mazal_NLI_229_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "229:T" .
 
 mdr:Hibbur_MassekhetPurim a mdr:Hibbur ;
@@ -769,6 +850,7 @@ mdr:Hibbur_MassekhetPurim a mdr:Hibbur ;
         mdr:idx_Strack_3_22_1.0,
         mdr:idx_Wiki_3_22_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_22_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:22:1.0" .
 
 mdr:Hibbur_MegillatTaanit a mdr:Hibbur ;
@@ -784,6 +866,9 @@ mdr:Hibbur_MegillatTaanit a mdr:Hibbur ;
         mdr:idx_Strack_3_18_1.0,
         mdr:idx_Wiki_3_18_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_18_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_Chronology,
+        mdr:Mishpacha_SmallerMidrashim,
+        mdr:Mishpacha_TannaiticMidrash ;
     dcterms:identifier "3:18:1.0" .
 
 mdr:Hibbur_MenoratHamaOr a mdr:Hibbur ;
@@ -798,6 +883,7 @@ mdr:Hibbur_MenoratHamaOr a mdr:Hibbur ;
         mdr:idx_Resp_3_3_1.0,
         mdr:idx_Strack_3_3_1.0,
         mdr:idx_Wiki_3_3_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     dcterms:identifier "3:3:1.0" .
 
 mdr:Hibbur_MerkavahRabbah a mdr:Hibbur ;
@@ -812,6 +898,8 @@ mdr:Hibbur_MerkavahRabbah a mdr:Hibbur ;
         mdr:idx_Resp_3_14_1.0,
         mdr:idx_Strack_3_14_1.0,
         mdr:idx_Wiki_3_14_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:14:1.0" .
 
 mdr:Hibbur_MidrashAbbaGurionEsther a mdr:Hibbur ;
@@ -827,6 +915,7 @@ mdr:Hibbur_MidrashAbbaGurionEsther a mdr:Hibbur ;
         mdr:idx_Strack_2_T,
         mdr:idx_Wiki_2_T ;
     mdr:hasMazal mdr:mazal_NLI_2_T ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     dcterms:identifier "2:T" .
 
 mdr:Hibbur_MidrashAbkir a mdr:Hibbur ;
@@ -842,6 +931,8 @@ mdr:Hibbur_MidrashAbkir a mdr:Hibbur ;
         mdr:idx_Strack_4_T,
         mdr:idx_Wiki_4_T ;
     mdr:hasMazal mdr:mazal_NLI_4_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AshkenaziLibraryMidrashim,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "4:T" .
 
 mdr:Hibbur_MidrashAggadahBuber a mdr:Hibbur ;
@@ -857,6 +948,9 @@ mdr:Hibbur_MidrashAggadahBuber a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_11_1.0,
         mdr:idx_Strack_1.1-5_11_1.0,
         mdr:idx_Wiki_1.1-5_11_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicCommentary,
+        mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:11:1.0" .
 
@@ -873,6 +967,8 @@ mdr:Hibbur_MidrashAgur a mdr:Hibbur ;
         mdr:idx_Strack_10_T,
         mdr:idx_Wiki_10_T ;
     mdr:hasMazal mdr:mazal_NLI_10_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "10:T" .
 
 mdr:Hibbur_MidrashAlYithallel a mdr:Hibbur ;
@@ -901,6 +997,7 @@ mdr:Hibbur_MidrashBeginningZoHiSheNeEmrahBeRuahHaKodesh a mdr:Hibbur ;
         mdr:idx_Resp_4_2_1.0,
         mdr:idx_Strack_4_2_1.0,
         mdr:idx_Wiki_4_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash ;
     dcterms:identifier "4:2:1.0" .
 
 mdr:Hibbur_MidrashDavidHanagid a mdr:Hibbur ;
@@ -916,6 +1013,7 @@ mdr:Hibbur_MidrashDavidHanagid a mdr:Hibbur ;
         mdr:idx_Resp_1.1-2_1_1.0,
         mdr:idx_Strack_1.1-2_1_1.0,
         mdr:idx_Wiki_1.1-2_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_JudeoArabicMidrash ;
     bf:subject mdr:Concept_BereshitShemot ;
     dcterms:identifier "1.1-2:1:1.0" .
 
@@ -932,6 +1030,8 @@ mdr:Hibbur_MidrashElehEzkerahTenMartyrs a mdr:Hibbur ;
         mdr:idx_Strack_284_T,
         mdr:idx_Wiki_284_T ;
     mdr:hasMazal mdr:mazal_NLI_284_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AggadicProse ;
     dcterms:identifier "284:T" .
 
 mdr:Hibbur_MidrashEsfah a mdr:Hibbur ;
@@ -947,6 +1047,8 @@ mdr:Hibbur_MidrashEsfah a mdr:Hibbur ;
         mdr:idx_Strack_49_T,
         mdr:idx_Wiki_49_T ;
     mdr:hasMazal mdr:mazal_NLI_49_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AshkenaziLibraryMidrashim,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "49:T" .
 
 mdr:Hibbur_MidrashEshetHayil a mdr:Hibbur ;
@@ -961,6 +1063,8 @@ mdr:Hibbur_MidrashEshetHayil a mdr:Hibbur ;
         mdr:idx_Resp_62_T,
         mdr:idx_Strack_62_T,
         mdr:idx_Wiki_62_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "62:T" .
 
 mdr:Hibbur_MidrashHabeur a mdr:Hibbur ;
@@ -975,6 +1079,7 @@ mdr:Hibbur_MidrashHabeur a mdr:Hibbur ;
         mdr:idx_Reizel_1.1-5_8_1.0,
         mdr:idx_Resp_1.1-5_8_1.0,
         mdr:idx_Strack_1.1-5_8_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YemeniteMidrashim ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:8:1.0" .
 
@@ -991,6 +1096,8 @@ mdr:Hibbur_MidrashHadash a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_2_6.0,
         mdr:idx_Strack_1.1-5_2_6.0,
         mdr:idx_Wiki_1.1-5_2_6.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:6.0" .
 
@@ -1008,6 +1115,8 @@ mdr:Hibbur_MidrashHagadol a mdr:Hibbur ;
         mdr:idx_Strack_1.1-5_3_1.0,
         mdr:idx_Wiki_1.1-5_3_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_3_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies,
+        mdr:Mishpacha_YemeniteMidrashim ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:3:1.0" .
 
@@ -1024,6 +1133,7 @@ mdr:Hibbur_MidrashHahefetz a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_4_1.0,
         mdr:idx_Strack_1.1-5_4_1.0,
         mdr:idx_Wiki_1.1-5_4_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YemeniteMidrashim ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:4:1.0" .
 
@@ -1040,6 +1150,8 @@ mdr:Hibbur_MidrashHallelBookOfHallel a mdr:Hibbur ;
         mdr:idx_Strack_124_T,
         mdr:idx_Wiki_124_T ;
     mdr:hasMazal mdr:mazal_NLI_124_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "124:T" .
 
 mdr:Hibbur_MidrashHashkemMidrashVeHizhir a mdr:Hibbur ;
@@ -1054,6 +1166,9 @@ mdr:Hibbur_MidrashHashkemMidrashVeHizhir a mdr:Hibbur ;
         mdr:idx_Resp_126_T,
         mdr:idx_Strack_126_T,
         mdr:idx_Wiki_126_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicCommentary,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "126:T" .
 
 mdr:Hibbur_MidrashJob a mdr:Hibbur ;
@@ -1064,6 +1179,7 @@ mdr:Hibbur_MidrashJob a mdr:Hibbur ;
     mdr:hasCatalogEntry mdr:idx_BL_1.16_1_1.0,
         mdr:idx_Strack_1.16_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.16_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AssertedText ;
     bf:subject mdr:Concept_Iyov ;
     dcterms:identifier "1.16:1:1.0" .
 
@@ -1081,6 +1197,9 @@ mdr:Hibbur_MidrashJonah a mdr:Hibbur ;
         mdr:idx_Strack_1.13_1_1.0,
         mdr:idx_Wiki_1.13_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.13_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     bf:subject mdr:Concept_Yonah ;
     dcterms:identifier "1.13:1:1.0" .
 
@@ -1097,6 +1216,8 @@ mdr:Hibbur_MidrashKonenAndOtherMaasehBereshitWorks a mdr:Hibbur ;
         mdr:idx_Strack_194_T,
         mdr:idx_Wiki_194_T ;
     mdr:hasMazal mdr:mazal_NLI_194_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "194:T" .
 
 mdr:Hibbur_MidrashOnDefectiveAndPleneSpellings a mdr:Hibbur ;
@@ -1112,6 +1233,8 @@ mdr:Hibbur_MidrashOnDefectiveAndPleneSpellings a mdr:Hibbur ;
         mdr:idx_Strack_153_T,
         mdr:idx_Wiki_153_T ;
     mdr:hasMazal mdr:mazal_NLI_153_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AmoraicMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "153:T" .
 
 mdr:Hibbur_MidrashOnTheDeathOfAaron a mdr:Hibbur ;
@@ -1127,6 +1250,8 @@ mdr:Hibbur_MidrashOnTheDeathOfAaron a mdr:Hibbur ;
         mdr:idx_Strack_14_T,
         mdr:idx_Wiki_14_T ;
     mdr:hasMazal mdr:mazal_NLI_14_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "14:T" .
 
 mdr:Hibbur_MidrashOnTheDeathOfMoses a mdr:Hibbur ;
@@ -1142,6 +1267,8 @@ mdr:Hibbur_MidrashOnTheDeathOfMoses a mdr:Hibbur ;
         mdr:idx_Strack_240_T,
         mdr:idx_Wiki_240_T ;
     mdr:hasMazal mdr:mazal_NLI_240_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "240:T" .
 
 mdr:Hibbur_MidrashOnTheTenCommandments a mdr:Hibbur ;
@@ -1158,6 +1285,10 @@ mdr:Hibbur_MidrashOnTheTenCommandments a mdr:Hibbur ;
         mdr:idx_Strack_1.2_2_1.0,
         mdr:idx_Wiki_1.2_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.2_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     bf:subject mdr:Concept_Shemot ;
     dcterms:identifier "1.2:2:1.0" .
 
@@ -1173,6 +1304,8 @@ mdr:Hibbur_MidrashOnTheTenExiles a mdr:Hibbur ;
         mdr:idx_Resp_282_T,
         mdr:idx_Strack_282_T,
         mdr:idx_Wiki_282_T ;
+    mdr:memberOfFamily mdr:Mishpacha_EnumerationMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "282:T" .
 
 mdr:Hibbur_MidrashPanimAherotRecension2Esther a mdr:Hibbur ;
@@ -1187,6 +1320,7 @@ mdr:Hibbur_MidrashPanimAherotRecension2Esther a mdr:Hibbur ;
         mdr:idx_Resp_296_T,
         mdr:idx_Strack_296_T,
         mdr:idx_Wiki_296_T ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     dcterms:identifier "296:T" .
 
 mdr:Hibbur_MidrashPanimAherotRecension3Esther a mdr:Hibbur ;
@@ -1202,6 +1336,7 @@ mdr:Hibbur_MidrashPanimAherotRecension3Esther a mdr:Hibbur ;
         mdr:idx_Resp_1.21_4_1.1,
         mdr:idx_Strack_1.21_4_1.1,
         mdr:idx_Wiki_1.21_4_1.1 ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:4:1.1" .
 
@@ -1218,6 +1353,7 @@ mdr:Hibbur_MidrashPanimAherotRecension4Esther a mdr:Hibbur ;
         mdr:idx_Resp_1.21_4_1.2,
         mdr:idx_Strack_1.21_4_1.2,
         mdr:idx_Wiki_1.21_4_1.2 ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:4:1.2" .
 
@@ -1234,6 +1370,7 @@ mdr:Hibbur_MidrashPanimAherotRecension5Esther a mdr:Hibbur ;
         mdr:idx_Resp_1.21_4_1.3,
         mdr:idx_Strack_1.21_4_1.3,
         mdr:idx_Wiki_1.21_4_1.3 ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:4:1.3" .
 
@@ -1251,6 +1388,8 @@ mdr:Hibbur_MidrashProverbs a mdr:Hibbur ;
         mdr:idx_Strack_1.15_1_1.0,
         mdr:idx_Wiki_1.15_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.15_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Mishlei ;
     dcterms:identifier "1.15:1:1.0" .
 
@@ -1268,6 +1407,8 @@ mdr:Hibbur_MidrashPsalms a mdr:Hibbur ;
         mdr:idx_Strack_1.14_1_1.0,
         mdr:idx_Wiki_1.14_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.14_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Tehillim ;
     dcterms:identifier "1.14:1:1.0" .
 
@@ -1284,6 +1425,8 @@ mdr:Hibbur_MidrashPsalmsPart1 a mdr:Hibbur ;
         mdr:idx_Resp_1.14_1_1.1,
         mdr:idx_Strack_1.14_1_1.1,
         mdr:idx_Wiki_1.14_1_1.1 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Tehillim ;
     dcterms:identifier "1.14:1:1.1" .
 
@@ -1300,6 +1443,8 @@ mdr:Hibbur_MidrashPsalmsPart2 a mdr:Hibbur ;
         mdr:idx_Resp_1.14_1_1.2,
         mdr:idx_Strack_1.14_1_1.2,
         mdr:idx_Wiki_1.14_1_1.2 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Tehillim ;
     dcterms:identifier "1.14:1:1.2" .
 
@@ -1317,7 +1462,8 @@ mdr:Hibbur_MidrashRabbahOnTheFiveMegillot a mdr:Hibbur ;
         mdr:idx_Strack_1.17-21_1_1.0,
         mdr:idx_Wiki_1.17-21_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.17-21_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_MidrashRabbah ;
     bf:subject mdr:Concept_ChameshMegillot ;
     dcterms:identifier "1.17-21:1:1.0" .
 
@@ -1335,7 +1481,8 @@ mdr:Hibbur_MidrashRabbahTorah a mdr:Hibbur ;
         mdr:idx_Strack_1.1-5_1_1.0,
         mdr:idx_Wiki_1.1-5_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_MidrashRabbah ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:1:1.0" .
 
@@ -1353,6 +1500,8 @@ mdr:Hibbur_MidrashSamuel a mdr:Hibbur ;
         mdr:idx_Strack_1.8_1_1.0,
         mdr:idx_Wiki_1.8_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.8_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AmoraicMidrash ;
     bf:subject mdr:Concept_Shmuel ;
     dcterms:identifier "1.8:1:1.0" .
 
@@ -1368,6 +1517,7 @@ mdr:Hibbur_MidrashShneiKetuvim a mdr:Hibbur ;
         mdr:idx_Resp_345_T,
         mdr:idx_Strack_345_T,
         mdr:idx_Wiki_345_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "345:T" .
 
 mdr:Hibbur_MidrashSongOfSongs a mdr:Hibbur ;
@@ -1384,6 +1534,9 @@ mdr:Hibbur_MidrashSongOfSongs a mdr:Hibbur ;
         mdr:idx_Strack_1.17_3_1.0,
         mdr:idx_Wiki_1.17_3_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.17_3_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_ShirHashirim ;
     dcterms:identifier "1.17:3:1.0" .
 
@@ -1400,6 +1553,10 @@ mdr:Hibbur_MidrashTadsheBaraitaOfRabbiPinhasBenYair a mdr:Hibbur ;
         mdr:idx_Strack_349_T,
         mdr:idx_Wiki_349_T ;
     mdr:hasMazal mdr:mazal_NLI_349_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AshkenaziLibraryMidrashim,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "349:T" .
 
 mdr:Hibbur_MidrashTemurah a mdr:Hibbur ;
@@ -1415,6 +1572,8 @@ mdr:Hibbur_MidrashTemurah a mdr:Hibbur ;
         mdr:idx_Strack_353_T,
         mdr:idx_Wiki_353_T ;
     mdr:hasMazal mdr:mazal_NLI_353_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "353:T" .
 
 mdr:Hibbur_MidrashVayekhulu a mdr:Hibbur ;
@@ -1429,6 +1588,8 @@ mdr:Hibbur_MidrashVayekhulu a mdr:Hibbur ;
         mdr:idx_Resp_134_T,
         mdr:idx_Strack_134_T,
         mdr:idx_Wiki_134_T ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "134:T" .
 
 mdr:Hibbur_MidrashVayosha a mdr:Hibbur ;
@@ -1444,6 +1605,8 @@ mdr:Hibbur_MidrashVayosha a mdr:Hibbur ;
         mdr:idx_Strack_133_T,
         mdr:idx_Wiki_133_T ;
     mdr:hasMazal mdr:mazal_NLI_133_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "133:T" .
 
 mdr:Hibbur_MidrashVayyissaU a mdr:Hibbur ;
@@ -1459,6 +1622,8 @@ mdr:Hibbur_MidrashVayyissaU a mdr:Hibbur ;
         mdr:idx_Strack_135_T,
         mdr:idx_Wiki_135_T ;
     mdr:hasMazal mdr:mazal_NLI_135_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "135:T" .
 
 mdr:Hibbur_MinorMidrashimBeforeReview a mdr:Hibbur ;
@@ -1488,6 +1653,7 @@ mdr:Hibbur_NerHasekhalim a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_5_1.0,
         mdr:idx_Strack_1.1-5_5_1.0,
         mdr:idx_Wiki_1.1-5_5_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YemeniteMidrashim ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:5:1.0" .
 
@@ -1503,6 +1669,9 @@ mdr:Hibbur_NistarotRabbiShimonBarYohai a mdr:Hibbur ;
         mdr:idx_Resp_338_T,
         mdr:idx_Strack_338_T,
         mdr:idx_Wiki_338_T ;
+    mdr:memberOfFamily mdr:Mishpacha_Eschatology,
+        mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "338:T" .
 
 mdr:Hibbur_NumbersRabbah a mdr:Hibbur ;
@@ -1519,7 +1688,8 @@ mdr:Hibbur_NumbersRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.4_1_1.0,
         mdr:idx_Wiki_1.4_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.4_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_MidrashRabbah ;
     bf:subject mdr:Concept_Bamidbar ;
     dcterms:identifier "1.4:1:1.0" .
 
@@ -1536,7 +1706,9 @@ mdr:Hibbur_NumbersRabbahPart1 a mdr:Hibbur ;
         mdr:idx_Resp_1.4_1_1.1,
         mdr:idx_Strack_1.4_1_1.1,
         mdr:idx_Wiki_1.4_1_1.1 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_MidrashRabbah ;
     bf:subject mdr:Concept_Bamidbar ;
     dcterms:identifier "1.4:1:1.1" .
 
@@ -1553,7 +1725,9 @@ mdr:Hibbur_NumbersRabbahPart2 a mdr:Hibbur ;
         mdr:idx_Resp_1.4_1_1.2,
         mdr:idx_Strack_1.4_1_1.2,
         mdr:idx_Wiki_1.4_1_1.2 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Bamidbar ;
     dcterms:identifier "1.4:1:1.2" .
 
@@ -1569,6 +1743,7 @@ mdr:Hibbur_OtzarHamidrashim a mdr:Hibbur ;
         mdr:idx_Resp_3_19_1.0,
         mdr:idx_Strack_3_19_1.0,
         mdr:idx_Wiki_3_19_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:19:1.0" .
 
 mdr:Hibbur_PanimAherimToEstherVersion1 a mdr:Hibbur ;
@@ -1584,6 +1759,7 @@ mdr:Hibbur_PanimAherimToEstherVersion1 a mdr:Hibbur ;
         mdr:idx_Strack_295_T,
         mdr:idx_Wiki_295_T ;
     mdr:hasMazal mdr:mazal_NLI_295_T ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     dcterms:identifier "295:T" .
 
 mdr:Hibbur_PassoverHaggadah a mdr:Hibbur ;
@@ -1599,6 +1775,7 @@ mdr:Hibbur_PassoverHaggadah a mdr:Hibbur ;
         mdr:idx_Strack_3_17_1.0,
         mdr:idx_Wiki_3_17_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_17_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:17:1.0" .
 
 mdr:Hibbur_PerekMashiah a mdr:Hibbur ;
@@ -1613,6 +1790,8 @@ mdr:Hibbur_PerekMashiah a mdr:Hibbur ;
         mdr:idx_Resp_256_T,
         mdr:idx_Strack_256_T,
         mdr:idx_Wiki_256_T ;
+    mdr:memberOfFamily mdr:Mishpacha_Eschatology,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "256:T" .
 
 mdr:Hibbur_PerekShirah a mdr:Hibbur ;
@@ -1627,6 +1806,7 @@ mdr:Hibbur_PerekShirah a mdr:Hibbur ;
         mdr:idx_Strack_321_T,
         mdr:idx_Wiki_321_T ;
     mdr:hasMazal mdr:mazal_NLI_321_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "321:T" .
 
 mdr:Hibbur_PerekTzedakot a mdr:Hibbur ;
@@ -1641,6 +1821,7 @@ mdr:Hibbur_PerekTzedakot a mdr:Hibbur ;
         mdr:idx_Resp_303_T,
         mdr:idx_Strack_303_T,
         mdr:idx_Wiki_303_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "303:T" .
 
 mdr:Hibbur_PesiktaDeRavKahana a mdr:Hibbur ;
@@ -1657,6 +1838,8 @@ mdr:Hibbur_PesiktaDeRavKahana a mdr:Hibbur ;
         mdr:idx_Strack_1.25_1_1.0,
         mdr:idx_Wiki_1.25_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.25_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AmoraicMidrash ;
     bf:subject mdr:Concept_HaftarotMoadim ;
     dcterms:identifier "1.25:1:1.0" .
 
@@ -1672,6 +1855,9 @@ mdr:Hibbur_PesiktaHadta a mdr:Hibbur ;
         mdr:idx_Resp_298_T,
         mdr:idx_Strack_298_T,
         mdr:idx_Wiki_298_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "298:T" .
 
 mdr:Hibbur_PesiktaRabbati a mdr:Hibbur ;
@@ -1688,6 +1874,8 @@ mdr:Hibbur_PesiktaRabbati a mdr:Hibbur ;
         mdr:idx_Strack_1.25_2_1.0,
         mdr:idx_Wiki_1.25_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.25_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_HaftarotMoadim ;
     dcterms:identifier "1.25:2:1.0" .
 
@@ -1703,6 +1891,8 @@ mdr:Hibbur_PesiktaRabbatiSectionsBeginningZehuSheNeEmrahBeRuahHaKodesh a mdr:Hib
         mdr:idx_Resp_1.25_2_1.1,
         mdr:idx_Strack_1.25_2_1.1,
         mdr:idx_Wiki_1.25_2_1.1 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AmoraicMidrash ;
     bf:subject mdr:Concept_HaftarotMoadim ;
     dcterms:identifier "1.25:2:1.1" .
 
@@ -1719,6 +1909,8 @@ mdr:Hibbur_PirkeiDeRabbiEliezer a mdr:Hibbur ;
         mdr:idx_Strack_41_T,
         mdr:idx_Wiki_41_T ;
     mdr:hasMazal mdr:mazal_NLI_41_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "41:T" .
 
 mdr:Hibbur_PirkeiRabbiYoshiyah a mdr:Hibbur ;
@@ -1733,6 +1925,7 @@ mdr:Hibbur_PirkeiRabbiYoshiyah a mdr:Hibbur ;
         mdr:idx_Resp_158_T,
         mdr:idx_Strack_158_T,
         mdr:idx_Wiki_158_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "158:T" .
 
 mdr:Hibbur_PirkeiRabbiYossi a mdr:Hibbur ;
@@ -1747,6 +1940,7 @@ mdr:Hibbur_PirkeiRabbiYossi a mdr:Hibbur ;
         mdr:idx_Resp_3_16_1.0,
         mdr:idx_Strack_3_16_1.0,
         mdr:idx_Wiki_3_16_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:16:1.0" .
 
 mdr:Hibbur_PitronTorah a mdr:Hibbur ;
@@ -1762,6 +1956,7 @@ mdr:Hibbur_PitronTorah a mdr:Hibbur ;
         mdr:idx_Resp_1.3-5_1_1.0,
         mdr:idx_Strack_1.3-5_1_1.0,
         mdr:idx_Wiki_1.3-5_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     bf:subject mdr:Concept_VayikraDevarim ;
     dcterms:identifier "1.3-5:1:1.0" .
 
@@ -1778,7 +1973,8 @@ mdr:Hibbur_PrintedTanhumaConstantinople a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_2_3.0,
         mdr:idx_Strack_1.1-5_2_3.0,
         mdr:idx_Wiki_1.1-5_2_3.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:3.0" .
 
@@ -1795,7 +1991,8 @@ mdr:Hibbur_PrintedTanhumaMantua a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_2_4.0,
         mdr:idx_Strack_1.1-5_2_4.0,
         mdr:idx_Wiki_1.1-5_2_4.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:4.0" .
 
@@ -1811,6 +2008,8 @@ mdr:Hibbur_ReUyotYehezkelVisionsOfEzekiel a mdr:Hibbur ;
         mdr:idx_Resp_176_T,
         mdr:idx_Strack_176_T,
         mdr:idx_Wiki_176_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "176:T" .
 
 mdr:Hibbur_RuthRabbah a mdr:Hibbur ;
@@ -1827,7 +2026,9 @@ mdr:Hibbur_RuthRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.18_1_1.0,
         mdr:idx_Wiki_1.18_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.18_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AmoraicMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Ruth ;
     dcterms:identifier "1.18:1:1.0" .
 
@@ -1845,6 +2046,9 @@ mdr:Hibbur_RuthZuta a mdr:Hibbur ;
         mdr:idx_Strack_1.18_2_1.0,
         mdr:idx_Wiki_1.18_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.18_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Ruth ;
     dcterms:identifier "1.18:2:1.0" .
 
@@ -1861,6 +2065,8 @@ mdr:Hibbur_ScrollOfAntiochus a mdr:Hibbur ;
         mdr:idx_Strack_48_T,
         mdr:idx_Wiki_48_T ;
     mdr:hasMazal mdr:mazal_NLI_48_T ;
+    mdr:memberOfFamily mdr:Mishpacha_ReworkedSecondTempleLiterature,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "48:T" .
 
 mdr:Hibbur_SecondTargumToEsther a mdr:Hibbur ;
@@ -1877,6 +2083,9 @@ mdr:Hibbur_SecondTargumToEsther a mdr:Hibbur ;
         mdr:idx_Strack_1.21_2_1.0,
         mdr:idx_Wiki_1.21_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.21_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_ScrollMidrashim,
+        mdr:Mishpacha_TargumicMidrash ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:2:1.0" .
 
@@ -1892,6 +2101,8 @@ mdr:Hibbur_SederOlam a mdr:Hibbur ;
         mdr:idx_Strack_3_2_1.0,
         mdr:idx_Wiki_3_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TannaiticMidrash ;
     dcterms:identifier "3:2:1.0" .
 
 mdr:Hibbur_SederOlamZuta a mdr:Hibbur ;
@@ -1907,6 +2118,8 @@ mdr:Hibbur_SederOlamZuta a mdr:Hibbur ;
         mdr:idx_Strack_3_8_1.0,
         mdr:idx_Wiki_3_8_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_8_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_Chronology,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "3:8:1.0" .
 
 mdr:Hibbur_SeferHayasharBookOfJasher a mdr:Hibbur ;
@@ -1922,6 +2135,9 @@ mdr:Hibbur_SeferHayasharBookOfJasher a mdr:Hibbur ;
         mdr:idx_Strack_3_11_1.0,
         mdr:idx_Wiki_3_11_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_11_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_Chronology,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:11:1.0" .
 
 mdr:Hibbur_SeferHekhalot3Enoch a mdr:Hibbur ;
@@ -1937,6 +2153,8 @@ mdr:Hibbur_SeferHekhalot3Enoch a mdr:Hibbur ;
         mdr:idx_Strack_145_T,
         mdr:idx_Wiki_145_T ;
     mdr:hasMazal mdr:mazal_NLI_145_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "145:T" .
 
 mdr:Hibbur_SeferJosippon a mdr:Hibbur ;
@@ -1952,6 +2170,10 @@ mdr:Hibbur_SeferJosippon a mdr:Hibbur ;
         mdr:idx_Strack_3_12_1.0,
         mdr:idx_Wiki_3_12_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_12_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_Chronology,
+        mdr:Mishpacha_ReworkedSecondTempleLiterature,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:12:1.0" .
 
 mdr:Hibbur_SeferRazielAndSeferHarazim a mdr:Hibbur ;
@@ -1967,6 +2189,8 @@ mdr:Hibbur_SeferRazielAndSeferHarazim a mdr:Hibbur ;
         mdr:idx_Strack_3_15_1.0,
         mdr:idx_Wiki_3_15_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_3_15_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:15:1.0" .
 
 mdr:Hibbur_SeferYetzirahBookOfFormation a mdr:Hibbur ;
@@ -1982,6 +2206,8 @@ mdr:Hibbur_SeferYetzirahBookOfFormation a mdr:Hibbur ;
         mdr:idx_Strack_183_T,
         mdr:idx_Wiki_183_T ;
     mdr:hasMazal mdr:mazal_NLI_183_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "183:T" .
 
 mdr:Hibbur_SekhelTov a mdr:Hibbur ;
@@ -1998,6 +2224,8 @@ mdr:Hibbur_SekhelTov a mdr:Hibbur ;
         mdr:idx_Strack_1.1-3_1_1.0,
         mdr:idx_Wiki_1.1-3_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1-3_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicCommentary,
+        mdr:Mishpacha_YalqutimAnthologies ;
     bf:subject mdr:Concept_BereshitVayikra ;
     dcterms:identifier "1.1-3:1:1.0" .
 
@@ -2013,6 +2241,7 @@ mdr:Hibbur_SemahotDeRabbiHiyya a mdr:Hibbur ;
         mdr:idx_Resp_3_21_1.0,
         mdr:idx_Strack_3_21_1.0,
         mdr:idx_Wiki_3_21_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:21:1.0" .
 
 mdr:Hibbur_SermonForTheDayOfConsolation a mdr:Hibbur ;
@@ -2027,6 +2256,8 @@ mdr:Hibbur_SermonForTheDayOfConsolation a mdr:Hibbur ;
         mdr:idx_Resp_3_4_1.0,
         mdr:idx_Strack_3_4_1.0,
         mdr:idx_Wiki_3_4_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AssertedText,
+        mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     dcterms:identifier "3:4:1.0" .
 
 mdr:Hibbur_SermonOnPsalm4010BisartiTzedek a mdr:Hibbur ;
@@ -2041,6 +2272,7 @@ mdr:Hibbur_SermonOnPsalm4010BisartiTzedek a mdr:Hibbur ;
         mdr:idx_Resp_3_5_1.0,
         mdr:idx_Strack_3_5_1.0,
         mdr:idx_Wiki_3_5_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     dcterms:identifier "3:5:1.0" .
 
 mdr:Hibbur_SermonsOfRYIbnShuAyb a mdr:Hibbur ;
@@ -2056,6 +2288,7 @@ mdr:Hibbur_SermonsOfRYIbnShuAyb a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_9_1.0,
         mdr:idx_Strack_1.1-5_9_1.0,
         mdr:idx_Wiki_1.1-5_9_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:9:1.0" .
 
@@ -2071,6 +2304,7 @@ mdr:Hibbur_SevenChaptersOfRabbiEliezer a mdr:Hibbur ;
         mdr:idx_Resp_3_1_1.0,
         mdr:idx_Strack_3_1_1.0,
         mdr:idx_Wiki_3_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "3:1:1.0" .
 
 mdr:Hibbur_ShemotRabbah a mdr:Hibbur ;
@@ -2087,7 +2321,8 @@ mdr:Hibbur_ShemotRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.2_1_1.0,
         mdr:idx_Wiki_1.2_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.2_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Shemot ;
     dcterms:identifier "1.2:1:1.0" .
 
@@ -2104,7 +2339,8 @@ mdr:Hibbur_ShemotRabbahPart1 a mdr:Hibbur ;
         mdr:idx_Resp_1.2_1_1.1,
         mdr:idx_Strack_1.2_1_1.1,
         mdr:idx_Wiki_1.2_1_1.1 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     bf:subject mdr:Concept_Shemot ;
     dcterms:identifier "1.2:1:1.1" .
 
@@ -2121,7 +2357,10 @@ mdr:Hibbur_ShemotRabbahPart2 a mdr:Hibbur ;
         mdr:idx_Resp_1.2_1_1.2,
         mdr:idx_Strack_1.2_1_1.2,
         mdr:idx_Wiki_1.2_1_1.2 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Shemot ;
     dcterms:identifier "1.2:1:1.2" .
 
@@ -2138,6 +2377,8 @@ mdr:Hibbur_ShiurKomah a mdr:Hibbur ;
         mdr:idx_Strack_347_T,
         mdr:idx_Wiki_347_T ;
     mdr:hasMazal mdr:mazal_NLI_347_T ;
+    mdr:memberOfFamily mdr:Mishpacha_HekhalotAndMysticism,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "347:T" .
 
 mdr:Hibbur_SongOfSongsRabbah a mdr:Hibbur ;
@@ -2154,7 +2395,10 @@ mdr:Hibbur_SongOfSongsRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.17_1_1.0,
         mdr:idx_Wiki_1.17_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.17_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AmoraicMidrash,
+        mdr:Mishpacha_MidrashRabbah,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_ShirHashirim ;
     dcterms:identifier "1.17:1:1.0" .
 
@@ -2172,6 +2416,9 @@ mdr:Hibbur_SongOfSongsZuta a mdr:Hibbur ;
         mdr:idx_Strack_1.17_2_1.0,
         mdr:idx_Wiki_1.17_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.17_2_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash,
+        mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_ShirHashirim ;
     dcterms:identifier "1.17:2:1.0" .
 
@@ -2188,6 +2435,9 @@ mdr:Hibbur_StoryOfHanukkah a mdr:Hibbur ;
         mdr:idx_Strack_150_T,
         mdr:idx_Wiki_150_T ;
     mdr:hasMazal mdr:mazal_NLI_150_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_ReworkedSecondTempleLiterature,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "150:T" .
 
 mdr:Hibbur_StoryOfJudith a mdr:Hibbur ;
@@ -2202,6 +2452,7 @@ mdr:Hibbur_StoryOfJudith a mdr:Hibbur ;
         mdr:idx_Resp_160_T,
         mdr:idx_Strack_160_T,
         mdr:idx_Wiki_160_T ;
+    mdr:memberOfFamily mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     dcterms:identifier "160:T" .
 
 mdr:Hibbur_StoryOfSusanna a mdr:Hibbur ;
@@ -2216,6 +2467,7 @@ mdr:Hibbur_StoryOfSusanna a mdr:Hibbur ;
         mdr:idx_Resp_3_7_1.0,
         mdr:idx_Strack_3_7_1.0,
         mdr:idx_Wiki_3_7_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     dcterms:identifier "3:7:1.0" .
 
 mdr:Hibbur_TanhumaBuber a mdr:Hibbur ;
@@ -2231,7 +2483,8 @@ mdr:Hibbur_TanhumaBuber a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_2_5.0,
         mdr:idx_Strack_1.1-5_2_5.0,
         mdr:idx_Wiki_1.1-5_2_5.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:5.0" .
 
@@ -2249,7 +2502,8 @@ mdr:Hibbur_TanhumaYelamdenu a mdr:Hibbur ;
         mdr:idx_Strack_1.1-5_2_1.0,
         mdr:idx_Wiki_1.1-5_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_2_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:1.0" .
 
@@ -2266,6 +2520,8 @@ mdr:Hibbur_TannaDeVeiEliyahu a mdr:Hibbur ;
         mdr:idx_Strack_354_T,
         mdr:idx_Wiki_354_T ;
     mdr:hasMazal mdr:mazal_NLI_354_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "354:T" .
 
 mdr:Hibbur_TannaDeVeiEliyahuRabbahSederEliyahuRabbah a mdr:Hibbur ;
@@ -2280,6 +2536,8 @@ mdr:Hibbur_TannaDeVeiEliyahuRabbahSederEliyahuRabbah a mdr:Hibbur ;
         mdr:idx_Resp_36_T,
         mdr:idx_Strack_36_T,
         mdr:idx_Wiki_36_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "36:T" .
 
 mdr:Hibbur_TannaDeVeiEliyahuZuta a mdr:Hibbur ;
@@ -2294,6 +2552,8 @@ mdr:Hibbur_TannaDeVeiEliyahuZuta a mdr:Hibbur ;
         mdr:idx_Resp_358_T,
         mdr:idx_Strack_358_T,
         mdr:idx_Wiki_358_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_LateMidrash ;
     dcterms:identifier "358:T" .
 
 mdr:Hibbur_TheCreationOfTheEmbryo a mdr:Hibbur ;
@@ -2308,6 +2568,7 @@ mdr:Hibbur_TheCreationOfTheEmbryo a mdr:Hibbur ;
         mdr:idx_Resp_184_T,
         mdr:idx_Strack_184_T,
         mdr:idx_Wiki_184_T ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "184:T" .
 
 mdr:Hibbur_ThroneAndHippodromeOfKingSolomon a mdr:Hibbur ;
@@ -2322,6 +2583,8 @@ mdr:Hibbur_ThroneAndHippodromeOfKingSolomon a mdr:Hibbur ;
         mdr:idx_Resp_324_T,
         mdr:idx_Strack_324_T,
         mdr:idx_Wiki_324_T ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicProse,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "324:T" .
 
 mdr:Hibbur_ToratHaminhah a mdr:Hibbur ;
@@ -2337,6 +2600,7 @@ mdr:Hibbur_ToratHaminhah a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_6_1.0,
         mdr:idx_Strack_1.1-5_6_1.0,
         mdr:idx_Wiki_1.1-5_6_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:6:1.0" .
 
@@ -2352,6 +2616,8 @@ mdr:Hibbur_UnknownGenizahMidrashimTanhumaStyle a mdr:Hibbur ;
         mdr:idx_Resp_4_1_1.1,
         mdr:idx_Strack_4_1_1.1,
         mdr:idx_Wiki_4_1_1.1 ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     dcterms:identifier "4:1:1.1" .
 
 mdr:Hibbur_UnknownMidrashEsther a mdr:Hibbur ;
@@ -2367,6 +2633,7 @@ mdr:Hibbur_UnknownMidrashEsther a mdr:Hibbur ;
         mdr:idx_Resp_1.21_7_1.0,
         mdr:idx_Strack_1.21_7_1.0,
         mdr:idx_Wiki_1.21_7_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     bf:subject mdr:Concept_Esther ;
     dcterms:identifier "1.21:7:1.0" .
 
@@ -2398,7 +2665,9 @@ mdr:Hibbur_VayikraRabbah a mdr:Hibbur ;
         mdr:idx_Strack_1.3_1_1.0,
         mdr:idx_Wiki_1.3_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.3_1_1.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_AmoraicMidrash,
+        mdr:Mishpacha_MidrashRabbah ;
     bf:subject mdr:Concept_Vayikra ;
     dcterms:identifier "1.3:1:1.0" .
 
@@ -2415,6 +2684,9 @@ mdr:Hibbur_VisionOfDaniel a mdr:Hibbur ;
         mdr:idx_Strack_112_T,
         mdr:idx_Wiki_112_T ;
     mdr:hasMazal mdr:mazal_NLI_112_T ;
+    mdr:memberOfFamily mdr:Mishpacha_Eschatology,
+        mdr:Mishpacha_ReworkedSecondTempleLiterature,
+        mdr:Mishpacha_SmallerMidrashim ;
     dcterms:identifier "112:T" .
 
 mdr:Hibbur_YalkutMakhiri a mdr:Hibbur ;
@@ -2430,6 +2702,7 @@ mdr:Hibbur_YalkutMakhiri a mdr:Hibbur ;
         mdr:idx_Resp_1.6-24_1_1.0,
         mdr:idx_Strack_1.6-24_1_1.0,
         mdr:idx_Wiki_1.6-24_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     bf:subject mdr:Concept_NeviimKetuvim ;
     dcterms:identifier "1.6-24:1:1.0" .
 
@@ -2446,6 +2719,7 @@ mdr:Hibbur_YalkutReuveni a mdr:Hibbur ;
         mdr:idx_Resp_1.1-5_7_1.0,
         mdr:idx_Strack_1.1-5_7_1.0,
         mdr:idx_Wiki_1.1-5_7_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:7:1.0" .
 
@@ -2463,6 +2737,7 @@ mdr:Hibbur_YalkutShimoni a mdr:Hibbur ;
         mdr:idx_Strack_1_1_1.0,
         mdr:idx_Wiki_1_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1_1_1.0 ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     bf:subject mdr:Concept_Tanakh ;
     dcterms:identifier "1:1:1.0" .
 
@@ -2475,7 +2750,8 @@ mdr:Hibbur_YelamdenuMidrashim a mdr:Hibbur ;
         mdr:idx_EJ_1.1-5_2_2.0,
         mdr:idx_Resp_1.1-5_2_2.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_2_2.0 ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:2.0" .
 
@@ -2490,6 +2766,14 @@ mdr:Concept_SederNezikin a skos:Concept ;
     skos:inScheme mdr:MishnahScheme ;
     skos:prefLabel "Seder Nezikin"@en,
         "סדר נזיקין"@he .
+
+mdr:Mishpacha_JudeoArabicMidrash a mdr:Mishpacha ;
+    rdfs:label "Judeo-Arabic Midrash"@en,
+        "מדרש בערבית־יהודית"@he .
+
+mdr:Mishpacha_TargumicMidrash a mdr:Mishpacha ;
+    rdfs:label "Targumic Midrash"@en,
+        "מדרש תרגומי"@he .
 
 mdr:idx_BL_1.1-2_1_1.0 a mdr:IndexEntry ;
     mdr:coverageStatus mdr:Absent ;
@@ -9554,6 +9838,18 @@ mdr:Concept_Yonah a skos:Concept ;
     skos:prefLabel "Jonah"@en,
         "יונה"@he .
 
+mdr:Mishpacha_AssertedText a mdr:Mishpacha ;
+    rdfs:label "Asserted Text"@en,
+        "טקסט מוצהר"@he .
+
+mdr:Mishpacha_Likutim a mdr:Mishpacha ;
+    rdfs:label "Likutim"@en,
+        "ליקוטים"@he .
+
+mdr:Mishpacha_TannaiticMidrash a mdr:Mishpacha ;
+    rdfs:label "Tannaitic Midrash"@en,
+        "מדרש תנאי"@he .
+
 mdr:TalmudScheme a skos:ConceptScheme ;
     rdfs:label "Talmud Scheme"@en,
         "מבנה התלמוד"@he .
@@ -9757,6 +10053,10 @@ mdr:idx_Wiki_150_T a mdr:IndexEntry ;
     mdr:coverageStatus mdr:Absent ;
     mdr:inCatalog mdr:Catalog_Wikipedia .
 
+mdr:Mishpacha_EnumerationMidrash a mdr:Mishpacha ;
+    rdfs:label "Enumeration Midrash"@en,
+        "מדרשי מניין"@he .
+
 mdr:idx_EJ_1.1-5_2_1.0 a mdr:IndexEntry ;
     rdfs:label "Tanḥuma"@en ;
     mdr:coverageStatus mdr:Standalone ;
@@ -9930,6 +10230,14 @@ mdr:MishnahScheme a skos:ConceptScheme ;
     rdfs:label "Mishnah Scheme"@en,
         "מבנה המשנה"@he .
 
+mdr:Mishpacha_AshkenaziLibraryMidrashim a mdr:Mishpacha ;
+    rdfs:label "Ashkenazi Library Midrashim"@en,
+        "מדרשי הספרייה האשכנזית"@he .
+
+mdr:Mishpacha_Chronology a mdr:Mishpacha ;
+    rdfs:label "Chronology"@en,
+        "כרונולוגיה"@he .
+
 mdr:idx_Reizel_1.1-5_2_1.0 a mdr:IndexEntry ;
     rdfs:label "תנחומא ילמדנו"@he ;
     mdr:coverageStatus mdr:Standalone ;
@@ -9962,9 +10270,17 @@ mdr:idx_Wiki_1.1-5_2_1.0 a mdr:IndexEntry ;
             bf:source mdr:Catalog_Wikipedia ;
             rdf:value "19" ] .
 
-mdr:Mishpacha_TanhumaYelamdenu a mdr:Mishpacha ;
-    rdfs:label "Tanhuma–Yelamdenu"@en,
-        "תנחומא-ילמדנו"@he .
+mdr:Mishpacha_Eschatology a mdr:Mishpacha ;
+    rdfs:label "Eschatology"@en,
+        "אסכטולוגיה"@he .
+
+mdr:Mishpacha_MedievalMidrashDerashutMusar a mdr:Mishpacha ;
+    rdfs:label "Medieval Midrash/Derashut/Musar"@en,
+        "מדרש, דרשנות ומוסר בימי הביניים"@he .
+
+mdr:Mishpacha_YemeniteMidrashim a mdr:Mishpacha ;
+    rdfs:label "Yemenite Midrashim"@en,
+        "מדרשי תימן"@he .
 
 mdr:Concept_Avot a skos:Concept ;
     skos:broader mdr:Concept_SederNezikin ;
@@ -10007,6 +10323,10 @@ mdr:Concept_Tehillim a skos:Concept ;
     skos:prefLabel "Psalms"@en,
         "תהלים"@he .
 
+mdr:Mishpacha_AggadicCommentary a mdr:Mishpacha ;
+    rdfs:label "Aggadic Commentary"@en,
+        "פירוש אגדי"@he .
+
 mdr:Concept_ChameshMegillot a skos:Concept ;
     skos:broader mdr:Concept_NeviimKetuvim ;
     skos:inScheme mdr:TanakhScheme ;
@@ -10014,12 +10334,20 @@ mdr:Concept_ChameshMegillot a skos:Concept ;
     skos:prefLabel "Five Megillot"@en,
         "חמש מגילות"@he .
 
+mdr:Mishpacha_ReworkedSecondTempleLiterature a mdr:Mishpacha ;
+    rdfs:label "Reworked Second Temple Literature"@en,
+        "עיבודים של ספרות בית שני"@he .
+
 mdr:Concept_Shemot a skos:Concept ;
     skos:broader mdr:Concept_Torah ;
     skos:inScheme mdr:TanakhScheme ;
     skos:notation "1.2" ;
     skos:prefLabel "Exodus"@en,
         "שמות"@he .
+
+mdr:Mishpacha_YalqutimAnthologies a mdr:Mishpacha ;
+    rdfs:label "Yalqutim (Anthologies)"@en,
+        "ילקוטים"@he .
 
 mdr:Concept_NeviimKetuvim a skos:Concept ;
     skos:broader mdr:Concept_Tanakh ;
@@ -10036,12 +10364,20 @@ mdr:idx_FB_1.17-21_1_1.0 a mdr:IndexEntry ;
             bf:source mdr:Catalog_Friedberg ;
             rdf:value "37" ] .
 
+mdr:Mishpacha_AmoraicMidrash a mdr:Mishpacha ;
+    rdfs:label "Amoraic Midrash"@en,
+        "מדרש אמוראי"@he .
+
 mdr:Concept_Bereshit a skos:Concept ;
     skos:broader mdr:Concept_Torah ;
     skos:inScheme mdr:TanakhScheme ;
     skos:notation "1.1" ;
     skos:prefLabel "Genesis"@en,
         "בראשית"@he .
+
+mdr:Mishpacha_AggadicProse a mdr:Mishpacha ;
+    rdfs:label "Aggadic Prose"@en,
+        "סיפורת אגדית"@he .
 
 mdr:idx_FB_1.1-5_1_1.0 a mdr:IndexEntry ;
     rdfs:label "מדרש רבה על התורה"@he ;
@@ -10051,9 +10387,21 @@ mdr:idx_FB_1.1-5_1_1.0 a mdr:IndexEntry ;
             bf:source mdr:Catalog_Friedberg ;
             rdf:value "36" ] .
 
+mdr:Mishpacha_HekhalotAndMysticism a mdr:Mishpacha ;
+    rdfs:label "Hekhalot and Mysticism"@en,
+        "ספרות ההיכלות ומיסטיקה"@he .
+
+mdr:Mishpacha_TanhumaYelamdenu a mdr:Mishpacha ;
+    rdfs:label "Tanhuma–Yelamdenu"@en,
+        "תנחומא-ילמדנו"@he .
+
 mdr:Mishpacha_MidrashRabbah a mdr:Mishpacha ;
     rdfs:label "Midrash Rabbah"@en,
         "מדרש רבה"@he .
+
+mdr:Mishpacha_ScrollMidrashim a mdr:Mishpacha ;
+    rdfs:label "Scroll Midrashim"@en,
+        "מדרשי מגילות"@he .
 
 mdr:Concept_Esther a skos:Concept ;
     skos:broader mdr:Concept_ChameshMegillot ;
@@ -10066,12 +10414,24 @@ mdr:TanakhScheme a skos:ConceptScheme ;
     rdfs:label "Tanakh Scheme"@en,
         "מבנה התנ\"ך"@he .
 
+mdr:Mishpacha_LateMidrash a mdr:Mishpacha ;
+    rdfs:label "Late Midrash"@en,
+        "מדרש מאוחר"@he .
+
 mdr:Concept_Torah a skos:Concept ;
     skos:broader mdr:Concept_Tanakh ;
     skos:inScheme mdr:TanakhScheme ;
     skos:notation "1.1-5" ;
     skos:prefLabel "Torah"@en,
         "תורה"@he .
+
+mdr:Mishpacha_AggadicMidrash a mdr:Mishpacha ;
+    rdfs:label "Aggadic Midrash"@en,
+        "מדרש אגדה"@he .
+
+mdr:Mishpacha_SmallerMidrashim a mdr:Mishpacha ;
+    rdfs:label "Smaller Midrashim"@en,
+        "מדרשים קטנים"@he .
 
 mdr:Catalog_BialikLerner a mdr:Catalog ;
     rdfs:label "Bialik-Lerner"@en,

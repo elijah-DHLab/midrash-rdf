@@ -141,7 +141,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h1>Midrashic Compositions RDF Dataset</h1>
 <p class="subtitle">Technical documentation — ontology, modelling decisions, and query reference</p>
-<p class="version-line">Version 1.0.0 (first public release) · 9,224 triples · Turtle 1.1 · BIBFRAME-aligned</p>
+<p class="version-line">Version 1.0.0 (first public release) · 9,563 triples · Turtle 1.1 · BIBFRAME-aligned</p>
 
 <h2 id="scope">Scope &amp; audience</h2>
 
@@ -158,13 +158,13 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <h2 id="glance">Dataset at a glance</h2>
 
 <div class="stat-grid">
-  <div class="stat"><b>9,224</b><span>RDF triples</span></div>
+  <div class="stat"><b>9,563</b><span>RDF triples</span></div>
   <div class="stat"><b>159</b><span>compositions (Hibbur)</span></div>
   <div class="stat"><b>1,247</b><span>index entries</span></div>
   <div class="stat"><b>8</b><span>catalogs</span></div>
   <div class="stat"><b>85</b><span>authority records</span></div>
   <div class="stat"><b>28</b><span>SKOS concepts</span></div>
-  <div class="stat"><b>2</b><span>textual families</span></div>
+  <div class="stat"><b>23</b><span>families</span></div>
   <div class="stat"><b>515</b><span>identifier nodes</span></div>
 </div>
 
@@ -180,7 +180,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <tr><td><code>mdr:Catalog</code></td><td class="num">8</td><td>External reference catalogs</td></tr>
 <tr><td><code>skos:ConceptScheme</code></td><td class="num">3</td><td>Tanakh, Mishnah, Talmud</td></tr>
 <tr><td><code>mdr:CoverageStatus</code></td><td class="num">3</td><td>Standalone, Subsumed, Absent</td></tr>
-<tr><td><code>mdr:Mishpacha</code></td><td class="num">2</td><td>Textual families</td></tr>
+<tr><td><code>mdr:Mishpacha</code></td><td class="num">23</td><td>Families (textual families and genre groupings, from the source spreadsheet)</td></tr>
 <tr><td><code>mdr:AttestationStatus</code></td><td class="num">2</td><td>Attested, Hypothetical</td></tr>
 <tr><td><code>mdr:AuthorityFile</code></td><td class="num">1</td><td>National Library of Israel</td></tr>
 </tbody>
@@ -236,9 +236,9 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <table>
 <thead><tr><th>File</th><th class="num">Triples</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>midrash-rdf-v1.ttl</code></td><td class="num">9,224</td><td><b>Authoritative file.</b> Ontology and instance data in a single graph.</td></tr>
+<tr><td><code>midrash-rdf-v1.ttl</code></td><td class="num">9,563</td><td><b>Authoritative file.</b> Ontology and instance data in a single graph.</td></tr>
 <tr><td><code>midrash-ontology-v1.ttl</code></td><td class="num">136</td><td>TBox only — class and property declarations, controlled-vocabulary individuals.</td></tr>
-<tr><td><code>midrash-data-v1.ttl</code></td><td class="num">9,088</td><td>ABox only — instances. Requires the ontology file for interpretation.</td></tr>
+<tr><td><code>midrash-data-v1.ttl</code></td><td class="num">9,427</td><td>ABox only — instances. Requires the ontology file for interpretation.</td></tr>
 <tr><td><code>midrash-rdf-guide-v1.html</code></td><td class="num">—</td><td>This document.</td></tr>
 <tr><td><code>known-data-issues.csv</code></td><td class="num">—</td><td>Resource-level register of unresolved data conflicts.</td></tr>
 <tr><td><code>scholarly-rationale.pdf</code></td><td class="num">—</td><td>Scholarly justification of the model and its source criticism.</td></tr>
@@ -271,7 +271,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <tr><td><span class="badge b-entry">IndexEntry</span></td><td><code>mdr:subbedUnder</code></td><td><span class="badge b-entry">IndexEntry</span></td><td class="num">84</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:attestationStatus</code></td><td><span class="badge b-status">AttestationStatus</span></td><td class="num">159</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:hasMazal</code></td><td>Mazal</td><td class="num">85</td></tr>
-<tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:memberOfFamily</code></td><td><span class="badge b-hub">Mishpacha</span></td><td class="num">25</td></tr>
+<tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:memberOfFamily</code></td><td><span class="badge b-hub">Mishpacha</span></td><td class="num">301</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:aboutScripture</code></td><td><span class="badge b-skos">Concept</span></td><td class="num">69</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:aboutRabbinicText</code></td><td><span class="badge b-skos">Concept</span></td><td class="num">5</td></tr>
 <tr><td>Mazal</td><td><code>mdr:inAuthorityFile</code></td><td>AuthorityFile</td><td class="num">85</td></tr>
@@ -632,9 +632,10 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <pre><code><span class="u">mdr:Mishpacha_MidrashRabbah</span> <span class="p">a</span> <span class="u">mdr:Mishpacha</span> ;
     <span class="p">rdfs:label</span> <span class="s">"Midrash Rabbah"</span>@en , <span class="s">"מדרש רבה"</span>@he .
 
-<span class="u">mdr:Hibbur_BereshitRabbah</span> <span class="p">mdr:memberOfFamily</span> <span class="u">mdr:Mishpacha_MidrashRabbah</span> .</code></pre>
+<span class="u">mdr:Hibbur_BereshitRabbah</span> <span class="p">mdr:memberOfFamily</span> <span class="u">mdr:Mishpacha_AggadicMidrash</span> ,
+        <span class="u">mdr:Mishpacha_AmoraicMidrash</span> , <span class="u">mdr:Mishpacha_MidrashRabbah</span> .</code></pre>
 
-<p>Membership is asserted from the composition. <code>mdr:hasFamilyMember</code> is declared as the inverse and may be materialised by a reasoner; it is not asserted in the data.</p>
+<p>Membership is not exclusive: a composition may belong to several families (154 of the 159 compositions belong to at least one; Genesis Rabbah belongs to three). Membership is asserted from the composition. <code>mdr:hasFamilyMember</code> is declared as the inverse and may be materialised by a reasoner; it is not asserted in the data.</p>
 
 <h2 id="p-concept">Pattern: subject concept</h2>
 

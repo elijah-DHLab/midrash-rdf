@@ -366,11 +366,71 @@ mdr:Concept_Talmud a skos:Concept ;
 mdr:Mishpacha_MidrashRabbah a mdr:Mishpacha ;
     rdfs:label "Midrash Rabbah"@en, "מדרש רבה"@he .
 
-mdr:Mishpacha_MidrashRabbah a mdr:Mishpacha ;
-    rdfs:label "Midrash Rabbah"@en, "מדרש רבה"@he .
-
 mdr:Mishpacha_TanhumaYelamdenu a mdr:Mishpacha ;
     rdfs:label "Tanhuma–Yelamdenu"@en, "תנחומא-ילמדנו"@he .
+
+mdr:Mishpacha_AggadicCommentary a mdr:Mishpacha ;
+    rdfs:label "Aggadic Commentary"@en, "פירוש אגדי"@he .
+
+mdr:Mishpacha_AggadicMidrash a mdr:Mishpacha ;
+    rdfs:label "Aggadic Midrash"@en, "מדרש אגדה"@he .
+
+mdr:Mishpacha_AggadicProse a mdr:Mishpacha ;
+    rdfs:label "Aggadic Prose"@en, "סיפורת אגדית"@he .
+
+mdr:Mishpacha_AmoraicMidrash a mdr:Mishpacha ;
+    rdfs:label "Amoraic Midrash"@en, "מדרש אמוראי"@he .
+
+mdr:Mishpacha_AshkenaziLibraryMidrashim a mdr:Mishpacha ;
+    rdfs:label "Ashkenazi Library Midrashim"@en, "מדרשי הספרייה האשכנזית"@he .
+
+mdr:Mishpacha_AssertedText a mdr:Mishpacha ;
+    rdfs:label "Asserted Text"@en, "טקסט מוצהר"@he .
+
+mdr:Mishpacha_Chronology a mdr:Mishpacha ;
+    rdfs:label "Chronology"@en, "כרונולוגיה"@he .
+
+mdr:Mishpacha_EnumerationMidrash a mdr:Mishpacha ;
+    rdfs:label "Enumeration Midrash"@en, "מדרשי מניין"@he .
+
+mdr:Mishpacha_Eschatology a mdr:Mishpacha ;
+    rdfs:label "Eschatology"@en, "אסכטולוגיה"@he .
+
+mdr:Mishpacha_HekhalotAndMysticism a mdr:Mishpacha ;
+    rdfs:label "Hekhalot and Mysticism"@en, "ספרות ההיכלות ומיסטיקה"@he .
+
+mdr:Mishpacha_JudeoArabicMidrash a mdr:Mishpacha ;
+    rdfs:label "Judeo-Arabic Midrash"@en, "מדרש בערבית־יהודית"@he .
+
+mdr:Mishpacha_LateMidrash a mdr:Mishpacha ;
+    rdfs:label "Late Midrash"@en, "מדרש מאוחר"@he .
+
+mdr:Mishpacha_Likutim a mdr:Mishpacha ;
+    rdfs:label "Likutim"@en, "ליקוטים"@he .
+
+mdr:Mishpacha_MedievalMidrashDerashutMusar a mdr:Mishpacha ;
+    rdfs:label "Medieval Midrash/Derashut/Musar"@en, "מדרש, דרשנות ומוסר בימי הביניים"@he .
+
+mdr:Mishpacha_ReworkedSecondTempleLiterature a mdr:Mishpacha ;
+    rdfs:label "Reworked Second Temple Literature"@en, "עיבודים של ספרות בית שני"@he .
+
+mdr:Mishpacha_ScrollMidrashim a mdr:Mishpacha ;
+    rdfs:label "Scroll Midrashim"@en, "מדרשי מגילות"@he .
+
+mdr:Mishpacha_SmallerMidrashim a mdr:Mishpacha ;
+    rdfs:label "Smaller Midrashim"@en, "מדרשים קטנים"@he .
+
+mdr:Mishpacha_TannaiticMidrash a mdr:Mishpacha ;
+    rdfs:label "Tannaitic Midrash"@en, "מדרש תנאי"@he .
+
+mdr:Mishpacha_TargumicMidrash a mdr:Mishpacha ;
+    rdfs:label "Targumic Midrash"@en, "מדרש תרגומי"@he .
+
+mdr:Mishpacha_YalqutimAnthologies a mdr:Mishpacha ;
+    rdfs:label "Yalqutim (Anthologies)"@en, "ילקוטים"@he .
+
+mdr:Mishpacha_YemeniteMidrashim a mdr:Mishpacha ;
+    rdfs:label "Yemenite Midrashim"@en, "מדרשי תימן"@he .
 
 
 ###################################################################
@@ -383,7 +443,9 @@ mdr:Hibbur_MidrashRabbahTorah a mdr:Hibbur ;
     rdfs:label "מדרש רבה על התורה"@he ;
     dcterms:identifier "1.1-5:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_1_1.0 ;
@@ -452,7 +514,10 @@ mdr:Hibbur_BereshitRabbah a mdr:Hibbur ;
     rdfs:label "בראשית רבה"@he ;
     dcterms:identifier "1.1:1:1.1" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_MidrashRabbah ;
     mdr:aboutScripture mdr:Concept_Bereshit ;
     bf:subject mdr:Concept_Bereshit ;
     mdr:hasMazal mdr:mazal_NLI_1.1_1_1.1 ;
@@ -536,7 +601,10 @@ mdr:Hibbur_BereshitRabbahVayechi a mdr:Hibbur ;
     rdfs:label "בראשית רבה - ויחי"@he ;
     dcterms:identifier "1.1:1:1.2" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_MidrashRabbah ;
     mdr:aboutScripture mdr:Concept_Bereshit ;
     bf:subject mdr:Concept_Bereshit ;
     mdr:hasCatalogEntry
@@ -597,7 +665,9 @@ mdr:Hibbur_ShemotRabbah a mdr:Hibbur ;
     rdfs:label "שמות רבה"@he ;
     dcterms:identifier "1.2:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Shemot ;
     bf:subject mdr:Concept_Shemot ;
     mdr:hasMazal mdr:mazal_NLI_1.2_1_1.0 ;
@@ -675,7 +745,9 @@ mdr:Hibbur_ShemotRabbahPart1 a mdr:Hibbur ;
     rdfs:label "שמות רבה - חלק א"@he ;
     dcterms:identifier "1.2:1:1.1" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Shemot ;
     bf:subject mdr:Concept_Shemot ;
     mdr:hasCatalogEntry
@@ -742,7 +814,11 @@ mdr:Hibbur_ShemotRabbahPart2 a mdr:Hibbur ;
     rdfs:label "שמות רבה - חלק ב"@he ;
     dcterms:identifier "1.2:1:1.2" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Shemot ;
     bf:subject mdr:Concept_Shemot ;
     mdr:hasCatalogEntry
@@ -809,7 +885,10 @@ mdr:Hibbur_VayikraRabbah a mdr:Hibbur ;
     rdfs:label "ויקרא רבה"@he ;
     dcterms:identifier "1.3:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_MidrashRabbah ;
     mdr:aboutScripture mdr:Concept_Vayikra ;
     bf:subject mdr:Concept_Vayikra ;
     mdr:hasMazal mdr:mazal_NLI_1.3_1_1.0 ;
@@ -893,7 +972,9 @@ mdr:Hibbur_NumbersRabbah a mdr:Hibbur ;
     rdfs:label "במדבר רבה"@he ;
     dcterms:identifier "1.4:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Bamidbar ;
     bf:subject mdr:Concept_Bamidbar ;
     mdr:hasMazal mdr:mazal_NLI_1.4_1_1.0 ;
@@ -971,7 +1052,10 @@ mdr:Hibbur_NumbersRabbahPart1 a mdr:Hibbur ;
     rdfs:label "במדבר רבה א"@he ;
     dcterms:identifier "1.4:1:1.1" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Bamidbar ;
     bf:subject mdr:Concept_Bamidbar ;
     mdr:hasCatalogEntry
@@ -1035,7 +1119,10 @@ mdr:Hibbur_NumbersRabbahPart2 a mdr:Hibbur ;
     rdfs:label "במדבר רבה ב"@he ;
     dcterms:identifier "1.4:1:1.2" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Bamidbar ;
     bf:subject mdr:Concept_Bamidbar ;
     mdr:hasCatalogEntry
@@ -1099,7 +1186,11 @@ mdr:Hibbur_DeuteronomyRabbah a mdr:Hibbur ;
     rdfs:label "דברים רבה"@he ;
     dcterms:identifier "1.5:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     mdr:aboutScripture mdr:Concept_Devarim ;
     bf:subject mdr:Concept_Devarim ;
     mdr:hasMazal mdr:mazal_NLI_1.5_1_1.0 ;
@@ -1183,7 +1274,10 @@ mdr:Hibbur_DeuteronomyRabbahLieberman a mdr:Hibbur ;
     rdfs:label "דברים רבה ליברמן"@he ;
     dcterms:identifier "1.5:1:2.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     mdr:aboutScripture mdr:Concept_Devarim ;
     bf:subject mdr:Concept_Devarim ;
     mdr:hasCatalogEntry
@@ -1239,7 +1333,9 @@ mdr:Hibbur_TanhumaYelamdenu a mdr:Hibbur ;
     rdfs:label "תנחומא - ילמדנו"@he ;
     dcterms:identifier "1.1-5:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_2_1.0 ;
@@ -1320,7 +1416,9 @@ mdr:Hibbur_YelamdenuMidrashim a mdr:Hibbur ;
     rdfs:label "מדרשי ילמדנו"@he ;
     dcterms:identifier "1.1-5:2:2.0" ;
     mdr:attestationStatus mdr:Hypothetical ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_2_2.0 ;
@@ -1367,7 +1465,9 @@ mdr:Hibbur_PrintedTanhumaConstantinople a mdr:Hibbur ;
     rdfs:label "תנחומא הנדפס - קושטא"@he ;
     dcterms:identifier "1.1-5:2:3.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -1431,7 +1531,9 @@ mdr:Hibbur_PrintedTanhumaMantua a mdr:Hibbur ;
     rdfs:label "תנחומא הנדפס - מנטובה"@he ;
     dcterms:identifier "1.1-5:2:4.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -1492,7 +1594,9 @@ mdr:Hibbur_TanhumaBuber a mdr:Hibbur ;
     rdfs:label "תנחומא בובר"@he ;
     dcterms:identifier "1.1-5:2:5.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_TanhumaYelamdenu ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -1559,7 +1663,9 @@ mdr:Hibbur_MidrashRabbahOnTheFiveMegillot a mdr:Hibbur ;
     rdfs:label "מדרש רבה על חמש מגילות"@he ;
     dcterms:identifier "1.17-21:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_ChameshMegillot ;
     bf:subject mdr:Concept_ChameshMegillot ;
     mdr:hasMazal mdr:mazal_NLI_1.17-21_1_1.0 ;
@@ -1628,7 +1734,11 @@ mdr:Hibbur_SongOfSongsRabbah a mdr:Hibbur ;
     rdfs:label "שיר השירים רבה"@he ;
     dcterms:identifier "1.17:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_ShirHashirim ;
     bf:subject mdr:Concept_ShirHashirim ;
     mdr:hasMazal mdr:mazal_NLI_1.17_1_1.0 ;
@@ -1712,7 +1822,10 @@ mdr:Hibbur_RuthRabbah a mdr:Hibbur ;
     rdfs:label "רות רבה"@he ;
     dcterms:identifier "1.18:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Ruth ;
     bf:subject mdr:Concept_Ruth ;
     mdr:hasMazal mdr:mazal_NLI_1.18_1_1.0 ;
@@ -1796,7 +1909,10 @@ mdr:Hibbur_LamentationsRabbah a mdr:Hibbur ;
     rdfs:label "איכה רבה"@he ;
     dcterms:identifier "1.19:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Eikhah ;
     bf:subject mdr:Concept_Eikhah ;
     mdr:hasMazal mdr:mazal_NLI_1.19_1_1.0 ;
@@ -1880,7 +1996,10 @@ mdr:Hibbur_EcclesiastesRabbah a mdr:Hibbur ;
     rdfs:label "קהלת רבה"@he ;
     dcterms:identifier "1.20:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Kohelet ;
     bf:subject mdr:Concept_Kohelet ;
     mdr:hasMazal mdr:mazal_NLI_1.20_1_1.0 ;
@@ -1964,7 +2083,10 @@ mdr:Hibbur_EstherRabbah a mdr:Hibbur ;
     rdfs:label "אסתר רבה"@he ;
     dcterms:identifier "1.21:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasMazal mdr:mazal_NLI_1.21_1_1.0 ;
@@ -2042,7 +2164,9 @@ mdr:Hibbur_EstherRabbahPart1 a mdr:Hibbur ;
     rdfs:label "אסתר רבה - חלק א"@he ;
     dcterms:identifier "1.21:1:1.1" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -2112,7 +2236,9 @@ mdr:Hibbur_EstherRabbahPart2 a mdr:Hibbur ;
     rdfs:label "אסתר רבה - חלק ב"@he ;
     dcterms:identifier "1.21:1:1.2" ;
     mdr:attestationStatus mdr:Attested ;
-    mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MidrashRabbah ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -2182,6 +2308,10 @@ mdr:Hibbur_SecondTargumToEsther a mdr:Hibbur ;
     rdfs:label "תרגום שני למגילת אסתר"@he ;
     dcterms:identifier "1.21:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ,
+        mdr:Mishpacha_TargumicMidrash ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasMazal mdr:mazal_NLI_1.21_2_1.0 ;
@@ -2248,6 +2378,9 @@ mdr:Hibbur_PesiktaDeRavKahana a mdr:Hibbur ;
     rdfs:label "פסיקתא דרב כהנא"@he ;
     dcterms:identifier "1.25:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_HaftarotMoadim ;
     bf:subject mdr:Concept_HaftarotMoadim ;
     mdr:hasMazal mdr:mazal_NLI_1.25_1_1.0 ;
@@ -2334,6 +2467,9 @@ mdr:Hibbur_PesiktaRabbati a mdr:Hibbur ;
     rdfs:label "פסיקתא רבתי"@he ;
     dcterms:identifier "1.25:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     mdr:aboutScripture mdr:Concept_HaftarotMoadim ;
     bf:subject mdr:Concept_HaftarotMoadim ;
     mdr:hasMazal mdr:mazal_NLI_1.25_2_1.0 ;
@@ -2420,6 +2556,9 @@ mdr:Hibbur_PesiktaRabbatiSectionsBeginningZehuSheNeEmrahBeRuahHaKodesh a mdr:Hib
     rdfs:label "פסיקתא רבתי לעשרת הדיברות"@he ;
     dcterms:identifier "1.25:2:1.1" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AmoraicMidrash ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_HaftarotMoadim ;
     bf:subject mdr:Concept_HaftarotMoadim ;
     mdr:hasCatalogEntry
@@ -2474,6 +2613,9 @@ mdr:Hibbur_MidrashSamuel a mdr:Hibbur ;
     rdfs:label "מדרש שמואל"@he ;
     dcterms:identifier "1.8:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_AmoraicMidrash ;
     mdr:aboutScripture mdr:Concept_Shmuel ;
     bf:subject mdr:Concept_Shmuel ;
     mdr:hasMazal mdr:mazal_NLI_1.8_1_1.0 ;
@@ -2560,6 +2702,9 @@ mdr:Hibbur_MidrashPsalms a mdr:Hibbur ;
     rdfs:label "מדרש תהלים"@he ;
     dcterms:identifier "1.14:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Tehillim ;
     bf:subject mdr:Concept_Tehillim ;
     mdr:hasMazal mdr:mazal_NLI_1.14_1_1.0 ;
@@ -2640,6 +2785,9 @@ mdr:Hibbur_MidrashPsalmsPart1 a mdr:Hibbur ;
     rdfs:label "מדרש תהלים א"@he ;
     dcterms:identifier "1.14:1:1.1" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Tehillim ;
     bf:subject mdr:Concept_Tehillim ;
     mdr:hasCatalogEntry
@@ -2703,6 +2851,9 @@ mdr:Hibbur_MidrashPsalmsPart2 a mdr:Hibbur ;
     rdfs:label "מדרש תהלים ב"@he ;
     dcterms:identifier "1.14:1:1.2" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Tehillim ;
     bf:subject mdr:Concept_Tehillim ;
     mdr:hasCatalogEntry
@@ -2766,6 +2917,9 @@ mdr:Hibbur_MidrashProverbs a mdr:Hibbur ;
     rdfs:label "מדרש משלי"@he ;
     dcterms:identifier "1.15:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Mishlei ;
     bf:subject mdr:Concept_Mishlei ;
     mdr:hasMazal mdr:mazal_NLI_1.15_1_1.0 ;
@@ -2852,6 +3006,7 @@ mdr:Hibbur_MidrashJob a mdr:Hibbur ;
     rdfs:label "מדרש איוב"@he ;
     dcterms:identifier "1.16:1:1.0" ;
     mdr:attestationStatus mdr:Hypothetical ;
+    mdr:memberOfFamily mdr:Mishpacha_AssertedText ;
     mdr:aboutScripture mdr:Concept_Iyov ;
     bf:subject mdr:Concept_Iyov ;
     mdr:hasMazal mdr:mazal_NLI_1.16_1_1.0 ;
@@ -2890,6 +3045,10 @@ mdr:Hibbur_SongOfSongsZuta a mdr:Hibbur ;
     rdfs:label "שיר השירים זוטא"@he ;
     dcterms:identifier "1.17:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_ShirHashirim ;
     bf:subject mdr:Concept_ShirHashirim ;
     mdr:hasMazal mdr:mazal_NLI_1.17_2_1.0 ;
@@ -2976,6 +3135,10 @@ mdr:Hibbur_MidrashSongOfSongs a mdr:Hibbur ;
     rdfs:label "מדרש שיר השירים"@he ;
     dcterms:identifier "1.17:3:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_ShirHashirim ;
     bf:subject mdr:Concept_ShirHashirim ;
     mdr:hasMazal mdr:mazal_NLI_1.17_3_1.0 ;
@@ -3050,6 +3213,10 @@ mdr:Hibbur_LamentationsZuta a mdr:Hibbur ;
     rdfs:label "איכה זוטא"@he ;
     dcterms:identifier "1.19:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Eikhah ;
     bf:subject mdr:Concept_Eikhah ;
     mdr:hasMazal mdr:mazal_NLI_1.19_2_1.0 ;
@@ -3128,6 +3295,9 @@ mdr:Hibbur_EcclesiastesZuta a mdr:Hibbur ;
     rdfs:label "קהלת זוטא"@he ;
     dcterms:identifier "1.20:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Kohelet ;
     bf:subject mdr:Concept_Kohelet ;
     mdr:hasMazal mdr:mazal_NLI_1.20_2_1.0 ;
@@ -3214,6 +3384,7 @@ mdr:Hibbur_EstherZuta a mdr:Hibbur ;
     rdfs:label "אסתר זוטא"@he ;
     dcterms:identifier "1.21:3:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasMazal mdr:mazal_NLI_1.21_3_1.0 ;
@@ -3280,6 +3451,7 @@ mdr:Hibbur_MidrashAbbaGurionEsther a mdr:Hibbur ;
     rdfs:label "מדרש אבא גוריון (אסתר)"@he ;
     dcterms:identifier "2:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_2_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_2_T ,
@@ -3365,6 +3537,7 @@ mdr:Hibbur_PanimAherimToEstherVersion1 a mdr:Hibbur ;
     rdfs:label "פנים אחרים לאסתר (גרסה א)"@he ;
     dcterms:identifier "295:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_295_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_295_T ,
@@ -3442,6 +3615,7 @@ mdr:Hibbur_MidrashPanimAherotRecension2Esther a mdr:Hibbur ;
     rdfs:label "מדרש פנים אחרות נוסח ב (אסתר)"@he ;
     dcterms:identifier "296:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_296_T ,
         mdr:idx_Strack_296_T ,
@@ -3512,6 +3686,7 @@ mdr:Hibbur_MidrashPanimAherotRecension3Esther a mdr:Hibbur ;
     rdfs:label "מדרש פנים אחרות נוסח ג (אסתר)"@he ;
     dcterms:identifier "1.21:4:1.1" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -3572,6 +3747,7 @@ mdr:Hibbur_MidrashPanimAherotRecension4Esther a mdr:Hibbur ;
     rdfs:label "מדרש פנים אחרות נוסח ד (אסתר)"@he ;
     dcterms:identifier "1.21:4:1.2" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -3626,6 +3802,7 @@ mdr:Hibbur_MidrashPanimAherotRecension5Esther a mdr:Hibbur ;
     rdfs:label "מדרש פנים אחרות נוסח ה (אסתר)"@he ;
     dcterms:identifier "1.21:4:1.3" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -3686,6 +3863,7 @@ mdr:Hibbur_AncientMidrashToEstherRabbah a mdr:Hibbur ;
     rdfs:label "מדרש עתיק לאסתר רבה"@he ;
     dcterms:identifier "1.21:5:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -3740,6 +3918,7 @@ mdr:Hibbur_AggadicNarrativeToEsther a mdr:Hibbur ;
     rdfs:label "נרטיב אגדי לאסתר"@he ;
     dcterms:identifier "1.21:6:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -3794,6 +3973,7 @@ mdr:Hibbur_UnknownMidrashEsther a mdr:Hibbur ;
     rdfs:label "מדרש אסתר לא נודע (כת\"י וינה 26:4, דפים 1א - 8א)"@he ;
     dcterms:identifier "1.21:7:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ScrollMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasCatalogEntry
@@ -3848,6 +4028,9 @@ mdr:Hibbur_TannaDeVeiEliyahu a mdr:Hibbur ;
     rdfs:label "תנא דבי אליהו"@he ;
     dcterms:identifier "354:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:hasMazal mdr:mazal_NLI_354_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_354_T ,
@@ -3932,6 +4115,9 @@ mdr:Hibbur_TannaDeVeiEliyahuRabbahSederEliyahuRabbah a mdr:Hibbur ;
     rdfs:label "תנא דבי אליהו רבה/סדר אליהו רבה"@he ;
     dcterms:identifier "36:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_36_T ,
         mdr:idx_Strack_36_T ,
@@ -3993,6 +4179,9 @@ mdr:Hibbur_TannaDeVeiEliyahuZuta a mdr:Hibbur ;
     rdfs:label "תנא דבי אליהו זוטא"@he ;
     dcterms:identifier "358:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_358_T ,
         mdr:idx_Strack_358_T ,
@@ -4054,6 +4243,7 @@ mdr:Hibbur_SevenChaptersOfRabbiEliezer a mdr:Hibbur ;
     rdfs:label "שבעת פרקי רבי אליעזר"@he ;
     dcterms:identifier "3:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_1_1.0 ,
         mdr:idx_Strack_3_1_1.0 ,
@@ -4112,6 +4302,9 @@ mdr:Hibbur_PirkeiDeRabbiEliezer a mdr:Hibbur ;
     rdfs:label "פרקי דרבי אליעזר"@he ;
     dcterms:identifier "41:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:hasMazal mdr:mazal_NLI_41_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_41_T ,
@@ -4196,6 +4389,9 @@ mdr:Hibbur_MidrashAgur a mdr:Hibbur ;
     rdfs:label "מדרש אגור"@he ;
     dcterms:identifier "10:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:hasMazal mdr:mazal_NLI_10_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_10_T ,
@@ -4268,6 +4464,9 @@ mdr:Hibbur_AvotDeRabbiNatan a mdr:Hibbur ;
     rdfs:label "אבות דרבי נתן"@he ;
     dcterms:identifier "2:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutRabbinicText mdr:Concept_Avot ;
     bf:subject mdr:Concept_Avot ;
     mdr:hasMazal mdr:mazal_NLI_2_1_1.0 ;
@@ -4335,6 +4534,9 @@ mdr:Hibbur_AvotDeRabbiNatanVersionA a mdr:Hibbur ;
     rdfs:label "אבות דרבי נתן א"@he ;
     dcterms:identifier "2:1:2.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutRabbinicText mdr:Concept_Avot ;
     bf:subject mdr:Concept_Avot ;
     mdr:hasCatalogEntry
@@ -4391,6 +4593,9 @@ mdr:Hibbur_AvotDeRabbiNatanVersionB a mdr:Hibbur ;
     rdfs:label "אבות דרבי נתן ב"@he ;
     dcterms:identifier "2:1:3.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutRabbinicText mdr:Concept_Avot ;
     bf:subject mdr:Concept_Avot ;
     mdr:hasCatalogEntry
@@ -4447,6 +4652,9 @@ mdr:Hibbur_SederOlam a mdr:Hibbur ;
     rdfs:label "סדר עולם"@he ;
     dcterms:identifier "3:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_TannaiticMidrash ;
     mdr:hasMazal mdr:mazal_NLI_3_2_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_Strack_3_2_1.0 ,
@@ -4511,6 +4719,7 @@ mdr:Hibbur_YalkutShimoni a mdr:Hibbur ;
     rdfs:label "ילקוט שמעוני"@he ;
     dcterms:identifier "1:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     mdr:aboutScripture mdr:Concept_Tanakh ;
     bf:subject mdr:Concept_Tanakh ;
     mdr:hasMazal mdr:mazal_NLI_1_1_1.0 ;
@@ -4597,6 +4806,7 @@ mdr:Hibbur_PitronTorah a mdr:Hibbur ;
     rdfs:label "פתרון תורה"@he ;
     dcterms:identifier "1.3-5:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     mdr:aboutScripture mdr:Concept_VayikraDevarim ;
     bf:subject mdr:Concept_VayikraDevarim ;
     mdr:hasCatalogEntry
@@ -4667,6 +4877,7 @@ mdr:Hibbur_YalkutMakhiri a mdr:Hibbur ;
     rdfs:label "ילקוט מכירי"@he ;
     dcterms:identifier "1.6-24:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     mdr:aboutScripture mdr:Concept_NeviimKetuvim ;
     bf:subject mdr:Concept_NeviimKetuvim ;
     mdr:hasCatalogEntry
@@ -4737,6 +4948,9 @@ mdr:Hibbur_MidrashHagadol a mdr:Hibbur ;
     rdfs:label "מדרש הגדול"@he ;
     dcterms:identifier "1.1-5:3:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_YalqutimAnthologies ,
+        mdr:Mishpacha_YemeniteMidrashim ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_3_1.0 ;
@@ -4823,6 +5037,9 @@ mdr:Hibbur_AggadatEsther a mdr:Hibbur ;
     rdfs:label "אגדת אסתר"@he ;
     dcterms:identifier "1.21:8:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_YalqutimAnthologies ,
+        mdr:Mishpacha_YemeniteMidrashim ;
     mdr:aboutScripture mdr:Concept_Esther ;
     bf:subject mdr:Concept_Esther ;
     mdr:hasMazal mdr:mazal_NLI_1.21_8_1.0 ;
@@ -4891,6 +5108,7 @@ mdr:Hibbur_MidrashHahefetz a mdr:Hibbur ;
     rdfs:label "מדרש החפץ"@he ;
     dcterms:identifier "1.1-5:4:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_YemeniteMidrashim ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -4945,6 +5163,7 @@ mdr:Hibbur_NerHasekhalim a mdr:Hibbur ;
     rdfs:label "נר השכלים"@he ;
     dcterms:identifier "1.1-5:5:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_YemeniteMidrashim ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -4999,6 +5218,7 @@ mdr:Hibbur_ToratHaminhah a mdr:Hibbur ;
     rdfs:label "תורת המנחה"@he ;
     dcterms:identifier "1.1-5:6:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -5053,6 +5273,7 @@ mdr:Hibbur_MidrashDavidHanagid a mdr:Hibbur ;
     rdfs:label "מדרש דוד הנגיד"@he ;
     dcterms:identifier "1.1-2:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_JudeoArabicMidrash ;
     mdr:aboutScripture mdr:Concept_BereshitShemot ;
     bf:subject mdr:Concept_BereshitShemot ;
     mdr:hasCatalogEntry
@@ -5107,6 +5328,7 @@ mdr:Hibbur_YalkutReuveni a mdr:Hibbur ;
     rdfs:label "ילקוט ראובני"@he ;
     dcterms:identifier "1.1-5:7:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_YalqutimAnthologies ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -5161,6 +5383,7 @@ mdr:Hibbur_EinYaakov a mdr:Hibbur ;
     rdfs:label "עין יעקב"@he ;
     dcterms:identifier "2:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_Likutim ;
     mdr:aboutRabbinicText mdr:Concept_Talmud ;
     bf:subject mdr:Concept_Talmud ;
     mdr:hasCatalogEntry
@@ -5219,6 +5442,7 @@ mdr:Hibbur_MenoratHamaOr a mdr:Hibbur ;
     rdfs:label "מנורת המאור"@he ;
     dcterms:identifier "3:3:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_3_1.0 ,
         mdr:idx_Strack_3_3_1.0 ,
@@ -5271,6 +5495,7 @@ mdr:Hibbur_AggadotHatalmudYalkut a mdr:Hibbur ;
     rdfs:label "הגדות התלמוד (ילקוט)"@he ;
     dcterms:identifier "2:3:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_Likutim ;
     mdr:aboutRabbinicText mdr:Concept_Talmud ;
     bf:subject mdr:Concept_Talmud ;
     mdr:hasCatalogEntry
@@ -5321,6 +5546,7 @@ mdr:Hibbur_MidrashHabeur a mdr:Hibbur ;
     rdfs:label "מדרש הביאור"@he ;
     dcterms:identifier "1.1-5:8:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_YemeniteMidrashim ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -5367,6 +5593,9 @@ mdr:Hibbur_SermonForTheDayOfConsolation a mdr:Hibbur ;
     rdfs:label "דרשה ליום הנחמה"@he ;
     dcterms:identifier "3:4:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_MedievalMidrashDerashutMusar ,
+        mdr:Mishpacha_AssertedText ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_4_1.0 ,
         mdr:idx_Strack_3_4_1.0 ,
@@ -5419,6 +5648,7 @@ mdr:Hibbur_SermonsOfRYIbnShuAyb a mdr:Hibbur ;
     rdfs:label "דרשות ר\"י אבן שועיב"@he ;
     dcterms:identifier "1.1-5:9:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -5473,6 +5703,7 @@ mdr:Hibbur_SermonOnPsalm4010BisartiTzedek a mdr:Hibbur ;
     rdfs:label "דרשת בשרתי צדק"@he ;
     dcterms:identifier "3:5:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_MedievalMidrashDerashutMusar ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_5_1.0 ,
         mdr:idx_Strack_3_5_1.0 ,
@@ -5525,6 +5756,9 @@ mdr:Hibbur_MidrashHadash a mdr:Hibbur ;
     rdfs:label "מדרש חדש"@he ;
     dcterms:identifier "1.1-5:2:6.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -5583,6 +5817,11 @@ mdr:Hibbur_MidrashOnTheTenCommandments a mdr:Hibbur ;
     rdfs:label "מדרש עשרת הדברות"@he ;
     dcterms:identifier "1.2:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicProse ;
     mdr:aboutScripture mdr:Concept_Shemot ;
     bf:subject mdr:Concept_Shemot ;
     mdr:hasMazal mdr:mazal_NLI_1.2_2_1.0 ;
@@ -5665,6 +5904,9 @@ mdr:Hibbur_MidrashAbkir a mdr:Hibbur ;
     rdfs:label "מדרש אבכיר"@he ;
     dcterms:identifier "4:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AshkenaziLibraryMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_4_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_4_T ,
@@ -5741,6 +5983,9 @@ mdr:Hibbur_MidrashEsfah a mdr:Hibbur ;
     rdfs:label "מדרש אספה"@he ;
     dcterms:identifier "49:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AshkenaziLibraryMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_49_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_49_T ,
@@ -5817,6 +6062,9 @@ mdr:Hibbur_DeuteronomyZuta a mdr:Hibbur ;
     rdfs:label "דברים זוטא"@he ;
     dcterms:identifier "2:1.5" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AshkenaziLibraryMidrashim ;
     mdr:aboutScripture mdr:Concept_Devarim ;
     bf:subject mdr:Concept_Devarim ;
     mdr:hasMazal mdr:mazal_NLI_2_1.5 ;
@@ -5887,6 +6135,9 @@ mdr:Hibbur_ChroniclesOfMosesOurTeacher a mdr:Hibbur ;
     rdfs:label "דברי הימים של משה רבינו"@he ;
     dcterms:identifier "238:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicProse ;
     mdr:hasMazal mdr:mazal_NLI_238_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_238_T ,
@@ -5963,6 +6214,9 @@ mdr:Hibbur_LekahTovPesiktaZutarta a mdr:Hibbur ;
     rdfs:label "לקח טוב/פסיקתא זוטרתא"@he ;
     dcterms:identifier "1.1-5:10:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_YalqutimAnthologies ,
+        mdr:Mishpacha_AggadicCommentary ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -6035,6 +6289,9 @@ mdr:Hibbur_SekhelTov a mdr:Hibbur ;
     rdfs:label "שכל טוב"@he ;
     dcterms:identifier "1.1-3:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_YalqutimAnthologies ,
+        mdr:Mishpacha_AggadicCommentary ;
     mdr:aboutScripture mdr:Concept_BereshitVayikra ;
     bf:subject mdr:Concept_BereshitVayikra ;
     mdr:hasMazal mdr:mazal_NLI_1.1-3_1_1.0 ;
@@ -6113,6 +6370,10 @@ mdr:Hibbur_MidrashAggadahBuber a mdr:Hibbur ;
     rdfs:label "מדרש אגדה (בובר)"@he ;
     dcterms:identifier "1.1-5:11:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_AggadicCommentary ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -6235,6 +6496,7 @@ mdr:Hibbur_MidrashBeginningZoHiSheNeEmrahBeRuahHaKodesh a mdr:Hibbur ;
     rdfs:label "מדרש זו היא שנאמרה ברוח הקודש"@he ;
     dcterms:identifier "4:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_4_2_1.0 ,
         mdr:idx_Strack_4_2_1.0 ,
@@ -6287,6 +6549,9 @@ mdr:Hibbur_UnknownGenizahMidrashimTanhumaStyle a mdr:Hibbur ;
     rdfs:label "מדרשי גניזה לא מוכרים - תנחומאי"@he ;
     dcterms:identifier "4:1:1.1" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_TanhumaYelamdenu ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_4_1_1.1 ,
         mdr:idx_Strack_4_1_1.1 ,
@@ -6351,6 +6616,10 @@ mdr:Hibbur_MaasehTorahOfRabbenuHakadosh a mdr:Hibbur ;
     rdfs:label "מעשה תורה לרבינו הקדוש"@he ;
     dcterms:identifier "3:6:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_EnumerationMidrash ;
     mdr:hasMazal mdr:mazal_NLI_3_6_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_6_1.0 ,
@@ -6479,6 +6748,9 @@ mdr:Hibbur_MaasehRabbiYehoshuaBenLevi a mdr:Hibbur ;
     rdfs:label "מעשה רבי יהושע בן לוי"@he ;
     dcterms:identifier "166:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicProse ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_166_T ,
         mdr:idx_Strack_166_T ,
@@ -6535,6 +6807,7 @@ mdr:Hibbur_TheCreationOfTheEmbryo a mdr:Hibbur ;
     rdfs:label "יצירת הולד"@he ;
     dcterms:identifier "184:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_184_T ,
         mdr:idx_Strack_184_T ,
@@ -6587,6 +6860,9 @@ mdr:Hibbur_AlphabetOfBenSira a mdr:Hibbur ;
     rdfs:label "אלפא ביתא דבן סירא"@he ;
     dcterms:identifier "73:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicProse ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_73_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_73_T ,
@@ -6659,6 +6935,9 @@ mdr:Hibbur_LettersOfRabbiAkiva a mdr:Hibbur ;
     rdfs:label "אותיות דרבי עקיבא"@he ;
     dcterms:identifier "273:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_273_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_273_T ,
@@ -6735,6 +7014,7 @@ mdr:Hibbur_DreamOfMordecai a mdr:Hibbur ;
     rdfs:label "חלום מרדכי"@he ;
     dcterms:identifier "230:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_230_T ,
         mdr:idx_Strack_230_T ,
@@ -6787,6 +7067,7 @@ mdr:Hibbur_StoryOfSusanna a mdr:Hibbur ;
     rdfs:label "מעשה שושנה"@he ;
     dcterms:identifier "3:7:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_7_1.0 ,
         mdr:idx_Strack_3_7_1.0 ,
@@ -6839,6 +7120,9 @@ mdr:Hibbur_MidrashOnDefectiveAndPleneSpellings a mdr:Hibbur ;
     rdfs:label "מדרש חסרות ויתרות"@he ;
     dcterms:identifier "153:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AmoraicMidrash ;
     mdr:hasMazal mdr:mazal_NLI_153_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_153_T ,
@@ -6911,6 +7195,9 @@ mdr:Hibbur_MidrashVayosha a mdr:Hibbur ;
     rdfs:label "מדרש ויושע"@he ;
     dcterms:identifier "133:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:hasMazal mdr:mazal_NLI_133_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_133_T ,
@@ -6991,6 +7278,7 @@ mdr:Hibbur_StoryOfJudith a mdr:Hibbur ;
     rdfs:label "מעשה יהודית"@he ;
     dcterms:identifier "160:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_160_T ,
         mdr:idx_Strack_160_T ,
@@ -7047,6 +7335,10 @@ mdr:Hibbur_StoryOfHanukkah a mdr:Hibbur ;
     rdfs:label "מעשה חנוכה"@he ;
     dcterms:identifier "150:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     mdr:hasMazal mdr:mazal_NLI_150_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_150_T ,
@@ -7111,6 +7403,10 @@ mdr:Hibbur_RuthZuta a mdr:Hibbur ;
     rdfs:label "רות זוטא"@he ;
     dcterms:identifier "1.18:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_ScrollMidrashim ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Ruth ;
     bf:subject mdr:Concept_Ruth ;
     mdr:hasMazal mdr:mazal_NLI_1.18_2_1.0 ;
@@ -7197,6 +7493,9 @@ mdr:Hibbur_SederOlamZuta a mdr:Hibbur ;
     rdfs:label "סדר עולם זוטא"@he ;
     dcterms:identifier "3:8:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_Chronology ;
     mdr:hasMazal mdr:mazal_NLI_3_8_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_8_1.0 ,
@@ -7261,6 +7560,7 @@ mdr:Hibbur_DerekhEretzZuta a mdr:Hibbur ;
     rdfs:label "דרך ארץ זוטא"@he ;
     dcterms:identifier "3:9:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash ;
     mdr:hasMazal mdr:mazal_NLI_3_9_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_9_1.0 ,
@@ -7329,6 +7629,7 @@ mdr:Hibbur_DerekhEretzRabbah a mdr:Hibbur ;
     rdfs:label "דרך ארץ רבה"@he ;
     dcterms:identifier "3:10:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_LateMidrash ;
     mdr:hasMazal mdr:mazal_NLI_3_10_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_10_1.0 ,
@@ -7389,6 +7690,10 @@ mdr:Hibbur_AggadatBereshit a mdr:Hibbur ;
     rdfs:label "אגדת בראשית"@he ;
     dcterms:identifier "1.1:2:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_LateMidrash ;
     mdr:aboutScripture mdr:Concept_Bereshit ;
     bf:subject mdr:Concept_Bereshit ;
     mdr:hasMazal mdr:mazal_NLI_1.1_2_1.0 ;
@@ -7527,6 +7832,9 @@ mdr:Hibbur_MidrashOnTheDeathOfAaron a mdr:Hibbur ;
     rdfs:label "פטירת אהרון"@he ;
     dcterms:identifier "14:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicProse ;
     mdr:hasMazal mdr:mazal_NLI_14_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_14_T ,
@@ -7591,6 +7899,9 @@ mdr:Hibbur_MidrashVayyissaU a mdr:Hibbur ;
     rdfs:label "מדרש ויסעו"@he ;
     dcterms:identifier "135:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_135_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_135_T ,
@@ -7659,6 +7970,9 @@ mdr:Hibbur_MidrashElehEzkerahTenMartyrs a mdr:Hibbur ;
     rdfs:label "מדרש אלה אזכרה/עשרה הרוגי מלכות"@he ;
     dcterms:identifier "284:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_AggadicProse ;
     mdr:hasMazal mdr:mazal_NLI_284_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_284_T ,
@@ -7771,6 +8085,10 @@ mdr:Hibbur_SeferHayasharBookOfJasher a mdr:Hibbur ;
     rdfs:label "ספר הישר"@he ;
     dcterms:identifier "3:11:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicProse ,
+        mdr:Mishpacha_Chronology ;
     mdr:hasMazal mdr:mazal_NLI_3_11_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_11_1.0 ,
@@ -7839,6 +8157,9 @@ mdr:Hibbur_MidrashOnTheDeathOfMoses a mdr:Hibbur ;
     rdfs:label "פטירת משה"@he ;
     dcterms:identifier "240:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicProse ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_240_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_240_T ,
@@ -7907,6 +8228,10 @@ mdr:Hibbur_MidrashJonah a mdr:Hibbur ;
     rdfs:label "מדרש יונה"@he ;
     dcterms:identifier "1.13:1:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:aboutScripture mdr:Concept_Yonah ;
     bf:subject mdr:Concept_Yonah ;
     mdr:hasMazal mdr:mazal_NLI_1.13_1_1.0 ;
@@ -7985,6 +8310,10 @@ mdr:Hibbur_GenesisRabbati a mdr:Hibbur ;
     rdfs:label "בראשית רבתי"@he ;
     dcterms:identifier "1.1:3:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:aboutScripture mdr:Concept_Bereshit ;
     bf:subject mdr:Concept_Bereshit ;
     mdr:hasMazal mdr:mazal_NLI_1.1_3_1.0 ;
@@ -8054,6 +8383,9 @@ mdr:Hibbur_BereshitZutaSamuelMasnut a mdr:Hibbur ;
     rdfs:label "בראשית זוטא [מסנות]"@he ;
     dcterms:identifier "1.1:4:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_AggadicCommentary ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:aboutScripture mdr:Concept_Bereshit ;
     bf:subject mdr:Concept_Bereshit ;
     mdr:hasCatalogEntry
@@ -8112,6 +8444,10 @@ mdr:Hibbur_MidrashHashkemMidrashVeHizhir a mdr:Hibbur ;
     rdfs:label "מדרש השכם (מדרש והזהיר)"@he ;
     dcterms:identifier "126:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicCommentary ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_126_T ,
         mdr:idx_Strack_126_T ,
@@ -8168,6 +8504,10 @@ mdr:Hibbur_PesiktaHadta a mdr:Hibbur ;
     rdfs:label "פסיקתא חדתא"@he ;
     dcterms:identifier "298:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_298_T ,
         mdr:idx_Strack_298_T ,
@@ -8224,6 +8564,9 @@ mdr:Hibbur_MidrashVayekhulu a mdr:Hibbur ;
     rdfs:label "מדרש ויכלו"@he ;
     dcterms:identifier "134:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_134_T ,
         mdr:idx_Strack_134_T ,
@@ -8276,6 +8619,9 @@ mdr:Hibbur_BookOfZerubbabel a mdr:Hibbur ;
     rdfs:label "ספר זרובבל"@he ;
     dcterms:identifier "137:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_Eschatology ;
     mdr:hasMazal mdr:mazal_NLI_137_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_137_T ,
@@ -8344,6 +8690,9 @@ mdr:Hibbur_ScrollOfAntiochus a mdr:Hibbur ;
     rdfs:label "מגילת אנטיוכוס"@he ;
     dcterms:identifier "48:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     mdr:hasMazal mdr:mazal_NLI_48_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_48_T ,
@@ -8460,6 +8809,9 @@ mdr:Hibbur_MidrashOnTheTenExiles a mdr:Hibbur ;
     rdfs:label "מדרש עשר גלויות"@he ;
     dcterms:identifier "282:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_EnumerationMidrash ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_282_T ,
         mdr:idx_Strack_282_T ,
@@ -8520,6 +8872,9 @@ mdr:Hibbur_BookOfEldadHadani a mdr:Hibbur ;
     rdfs:label "ספר אלדד הדני"@he ;
     dcterms:identifier "28:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicProse ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_28_T ,
         mdr:idx_Strack_28_T ,
@@ -8572,6 +8927,11 @@ mdr:Hibbur_SeferJosippon a mdr:Hibbur ;
     rdfs:label "יוסיפון"@he ;
     dcterms:identifier "3:12:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_ReworkedSecondTempleLiterature ,
+        mdr:Mishpacha_AggadicProse ,
+        mdr:Mishpacha_Chronology ;
     mdr:hasMazal mdr:mazal_NLI_3_12_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_12_1.0 ,
@@ -8632,6 +8992,7 @@ mdr:Hibbur_MaasehBooksMaasehBook a mdr:Hibbur ;
     rdfs:label "ספרי 'מעשה' (מעשה בוך)"@he ;
     dcterms:identifier "3:13:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_3_13_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_13_1.0 ,
@@ -8692,6 +9053,9 @@ mdr:Hibbur_MidrashTemurah a mdr:Hibbur ;
     rdfs:label "מדרש תמורה"@he ;
     dcterms:identifier "353:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_353_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_353_T ,
@@ -8760,6 +9124,9 @@ mdr:Hibbur_SeferYetzirahBookOfFormation a mdr:Hibbur ;
     rdfs:label "ספר יצירה"@he ;
     dcterms:identifier "183:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_183_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_183_T ,
@@ -8820,6 +9187,11 @@ mdr:Hibbur_MidrashTadsheBaraitaOfRabbiPinhasBenYair a mdr:Hibbur ;
     rdfs:label "מדרש תדשא (ברייתא דרבי פנחס בן יאיר)"@he ;
     dcterms:identifier "349:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_LateMidrash ,
+        mdr:Mishpacha_AshkenaziLibraryMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_349_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_349_T ,
@@ -8892,6 +9264,9 @@ mdr:Hibbur_MidrashKonenAndOtherMaasehBereshitWorks a mdr:Hibbur ;
     rdfs:label "מדרש כונן (ועוד יצירות של 'מעשה בראשית')"@he ;
     dcterms:identifier "194:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_194_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_194_T ,
@@ -8956,6 +9331,9 @@ mdr:Hibbur_HekhalotRabbatiAndHekhalotZutartiGreaterHekhalotAndLesserHekhalot a m
     rdfs:label "היכלות רבתי והיכלות זוטרתי"@he ;
     dcterms:identifier "120:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_120_T_1 ;
     mdr:hasMazal mdr:mazal_NLI_120_T_2 ;
     mdr:hasCatalogEntry
@@ -9024,6 +9402,9 @@ mdr:Hibbur_SeferHekhalot3Enoch a mdr:Hibbur ;
     rdfs:label "ספר היכלות (חנוך ג')"@he ;
     dcterms:identifier "145:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_145_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_145_T ,
@@ -9084,6 +9465,9 @@ mdr:Hibbur_ReUyotYehezkelVisionsOfEzekiel a mdr:Hibbur ;
     rdfs:label "ראויות יחזקאל"@he ;
     dcterms:identifier "176:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_176_T ,
         mdr:idx_Strack_176_T ,
@@ -9140,6 +9524,9 @@ mdr:Hibbur_MerkavahRabbah a mdr:Hibbur ;
     rdfs:label "מרכבה רבה"@he ;
     dcterms:identifier "3:14:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_14_1.0 ,
         mdr:idx_Strack_3_14_1.0 ,
@@ -9192,6 +9579,9 @@ mdr:Hibbur_MaasehMerkavah a mdr:Hibbur ;
     rdfs:label "מעשה מרכבה"@he ;
     dcterms:identifier "234:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_234_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_234_T ,
@@ -9252,6 +9642,9 @@ mdr:Hibbur_ShiurKomah a mdr:Hibbur ;
     rdfs:label "שיעור קומה"@he ;
     dcterms:identifier "347:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_347_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_347_T ,
@@ -9312,6 +9705,9 @@ mdr:Hibbur_SeferRazielAndSeferHarazim a mdr:Hibbur ;
     rdfs:label "ספר רזיאל וספר הרזים"@he ;
     dcterms:identifier "3:15:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasMazal mdr:mazal_NLI_3_15_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_15_1.0 ,
@@ -9372,6 +9768,9 @@ mdr:Hibbur_ThroneAndHippodromeOfKingSolomon a mdr:Hibbur ;
     rdfs:label "כיסא ואיפודרומין של שלמה המלך"@he ;
     dcterms:identifier "324:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicProse ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_324_T ,
         mdr:idx_Strack_324_T ,
@@ -9424,6 +9823,9 @@ mdr:Hibbur_MidrashHallelBookOfHallel a mdr:Hibbur ;
     rdfs:label "מדרש הלל/ספר הלל"@he ;
     dcterms:identifier "124:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:hasMazal mdr:mazal_NLI_124_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_124_T ,
@@ -9484,6 +9886,7 @@ mdr:Hibbur_BaraitaDeYeshuah a mdr:Hibbur ;
     rdfs:label "ברייתא דישועה"@he ;
     dcterms:identifier "188:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_188_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_188_T ,
@@ -9548,6 +9951,7 @@ mdr:Hibbur_PirkeiRabbiYossi a mdr:Hibbur ;
     rdfs:label "פרקי רבי יוסי"@he ;
     dcterms:identifier "3:16:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_16_1.0 ,
         mdr:idx_Strack_3_16_1.0 ,
@@ -9600,6 +10004,7 @@ mdr:Hibbur_PassoverHaggadah a mdr:Hibbur ;
     rdfs:label "הגדה של פסח"@he ;
     dcterms:identifier "3:17:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_3_17_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_17_1.0 ,
@@ -9660,6 +10065,10 @@ mdr:Hibbur_MegillatTaanit a mdr:Hibbur ;
     rdfs:label "מגילת תענית"@he ;
     dcterms:identifier "3:18:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_TannaiticMidrash ,
+        mdr:Mishpacha_Chronology ;
     mdr:hasMazal mdr:mazal_NLI_3_18_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_18_1.0 ,
@@ -9720,6 +10129,7 @@ mdr:Hibbur_BaraitaDeMelekhetHamishkan a mdr:Hibbur ;
     rdfs:label "ברייתא דמלאכת המשכן"@he ;
     dcterms:identifier "215:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_215_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_215_T ,
@@ -9780,6 +10190,7 @@ mdr:Hibbur_OtzarHamidrashim a mdr:Hibbur ;
     rdfs:label "אוצר המדרשים"@he ;
     dcterms:identifier "3:19:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_19_1.0 ,
         mdr:idx_Strack_3_19_1.0 ,
@@ -9836,6 +10247,7 @@ mdr:Hibbur_BateiMidrashot a mdr:Hibbur ;
     rdfs:label "בתי מדרשות"@he ;
     dcterms:identifier "3:20:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_20_1.0 ,
         mdr:idx_Strack_3_20_1.0 ,
@@ -9892,6 +10304,7 @@ mdr:Hibbur_PerekShirah a mdr:Hibbur ;
     rdfs:label "פרק שירה"@he ;
     dcterms:identifier "321:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_321_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_321_T ,
@@ -9947,6 +10360,7 @@ mdr:Hibbur_PirkeiRabbiYoshiyah a mdr:Hibbur ;
     rdfs:label "פרקי רבי יאשיה"@he ;
     dcterms:identifier "158:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_158_T ,
         mdr:idx_Strack_158_T ,
@@ -9999,6 +10413,9 @@ mdr:Hibbur_PerekMashiah a mdr:Hibbur ;
     rdfs:label "פרק משיח"@he ;
     dcterms:identifier "256:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_Eschatology ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_256_T ,
         mdr:idx_Strack_256_T ,
@@ -10051,6 +10468,7 @@ mdr:Hibbur_MidrashShneiKetuvim a mdr:Hibbur ;
     rdfs:label "מדרש שני כתובים"@he ;
     dcterms:identifier "345:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_345_T ,
         mdr:idx_Strack_345_T ,
@@ -10103,6 +10521,9 @@ mdr:Hibbur_MidrashEshetHayil a mdr:Hibbur ;
     rdfs:label "מדרש אשת חיל"@he ;
     dcterms:identifier "62:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicMidrash ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_62_T ,
         mdr:idx_Strack_62_T ,
@@ -10155,6 +10576,7 @@ mdr:Hibbur_SemahotDeRabbiHiyya a mdr:Hibbur ;
     rdfs:label "שמחות דרבי חייא"@he ;
     dcterms:identifier "3:21:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_21_1.0 ,
         mdr:idx_Strack_3_21_1.0 ,
@@ -10207,6 +10629,7 @@ mdr:Hibbur_MassekhetPurim a mdr:Hibbur ;
     rdfs:label "מסכת פורים"@he ;
     dcterms:identifier "3:22:1.0" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_3_22_1.0 ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_3_22_1.0 ,
@@ -10267,6 +10690,10 @@ mdr:Hibbur_VisionOfDaniel a mdr:Hibbur ;
     rdfs:label "חזון דניאל"@he ;
     dcterms:identifier "112:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_Eschatology ,
+        mdr:Mishpacha_ReworkedSecondTempleLiterature ;
     mdr:hasMazal mdr:mazal_NLI_112_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_112_T ,
@@ -10327,6 +10754,10 @@ mdr:Hibbur_HuppatEliyahu a mdr:Hibbur ;
     rdfs:label "חופת אליהו"@he ;
     dcterms:identifier "29:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_AggadicCommentary ,
+        mdr:Mishpacha_EnumerationMidrash ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_29_T ,
         mdr:idx_Strack_29_T ,
@@ -10379,6 +10810,7 @@ mdr:Hibbur_MarganitaDeVeiRav a mdr:Hibbur ;
     rdfs:label "מרגניתא דבי רב"@he ;
     dcterms:identifier "229:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_229_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_229_T ,
@@ -10439,6 +10871,7 @@ mdr:Hibbur_BaraitaDeMazalot a mdr:Hibbur ;
     rdfs:label "ברייתא דמזלות"@he ;
     dcterms:identifier "210:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasMazal mdr:mazal_NLI_210_T ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_210_T ,
@@ -10499,6 +10932,10 @@ mdr:Hibbur_NistarotRabbiShimonBarYohai a mdr:Hibbur ;
     rdfs:label "נסתרות רבי שמעון בר יוחאי"@he ;
     dcterms:identifier "338:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_Eschatology ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_338_T ,
         mdr:idx_Strack_338_T ,
@@ -10551,6 +10988,10 @@ mdr:Hibbur_LettersOfRabbiShimonBarYohai a mdr:Hibbur ;
     rdfs:label "אותיות דרבי שמעון בר יוחאי"@he ;
     dcterms:identifier "337:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily
+        mdr:Mishpacha_SmallerMidrashim ,
+        mdr:Mishpacha_Eschatology ,
+        mdr:Mishpacha_HekhalotAndMysticism ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_337_T ,
         mdr:idx_Strack_337_T ,
@@ -10603,6 +11044,7 @@ mdr:Hibbur_PerekTzedakot a mdr:Hibbur ;
     rdfs:label "פרק צדקות"@he ;
     dcterms:identifier "303:T" ;
     mdr:attestationStatus mdr:Attested ;
+    mdr:memberOfFamily mdr:Mishpacha_SmallerMidrashim ;
     mdr:hasCatalogEntry
         mdr:idx_MRT_303_T ,
         mdr:idx_Strack_303_T ,
