@@ -17,7 +17,7 @@ mdr:Attested a mdr:AttestationStatus ;
 mdr:Hypothetical a mdr:AttestationStatus ;
     rdfs:label "Hypothetical"@en,
         "חיבור משוער"@he ;
-    rdfs:comment "Asserted on a Hibbur whose existence is inferred rather than directly attested. Independent of catalog coverage: a hypothetical Hibbur may still hold a Standalone entry in one or more catalogs. Where the source spreadsheet marks a cell '<חיבור משוער>', no IndexEntry is created for that Hibbur-Catalog pair."@en .
+    rdfs:comment "Asserted on a Hibbur whose existence is inferred rather than directly attested. Independent of inventory coverage: a hypothetical Hibbur may still hold a Standalone entry in one or more inventories. Where the source spreadsheet marks a cell '<חיבור משוער>', no IndexEntry is created for that Hibbur-inventory pair."@en .
 
 mdr:Standalone a mdr:CoverageStatus ;
     rdfs:label "Standalone"@en,
@@ -79,7 +79,7 @@ mdr:inAuthorityFile a owl:ObjectProperty ;
     rdfs:range mdr:AuthorityFile .
 
 mdr:inCatalog a owl:ObjectProperty ;
-    rdfs:label "in catalog"@en,
+    rdfs:label "in inventory"@en,
         "במאגר"@he ;
     rdfs:domain mdr:IndexEntry ;
     rdfs:range mdr:Catalog .
@@ -91,6 +91,14 @@ mdr:memberOfFamily a owl:ObjectProperty ;
     rdfs:range mdr:Mishpacha ;
     rdfs:subPropertyOf bf:relation ;
     owl:inverseOf mdr:hasFamilyMember .
+
+mdr:subFamilyOf a owl:ObjectProperty ;
+    rdfs:label "sub-family of"@en,
+        "תת-משפחה של"@he ;
+    rdfs:comment "Links a family to the larger family it belongs to. A sub-family's members are stated with mdr:memberOfFamily like those of any family; their membership in the parent family is stated separately, never inferred."@en ;
+    rdfs:domain mdr:Mishpacha ;
+    rdfs:range mdr:Mishpacha ;
+    rdfs:subPropertyOf bf:relation .
 
 mdr:subbedUnder a owl:ObjectProperty ;
     rdfs:label "subsumed under"@en,
@@ -104,13 +112,13 @@ mdr:AuthorityFile a owl:Class ;
     rdfs:comment "A national or institutional authority file assigning persistent identifiers to works."@en .
 
 mdr:Catalog a owl:Class ;
-    rdfs:label "Catalog"@en,
+    rdfs:label "Inventory"@en,
         "מאגר"@he ;
-    rdfs:comment "An external catalog or reference work that indexes midrashic compositions."@en .
+    rdfs:comment "An external inventory: a reference work that enumerates and indexes midrashic compositions. The term 'inventory' replaced 'catalog' on 2026-12-01; the class URI mdr:Catalog is kept, since URIs are permanent."@en .
 
 mdr:catalogEntryFor a owl:ObjectProperty ;
-    rdfs:label "catalog entry for"@en,
-        "רשומת קטלוג עבור"@he ;
+    rdfs:label "inventory entry for"@en,
+        "רשומת מאגר עבור"@he ;
     rdfs:comment "Inverse of mdr:hasCatalogEntry — links an IndexEntry back to its Hibbur."@en ;
     rdfs:domain mdr:IndexEntry ;
     rdfs:range mdr:Hibbur ;
@@ -124,9 +132,9 @@ mdr:containedIn a owl:ObjectProperty ;
     rdfs:subPropertyOf bf:partOf .
 
 mdr:hasCatalogEntry a owl:ObjectProperty ;
-    rdfs:label "has catalog entry"@en,
-        "יש לו רשומת קטלוג"@he ;
-    rdfs:comment "Links a Hibbur to an IndexEntry recording its coverage in a Catalog."@en ;
+    rdfs:label "has inventory entry"@en,
+        "יש לו רשומת מאגר"@he ;
+    rdfs:comment "Links a Hibbur to an IndexEntry recording its coverage in an inventory (mdr:Catalog)."@en ;
     rdfs:domain mdr:Hibbur ;
     rdfs:range mdr:IndexEntry ;
     owl:inverseOf mdr:catalogEntryFor .
@@ -140,13 +148,7 @@ mdr:hasFamilyMember a owl:ObjectProperty ;
 mdr:Mazal a owl:Class ;
     rdfs:label "Authority identity record"@en,
         "מז\"ל"@he ;
-    rdfs:comment "External authority identifier for a Hibbur (מז\"ל = מזהה זהות לאומי). Models identity, not catalog coverage."@en .
-
-mdr:Mishpacha a owl:Class ;
-    rdfs:label "Family"@en,
-        "משפחה"@he ;
-    rdfs:comment "A named grouping of related Hibburim. Subclass of bf:Hub."@en ;
-    rdfs:subClassOf bf:Hub .
+    rdfs:comment "External authority identifier for a Hibbur (מז\"ל = מזהה זהות לאומי). Models identity, not inventory coverage."@en .
 
 mdr:AttestationStatus a owl:Class ;
     rdfs:label "Attestation status"@en,
@@ -156,10 +158,16 @@ mdr:CoverageStatus a owl:Class ;
     rdfs:label "Coverage status"@en,
         "סטטוס כיסוי"@he .
 
+mdr:Mishpacha a owl:Class ;
+    rdfs:label "Family"@en,
+        "משפחה"@he ;
+    rdfs:comment "A named grouping of related Hibburim. Subclass of bf:Hub."@en ;
+    rdfs:subClassOf bf:Hub .
+
 mdr:IndexEntry a owl:Class ;
     rdfs:label "Index entry"@en,
         "ערך אינדקס"@he ;
-    rdfs:comment "How one Hibbur is recorded (or confirmed absent) in one Catalog. Implements the W3C n-ary relation pattern. NOT a subclass of bf:Instance."@en .
+    rdfs:comment "How one Hibbur is recorded (or confirmed absent) in one inventory (mdr:Catalog). Implements the W3C n-ary relation pattern. NOT a subclass of bf:Instance."@en .
 
 mdr:Hibbur a owl:Class ;
     rdfs:label "Composition"@en,

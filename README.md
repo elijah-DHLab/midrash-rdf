@@ -1,8 +1,8 @@
 # Midrash RDF
 
 A BIBFRAME-aligned RDF knowledge graph describing **159 midrashic compositions**, their
-coverage in **eight reference catalogs** of rabbinic literature, textual-family
-membership, external authority identifiers, and scriptural / rabbinic subject indexing.
+coverage in **eight reference inventories** of rabbinic literature, textual-family
+membership, external authority identifiers, and scriptural / rabbinic referenced text indexing.
 All labels are given in Hebrew and English.
 
 Maintained by the **Elijah DH Lab**.
@@ -36,9 +36,9 @@ Use the Zenodo DOI when citing. Use this repository when working.
 ├── index.html                        namespace document (served at the namespace URI)
 ├── ns.ttl                            the vocabulary — always current
 ├── rdf/
-│   ├── midrash-rdf-v1.ttl            authoritative graph, 9,563 triples
-│   ├── midrash-ontology-v1.ttl       schema only (TBox), 136 triples
-│   └── midrash-data-v1.ttl           instances only (ABox), 9,427 triples
+│   ├── midrash-rdf-v1.ttl            authoritative graph, 9,584 triples
+│   ├── midrash-ontology-v1.ttl       schema only (TBox), 143 triples
+│   └── midrash-data-v1.ttl           instances only (ABox), 9,441 triples
 ├── documentation/
 │   └── midrash-rdf-guide-v1.html     technical reference
 ├── validation/
@@ -63,19 +63,19 @@ All three parse cleanly under rdflib and Apache Jena.
 
 ## Dataset summary
 
-- **9,563** RDF triples
+- **9,584** RDF triples
 - **159** compositions (`mdr:Hibbur`) — 157 attested, 2 hypothetical
-- **1,247** catalog entries (`mdr:IndexEntry`) across 8 catalogs —
+- **1,247** inventory entries (`mdr:IndexEntry`) across 8 inventories —
   430 standalone, 138 subsumed, 682 confirmed absent
 - **85** authority identity records (National Library of Israel)
 - **28** SKOS concepts across 3 schemes (Tanakh, Mishnah, Talmud)
-- **23** families (e.g. Midrash Rabbah, Tanhuma–Yelamdenu, Smaller Midrashim); a composition may belong to several
+- **25** families, two of them sub-families (e.g. Midrash Rabbah, Tanhuma–Yelamdenu, Smaller Midrashim); a composition may belong to several
 
 ---
 
 ## The core model
 
-Coverage of a composition in a catalog is a three-place relation — composition, catalog,
+Coverage of a composition in an inventory is a three-place relation — composition, inventory,
 and a status meaningful only for that pair — so it is reified as a resource following the
 W3C n-ary relations pattern:
 
@@ -85,17 +85,17 @@ mdr:Hibbur  ──mdr:hasCatalogEntry──▶  mdr:IndexEntry  ──mdr:inCata
                                              └──mdr:coverageStatus──▶  mdr:CoverageStatus
 ```
 
-A composition never points at a catalog directly. Adding a ninth catalog adds one
+A composition never points at an inventory directly. Adding a ninth inventory adds one
 `mdr:Catalog` individual and up to 159 `mdr:IndexEntry` resources — no ontology change,
 no modification of existing triples.
 
-`mdr:IndexEntry` is deliberately **not** a subclass of `bf:Instance`: a catalog entry is
+`mdr:IndexEntry` is deliberately **not** a subclass of `bf:Instance`: an inventory entry is
 a third party's statement *about* a composition, not a material embodiment *of* it.
 
 ### Negative findings are asserted
 
 RDF is open-world, so a missing triple means "unknown", not "false". Because this dataset
-is about presence *and absence* in catalogs, negatives are stated explicitly:
+is about presence *and absence* in inventories, negatives are stated explicitly:
 
 | Situation | Encoding |
 |---|---|
@@ -148,7 +148,7 @@ stay visible and reviewable — see `validation/known-data-issues.csv`.
 | Duplicate composition identifier (`"150:T"`) | 2 compositions | error |
 | Reused `IndexEntry` URIs | 8 | error |
 | Conflicting coverage status on one entry | 3 | error |
-| Compositions with fewer than 8 catalog reviews | 8 | warning |
+| Compositions with fewer than 8 inventory reviews | 8 | warning |
 | `mdr:Subsumed` entries with no `mdr:subbedUnder` target | 54 | warning |
 
 All three errors share one root cause: `mdr:Hibbur_AggadatHanukkah` and
@@ -179,7 +179,7 @@ possible.
 ## Versioning
 
 Semantic versioning: **major** for changes to class or property semantics, **minor** for
-new catalogs, compositions or concept schemes, **patch** for corrections to existing
+new inventories, compositions or concept schemes, **patch** for corrections to existing
 assertions. Each release is deposited on Zenodo with its own version DOI under a shared
 concept DOI.
 

@@ -24,12 +24,12 @@ mdr:Mishpacha a owl:Class ;
     rdfs:comment "A named grouping of related Hibburim. Subclass of bf:Hub."@en .
 
 mdr:Catalog a owl:Class ;
-    rdfs:label "Catalog"@en, "מאגר"@he ;
-    rdfs:comment "An external catalog or reference work that indexes midrashic compositions."@en .
+    rdfs:label "Inventory"@en, "מאגר"@he ;
+    rdfs:comment "An external inventory: a reference work that enumerates and indexes midrashic compositions. The term 'inventory' replaced 'catalog' on 2026-12-01; the class URI mdr:Catalog is kept, since URIs are permanent."@en .
 
 mdr:IndexEntry a owl:Class ;
     rdfs:label "Index entry"@en, "ערך אינדקס"@he ;
-    rdfs:comment "How one Hibbur is recorded (or confirmed absent) in one Catalog. Implements the W3C n-ary relation pattern. NOT a subclass of bf:Instance."@en .
+    rdfs:comment "How one Hibbur is recorded (or confirmed absent) in one inventory (mdr:Catalog). Implements the W3C n-ary relation pattern. NOT a subclass of bf:Instance."@en .
 
 mdr:AuthorityFile a owl:Class ;
     rdfs:label "Authority file"@en, "קובץ סמכות"@he ;
@@ -37,7 +37,7 @@ mdr:AuthorityFile a owl:Class ;
 
 mdr:Mazal a owl:Class ;
     rdfs:label "Authority identity record"@en, "מז\"ל"@he ;
-    rdfs:comment "External authority identifier for a Hibbur (מז\"ל = מזהה זהות לאומי). Models identity, not catalog coverage."@en .
+    rdfs:comment "External authority identifier for a Hibbur (מז\"ל = מזהה זהות לאומי). Models identity, not inventory coverage."@en .
 
 mdr:AttestationStatus a owl:Class ;
     rdfs:label "Attestation status"@en, "סטטוס אישוש"@he .
@@ -48,7 +48,7 @@ mdr:Attested a mdr:AttestationStatus ;
 
 mdr:Hypothetical a mdr:AttestationStatus ;
     rdfs:label "Hypothetical"@en, "חיבור משוער"@he ;
-    rdfs:comment "Asserted on a Hibbur whose existence is inferred rather than directly attested. Independent of catalog coverage: a hypothetical Hibbur may still hold a Standalone entry in one or more catalogs. Where the source spreadsheet marks a cell '<חיבור משוער>', no IndexEntry is created for that Hibbur-Catalog pair."@en .
+    rdfs:comment "Asserted on a Hibbur whose existence is inferred rather than directly attested. Independent of inventory coverage: a hypothetical Hibbur may still hold a Standalone entry in one or more inventories. Where the source spreadsheet marks a cell '<חיבור משוער>', no IndexEntry is created for that Hibbur-inventory pair."@en .
 
 mdr:CoverageStatus a owl:Class ;
     rdfs:label "Coverage status"@en, "סטטוס כיסוי"@he .
@@ -78,20 +78,26 @@ mdr:hasFamilyMember a owl:ObjectProperty ;
     rdfs:label "has family member"@en, "יש לו חבר משפחה"@he ;
     rdfs:domain mdr:Mishpacha ; rdfs:range mdr:Hibbur .
 
+mdr:subFamilyOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf bf:relation ;
+    rdfs:label "sub-family of"@en, "תת-משפחה של"@he ;
+    rdfs:comment "Links a family to the larger family it belongs to. A sub-family's members are stated with mdr:memberOfFamily like those of any family; their membership in the parent family is stated separately, never inferred."@en ;
+    rdfs:domain mdr:Mishpacha ; rdfs:range mdr:Mishpacha .
+
 mdr:hasCatalogEntry a owl:ObjectProperty ;
-    rdfs:label "has catalog entry"@en, "יש לו רשומת קטלוג"@he ;
-    rdfs:comment "Links a Hibbur to an IndexEntry recording its coverage in a Catalog."@en ;
+    rdfs:label "has inventory entry"@en, "יש לו רשומת מאגר"@he ;
+    rdfs:comment "Links a Hibbur to an IndexEntry recording its coverage in an inventory (mdr:Catalog)."@en ;
     rdfs:domain mdr:Hibbur ; rdfs:range mdr:IndexEntry ;
     owl:inverseOf mdr:catalogEntryFor .
 
 mdr:catalogEntryFor a owl:ObjectProperty ;
-    rdfs:label "catalog entry for"@en, "רשומת קטלוג עבור"@he ;
+    rdfs:label "inventory entry for"@en, "רשומת מאגר עבור"@he ;
     rdfs:comment "Inverse of mdr:hasCatalogEntry — links an IndexEntry back to its Hibbur."@en ;
     rdfs:domain mdr:IndexEntry ; rdfs:range mdr:Hibbur ;
     owl:inverseOf mdr:hasCatalogEntry .
 
 mdr:inCatalog a owl:ObjectProperty ;
-    rdfs:label "in catalog"@en, "במאגר"@he ;
+    rdfs:label "in inventory"@en, "במאגר"@he ;
     rdfs:domain mdr:IndexEntry ; rdfs:range mdr:Catalog .
 
 mdr:coverageStatus a owl:ObjectProperty ;
@@ -142,7 +148,7 @@ mdr:aboutRabbinicText a owl:ObjectProperty ;
 # INSTANCE DATA (ABox)
 ###################################################################
 
-### Catalogs ###
+### Inventories (class mdr:Catalog) ###
 
 mdr:Catalog_MRT a mdr:Catalog ;
     rdfs:label "Midrash Registration Table"@en, "טבלת רישום מדרשים"@he .
@@ -366,8 +372,16 @@ mdr:Concept_Talmud a skos:Concept ;
 mdr:Mishpacha_MidrashRabbah a mdr:Mishpacha ;
     rdfs:label "Midrash Rabbah"@en, "מדרש רבה"@he .
 
+mdr:Mishpacha_DeuteronomyRabbah a mdr:Mishpacha ;
+    rdfs:label "Deuteronomy Rabbah"@en, "דברים רבה"@he ;
+    mdr:subFamilyOf mdr:Mishpacha_MidrashRabbah .
+
 mdr:Mishpacha_TanhumaYelamdenu a mdr:Mishpacha ;
     rdfs:label "Tanhuma–Yelamdenu"@en, "תנחומא-ילמדנו"@he .
+
+mdr:Mishpacha_Tanhuma a mdr:Mishpacha ;
+    rdfs:label "Tanhuma"@en, "תנחומא"@he ;
+    mdr:subFamilyOf mdr:Mishpacha_TanhumaYelamdenu .
 
 mdr:Mishpacha_AggadicCommentary a mdr:Mishpacha ;
     rdfs:label "Aggadic Commentary"@en, "פירוש אגדי"@he .
@@ -1190,7 +1204,8 @@ mdr:Hibbur_DeuteronomyRabbah a mdr:Hibbur ;
         mdr:Mishpacha_MidrashRabbah ,
         mdr:Mishpacha_LateMidrash ,
         mdr:Mishpacha_AggadicMidrash ,
-        mdr:Mishpacha_TanhumaYelamdenu ;
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_DeuteronomyRabbah ;
     mdr:aboutScripture mdr:Concept_Devarim ;
     bf:subject mdr:Concept_Devarim ;
     mdr:hasMazal mdr:mazal_NLI_1.5_1_1.0 ;
@@ -1277,7 +1292,8 @@ mdr:Hibbur_DeuteronomyRabbahLieberman a mdr:Hibbur ;
     mdr:memberOfFamily
         mdr:Mishpacha_MidrashRabbah ,
         mdr:Mishpacha_AggadicMidrash ,
-        mdr:Mishpacha_TanhumaYelamdenu ;
+        mdr:Mishpacha_TanhumaYelamdenu ,
+        mdr:Mishpacha_DeuteronomyRabbah ;
     mdr:aboutScripture mdr:Concept_Devarim ;
     bf:subject mdr:Concept_Devarim ;
     mdr:hasCatalogEntry
@@ -1335,7 +1351,8 @@ mdr:Hibbur_TanhumaYelamdenu a mdr:Hibbur ;
     mdr:attestationStatus mdr:Attested ;
     mdr:memberOfFamily
         mdr:Mishpacha_TanhumaYelamdenu ,
-        mdr:Mishpacha_AggadicMidrash ;
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_Tanhuma ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_2_1.0 ;
@@ -1467,7 +1484,8 @@ mdr:Hibbur_PrintedTanhumaConstantinople a mdr:Hibbur ;
     mdr:attestationStatus mdr:Attested ;
     mdr:memberOfFamily
         mdr:Mishpacha_TanhumaYelamdenu ,
-        mdr:Mishpacha_AggadicMidrash ;
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_Tanhuma ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -1533,7 +1551,8 @@ mdr:Hibbur_PrintedTanhumaMantua a mdr:Hibbur ;
     mdr:attestationStatus mdr:Attested ;
     mdr:memberOfFamily
         mdr:Mishpacha_TanhumaYelamdenu ,
-        mdr:Mishpacha_AggadicMidrash ;
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_Tanhuma ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry
@@ -1596,7 +1615,8 @@ mdr:Hibbur_TanhumaBuber a mdr:Hibbur ;
     mdr:attestationStatus mdr:Attested ;
     mdr:memberOfFamily
         mdr:Mishpacha_TanhumaYelamdenu ,
-        mdr:Mishpacha_AggadicMidrash ;
+        mdr:Mishpacha_AggadicMidrash ,
+        mdr:Mishpacha_Tanhuma ;
     mdr:aboutScripture mdr:Concept_Torah ;
     bf:subject mdr:Concept_Torah ;
     mdr:hasCatalogEntry

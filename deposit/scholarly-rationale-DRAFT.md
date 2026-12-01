@@ -21,8 +21,8 @@ the transmission and redaction of the corpus.
 
 ### 1.2 What this dataset does
 
-It makes those disagreements queryable. For each of 159 compositions it records, catalog
-by catalog, whether that authority treats the text as an independent work, folds it into
+It makes those disagreements queryable. For each of 159 compositions it records, inventory
+by inventory, whether that authority treats the text as an independent work, folds it into
 another entry, or does not recognise it at all. The disagreement itself becomes data.
 
 ### 1.3 Scope and limits
@@ -30,21 +30,21 @@ another entry, or does not recognise it at all. The disagreement itself becomes 
 **[WRITE]** State explicitly what the dataset does **not** claim:
 
 - It is not a critical edition and contains no text.
-- It does not adjudicate between catalogs; where they disagree, both positions are recorded.
+- It does not adjudicate between inventories; where they disagree, both positions are recorded.
 - Coverage is recorded at the level of the composition, not the passage.
 - The 159 compositions are those in the project's working inventory; the boundaries of
   that inventory are themselves a scholarly position that this section should defend.
 
 ---
 
-## 2. The eight catalogs
+## 2. The eight inventories
 
-**[WRITE]** For each catalog: what it is, its date and editorial programme, its
+**[WRITE]** For each inventory: what it is, its date and editorial programme, its
 coverage principles, its known biases, and why it was selected. This is the section a
 reviewer will scrutinise most closely — a reader must be able to judge whether a given
 `mdr:Absent` reflects a considered editorial judgement or a difference in scope.
 
-| Catalog | URI | Identifiers issued | To document |
+| Inventory | URI | Identifiers issued | To document |
 |---|---|---|---|
 | Strack–Stemberger | `mdr:Catalog_Strack` | 73 | **[WRITE]** edition used; coverage principle |
 | Midrash Registration Table | `mdr:Catalog_MRT` | 70 | **[WRITE]** provenance; who compiled it, when |
@@ -57,7 +57,7 @@ reviewer will scrutinise most closely — a reader must be able to judge whether
 
 **[WRITE]** Address directly: the identifier counts vary by an order of magnitude
 (73 down to 9). A reader needs to know whether this reflects genuine differences in
-scope, differences in what the catalogs assign identifiers to, or uneven review effort
+scope, differences in what the inventories assign identifiers to, or uneven review effort
 on the project's part. Silence here invites the wrong inference.
 
 ---
@@ -68,14 +68,14 @@ on the project's part. Silence here invites the wrong inference.
 
 Three values, and the judgement each one encodes:
 
-- **Standalone** (430 entries) — the catalog treats the composition as an independent work.
-- **Subsumed** (138) — the catalog discusses it inside another composition's entry.
+- **Standalone** (430 entries) — the inventory treats the composition as an independent work.
+- **Subsumed** (138) — the inventory discusses it inside another composition's entry.
   This is a substantive claim about the text's status, not a formatting choice.
-- **Absent** (682) — the catalog was reviewed and does not treat the composition.
+- **Absent** (682) — the inventory was reviewed and does not treat the composition.
 
 **[WRITE]** The hardest interpretive problem: *Absent* conflates several distinct
-situations — the catalog rejects the composition's independence; the catalog's scope
-excludes it; the catalog predates its identification; the compiler overlooked it.
+situations — the inventory rejects the composition's independence; the inventory's scope
+excludes it; the inventory predates its identification; the compiler overlooked it.
 Describe how these were handled in practice, and whether a future version should split
 the value.
 
@@ -89,13 +89,13 @@ works? reconstructed from fragments? — and who applied it.
 
 Note the modelling consequence, which is a scholarly point and not merely a technical
 one: attestation is independent of coverage. A composition whose independent existence
-is disputed may still hold a standalone entry in a catalog. The model keeps the two
+is disputed may still hold a standalone entry in an inventory. The model keeps the two
 claims separate rather than collapsing them into a single judgement.
 
 ### 3.3 Explicit negatives
 
 682 of 1,247 entries — 55% of the dataset — record that a composition is *not* in a
-catalog. This is deliberate. Under RDF's open-world assumption a missing statement
+inventory. This is deliberate. Under RDF's open-world assumption a missing statement
 means "unknown", so asserting absence is the only way to distinguish "reviewed and not
 found" from "not yet reviewed".
 
@@ -114,25 +114,25 @@ stated limitation is stronger than an unstated one.
 
 ### 4.1 What the spreadsheet could not do
 
-The source is a spreadsheet with one column per catalog. Three limitations motivated
+The source is a spreadsheet with one column per inventory. Three limitations motivated
 the conversion:
 
-1. **Extensibility.** Adding a catalog adds a column and requires revisiting every row.
+1. **Extensibility.** Adding an inventory adds a column and requires revisiting every row.
 2. **No place for qualification.** A cell holds one value; it cannot carry the page
    reference, the note, or the "subsumed under *which* entry" that the data actually needs.
 3. **Not queryable across axes.** Questions combining coverage, family membership and
-   subject — "which Genesis midrashim are recognised by Strack but absent from
+   referenced text — "which Genesis midrashim are recognised by Strack but absent from
    Friedberg?" — are not expressible.
 
 ### 4.2 Coverage as a three-place relation
 
-The claim being recorded is not "this composition relates to this catalog" but "in this
-catalog, this composition is treated in this way." Three participants plus a status.
+The claim being recorded is not "this composition relates to this inventory" but "in this
+inventory, this composition is treated in this way." Three participants plus a status.
 RDF triples are binary, so the relation is reified as an `mdr:IndexEntry` resource
 following the W3C n-ary relations pattern.
 
 This is the central modelling decision and the one on which everything else depends. It
-buys extensibility (a ninth catalog changes no existing triple) and a place to attach
+buys extensibility (a ninth inventory changes no existing triple) and a place to attach
 qualification, at the cost of a two-hop traversal in every query.
 
 ### 4.3 Why BIBFRAME
@@ -148,13 +148,13 @@ vocabulary — no interoperability).
 ### 4.4 Why a custom vocabulary on top
 
 BIBFRAME has no construct for "treated / subsumed / absent in reference work X",
-for attestation status, or for the specific subject axes this corpus needs. Rather than
+for attestation status, or for the specific referenced text axes this corpus needs. Rather than
 borrow an approximate BIBFRAME term, the model mints `mdr:` terms and declares
 `rdfs:subPropertyOf` links where a defensible parent exists.
 
-The clearest case: an earlier revision modelled catalog entries as `bf:Instance` and
+The clearest case: an earlier revision modelled inventory entries as `bf:Instance` and
 linked them with `bf:hasInstance`. This was withdrawn. In BIBFRAME an Instance is a
-*material embodiment* of a work; a catalog entry is a third party's *statement about*
+*material embodiment* of a work; an inventory entry is a third party's *statement about*
 the work. The original modelling would have committed the graph to the claim that the
 *Encyclopaedia Judaica*'s paragraph on a midrash is a manifestation of that midrash.
 The correction — a dedicated `mdr:hasCatalogEntry` property and no BIBFRAME superclass
@@ -168,15 +168,15 @@ history and is worth narrating as such.
 **[WRITE]** The section that turns a data deposit into a scholarly contribution. Run
 the queries in the technical guide and report findings. Candidates:
 
-- **Disagreement.** Which compositions are standalone in one catalog and absent from
+- **Disagreement.** Which compositions are standalone in one inventory and absent from
   another? These are the live scholarly controversies, now enumerable.
-- **Catalog profiles.** Coverage density per catalog, and what it reveals about each
+- **Inventory profiles.** Coverage density per inventory, and what it reveals about each
   one's editorial programme.
-- **Subsumption patterns.** 138 subsumed entries: are catalogs folding the same texts
+- **Subsumption patterns.** 138 subsumed entries: are inventories folding the same texts
   into the same parents, or do they disagree about the hierarchy too?
 - **Consensus core.** Compositions recognised as standalone by all eight — the
   uncontroversial centre of the corpus.
-- **The margins.** Compositions absent from most or all catalogs. Why are they in the
+- **The margins.** Compositions absent from most or all inventories. Why are they in the
   project's inventory?
 
 ---
@@ -190,12 +190,12 @@ State plainly. A reviewer will find these anyway.
   `"150:T"`, which propagates into 8 reused entry URIs and 3 entries carrying
   contradictory coverage statuses. **[WRITE]** — are these two compositions or one?
   The data question is a scholarly question.
-- **Incomplete review.** 8 compositions have fewer than 8 catalog reviews.
+- **Incomplete review.** 8 compositions have fewer than 8 inventory reviews.
 - **Unresolved subsumption.** 54 of the 138 subsumed entries do not yet record which
   entry they are subsumed under.
-- **Granularity.** Subject indexing follows the source, which mixes book-level and
+- **Granularity.** Referenced text indexing follows the source, which mixes book-level and
   pericope-level assignment. Queries must traverse `skos:broader*` to compensate.
-- **Coverage of the subject axes.** 69 compositions carry a scriptural subject and only
+- **Coverage of the referenced text axes.** 69 compositions carry a scriptural referenced text and only
   5 a rabbinic one. **[WRITE]** — is this the corpus, or incomplete indexing?
 
 ---
@@ -204,7 +204,7 @@ State plainly. A reviewer will find these anyway.
 
 **[WRITE]** Candidates: complete the
 54 unresolved subsumption targets; add page-level references to entries; extend to
-manuscript witnesses; link compositions to Sefaria, the NLI catalog and Wikidata;
+manuscript witnesses; link compositions to Sefaria, the NLI inventory and Wikidata;
 split `mdr:Absent` into distinguishable sub-values; add editorial provenance per entry.
 
 ---
@@ -222,5 +222,5 @@ split `mdr:Absent` into distinguishable sub-values; add editorial provenance per
 
 ## 10. References
 
-**[WRITE]** Full bibliographic references for all eight catalogs, plus BIBFRAME, SKOS
+**[WRITE]** Full bibliographic references for all eight inventories, plus BIBFRAME, SKOS
 and the W3C n-ary relations note.

@@ -3,9 +3,9 @@ message: "If you use this dataset, please cite the archived version and its DOI.
 title: "Midrashic Compositions RDF Dataset"
 abstract: >-
   A BIBFRAME-aligned RDF knowledge graph describing 159 midrashic compositions,
-  their coverage in eight reference catalogs of rabbinic literature, textual-family
-  membership, external authority identifiers, and scriptural and rabbinic subject
-  indexing. Catalog coverage is modelled as a reified n-ary relation, allowing
+  their coverage in eight reference inventories of rabbinic literature, textual-family
+  membership, external authority identifiers, and scriptural and rabbinic referenced text
+  indexing. Inventory coverage is modelled as a reified n-ary relation, allowing
   positive, subsumed and negative findings to be asserted explicitly.
 type: dataset
 version: "1.0.0"

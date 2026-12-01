@@ -404,6 +404,7 @@ mdr:Hibbur_DeuteronomyRabbah a mdr:Hibbur ;
         mdr:idx_Wiki_1.5_1_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.5_1_1.0 ;
     mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_DeuteronomyRabbah,
         mdr:Mishpacha_LateMidrash,
         mdr:Mishpacha_MidrashRabbah,
         mdr:Mishpacha_TanhumaYelamdenu ;
@@ -424,6 +425,7 @@ mdr:Hibbur_DeuteronomyRabbahLieberman a mdr:Hibbur ;
         mdr:idx_Strack_1.5_1_2.0,
         mdr:idx_Wiki_1.5_1_2.0 ;
     mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_DeuteronomyRabbah,
         mdr:Mishpacha_MidrashRabbah,
         mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Devarim ;
@@ -1974,6 +1976,7 @@ mdr:Hibbur_PrintedTanhumaConstantinople a mdr:Hibbur ;
         mdr:idx_Strack_1.1-5_2_3.0,
         mdr:idx_Wiki_1.1-5_2_3.0 ;
     mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_Tanhuma,
         mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:3.0" .
@@ -1992,6 +1995,7 @@ mdr:Hibbur_PrintedTanhumaMantua a mdr:Hibbur ;
         mdr:idx_Strack_1.1-5_2_4.0,
         mdr:idx_Wiki_1.1-5_2_4.0 ;
     mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_Tanhuma,
         mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:4.0" .
@@ -2484,6 +2488,7 @@ mdr:Hibbur_TanhumaBuber a mdr:Hibbur ;
         mdr:idx_Strack_1.1-5_2_5.0,
         mdr:idx_Wiki_1.1-5_2_5.0 ;
     mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_Tanhuma,
         mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:5.0" .
@@ -2503,6 +2508,7 @@ mdr:Hibbur_TanhumaYelamdenu a mdr:Hibbur ;
         mdr:idx_Wiki_1.1-5_2_1.0 ;
     mdr:hasMazal mdr:mazal_NLI_1.1-5_2_1.0 ;
     mdr:memberOfFamily mdr:Mishpacha_AggadicMidrash,
+        mdr:Mishpacha_Tanhuma,
         mdr:Mishpacha_TanhumaYelamdenu ;
     bf:subject mdr:Concept_Torah ;
     dcterms:identifier "1.1-5:2:1.0" .
@@ -9842,6 +9848,11 @@ mdr:Mishpacha_AssertedText a mdr:Mishpacha ;
     rdfs:label "Asserted Text"@en,
         "טקסט מוצהר"@he .
 
+mdr:Mishpacha_DeuteronomyRabbah a mdr:Mishpacha ;
+    rdfs:label "Deuteronomy Rabbah"@en,
+        "דברים רבה"@he ;
+    mdr:subFamilyOf mdr:Mishpacha_MidrashRabbah .
+
 mdr:Mishpacha_Likutim a mdr:Mishpacha ;
     rdfs:label "Likutim"@en,
         "ליקוטים"@he .
@@ -10237,6 +10248,11 @@ mdr:Mishpacha_AshkenaziLibraryMidrashim a mdr:Mishpacha ;
 mdr:Mishpacha_Chronology a mdr:Mishpacha ;
     rdfs:label "Chronology"@en,
         "כרונולוגיה"@he .
+
+mdr:Mishpacha_Tanhuma a mdr:Mishpacha ;
+    rdfs:label "Tanhuma"@en,
+        "תנחומא"@he ;
+    mdr:subFamilyOf mdr:Mishpacha_TanhumaYelamdenu .
 
 mdr:idx_Reizel_1.1-5_2_1.0 a mdr:IndexEntry ;
     rdfs:label "תנחומא ילמדנו"@he ;

@@ -122,10 +122,10 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
   <h2>Patterns</h2>
   <ul>
     <li><a href="#p-hibbur">Composition</a></li>
-    <li><a href="#p-entry">Catalog entry</a></li>
+    <li><a href="#p-entry">Inventory entry</a></li>
     <li><a href="#p-mazal">Authority record</a></li>
     <li><a href="#p-family">Family</a></li>
-    <li><a href="#p-concept">Subject concept</a></li>
+    <li><a href="#p-concept">Referenced-text concept</a></li>
   </ul>
   <h2>Use</h2>
   <ul>
@@ -141,15 +141,15 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h1>Midrashic Compositions RDF Dataset</h1>
 <p class="subtitle">Technical documentation — ontology, modelling decisions, and query reference</p>
-<p class="version-line">Version 1.0.0 (first public release) · 9,563 triples · Turtle 1.1 · BIBFRAME-aligned</p>
+<p class="version-line">Version 1.0.0 (first public release) · 9,584 triples · Turtle 1.1 · BIBFRAME-aligned</p>
 
 <h2 id="scope">Scope &amp; audience</h2>
 
 <p>This document specifies the data model of the Midrashic Compositions RDF Dataset v1.0.0. It assumes familiarity with RDF, Turtle, SPARQL, OWL and the BIBFRAME vocabulary. It does not introduce those technologies.</p>
 
-<p>The dataset describes <b>159 midrashic compositions</b> and records, for each one, whether and how it is treated in <b>eight reference catalogs</b> of rabbinic literature. Alongside coverage it carries textual-family membership, external authority identifiers, part–whole relations between compositions, and scriptural / rabbinic subject indexing.</p>
+<p>The dataset describes <b>159 midrashic compositions</b> and records, for each one, whether and how it is treated in <b>eight reference inventories</b> of rabbinic literature. Alongside coverage it carries textual-family membership, external authority identifiers, part–whole relations between compositions, and scriptural / rabbinic referenced text indexing.</p>
 
-<p>The central design problem the model solves: coverage of a composition in a catalog is a <b>three-place relation</b> — composition, catalog, and a status that is only meaningful for that pair — and it must remain extensible as catalogs are added. The source data is a spreadsheet where each catalog occupies its own column; the RDF model replaces that with reified <a href="#d-nary">index-entry resources</a>.</p>
+<p>The central design problem the model solves: coverage of a composition in an inventory is a <b>three-place relation</b> — composition, inventory, and a status that is only meaningful for that pair — and it must remain extensible as inventories are added. The source data is a spreadsheet where each inventory occupies its own column; the RDF model replaces that with reified <a href="#d-nary">index-entry resources</a>.</p>
 
 <div class="note">
   <p><b>Namespace.</b> All entities are minted under <code>https://elijah-dhlab.github.io/midrash-rdf/ns#</code>, a project-controlled namespace. It is version-independent by design: <code>mdr:Hibbur_AggadatBereshit</code> denotes the same composition in every release, and URIs are never rewritten between versions.</p>
@@ -158,13 +158,13 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <h2 id="glance">Dataset at a glance</h2>
 
 <div class="stat-grid">
-  <div class="stat"><b>9,563</b><span>RDF triples</span></div>
+  <div class="stat"><b>9,584</b><span>RDF triples</span></div>
   <div class="stat"><b>159</b><span>compositions (Hibbur)</span></div>
   <div class="stat"><b>1,247</b><span>index entries</span></div>
-  <div class="stat"><b>8</b><span>catalogs</span></div>
+  <div class="stat"><b>8</b><span>inventories</span></div>
   <div class="stat"><b>85</b><span>authority records</span></div>
   <div class="stat"><b>28</b><span>SKOS concepts</span></div>
-  <div class="stat"><b>23</b><span>families</span></div>
+  <div class="stat"><b>25</b><span>families</span></div>
   <div class="stat"><b>515</b><span>identifier nodes</span></div>
 </div>
 
@@ -172,15 +172,15 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <table>
 <thead><tr><th>Class</th><th class="num">Count</th><th>Note</th></tr></thead>
 <tbody>
-<tr><td><code>mdr:IndexEntry</code></td><td class="num">1,247</td><td>Reified composition–catalog coverage statements</td></tr>
+<tr><td><code>mdr:IndexEntry</code></td><td class="num">1,247</td><td>Reified composition–inventory coverage statements</td></tr>
 <tr><td><code>bf:Identifier</code></td><td class="num">515</td><td>Literal identifier values with a <code>bf:source</code></td></tr>
 <tr><td><code>mdr:Hibbur</code></td><td class="num">159</td><td>Midrashic compositions</td></tr>
 <tr><td><code>mdr:Mazal</code></td><td class="num">85</td><td>Authority identity records (NLI)</td></tr>
-<tr><td><code>skos:Concept</code></td><td class="num">28</td><td>Scriptural and rabbinic subject units</td></tr>
-<tr><td><code>mdr:Catalog</code></td><td class="num">8</td><td>External reference catalogs</td></tr>
+<tr><td><code>skos:Concept</code></td><td class="num">28</td><td>Scriptural and rabbinic referenced text units</td></tr>
+<tr><td><code>mdr:Catalog</code></td><td class="num">8</td><td>External reference inventories</td></tr>
 <tr><td><code>skos:ConceptScheme</code></td><td class="num">3</td><td>Tanakh, Mishnah, Talmud</td></tr>
 <tr><td><code>mdr:CoverageStatus</code></td><td class="num">3</td><td>Standalone, Subsumed, Absent</td></tr>
-<tr><td><code>mdr:Mishpacha</code></td><td class="num">23</td><td>Families (textual families and genre groupings, from the source spreadsheet)</td></tr>
+<tr><td><code>mdr:Mishpacha</code></td><td class="num">25</td><td>Families (textual families and genre groupings, from the source spreadsheet; two sub-families)</td></tr>
 <tr><td><code>mdr:AttestationStatus</code></td><td class="num">2</td><td>Attested, Hypothetical</td></tr>
 <tr><td><code>mdr:AuthorityFile</code></td><td class="num">1</td><td>National Library of Israel</td></tr>
 </tbody>
@@ -190,13 +190,13 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <table>
 <thead><tr><th>Status</th><th class="num">Entries</th><th class="num">Share</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td><span class="badge b-status">mdr:Absent</span></td><td class="num">682</td><td class="num">54.6%</td><td>Reviewed and confirmed <em>not</em> treated in that catalog</td></tr>
+<tr><td><span class="badge b-status">mdr:Absent</span></td><td class="num">682</td><td class="num">54.6%</td><td>Reviewed and confirmed <em>not</em> treated in that inventory</td></tr>
 <tr><td><span class="badge b-status">mdr:Standalone</span></td><td class="num">430</td><td class="num">34.4%</td><td>Treated as an independent entry</td></tr>
 <tr><td><span class="badge b-status">mdr:Subsumed</span></td><td class="num">138</td><td class="num">11.1%</td><td>Treated inside another composition's entry</td></tr>
 </tbody>
 </table>
 
-<p>Every composition–catalog pair that was reviewed produces an <code>mdr:IndexEntry</code>, including negative findings. <code>mdr:Absent</code> is an asserted result, not the absence of a statement. 1,247 entries against 159&nbsp;×&nbsp;8&nbsp;=&nbsp;1,272 possible pairs: the 25 missing pairs are cases where the source marked the composition hypothetical for that catalog and no assertion was made.</p>
+<p>Every composition–inventory pair that was reviewed produces an <code>mdr:IndexEntry</code>, including negative findings. <code>mdr:Absent</code> is an asserted result, not the absence of a statement. 1,247 entries against 159&nbsp;×&nbsp;8&nbsp;=&nbsp;1,272 possible pairs: the 25 missing pairs are cases where the source marked the composition hypothetical for that inventory and no assertion was made.</p>
 
 <h4>Attestation</h4>
 <table>
@@ -222,7 +222,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <tbody>
 <tr><td><code>mdr:</code></td><td>All local classes, properties and instances. The domain vocabulary.</td></tr>
 <tr><td><code>bf:</code></td><td>Superclasses (<code>bf:Work</code>, <code>bf:Hub</code>), superproperties (<code>bf:subject</code>, <code>bf:hasPart</code>, <code>bf:partOf</code>, <code>bf:relation</code>), and the identifier pattern (<code>bf:Identifier</code>, <code>bf:identifiedBy</code>, <code>bf:value</code>, <code>bf:source</code>).</td></tr>
-<tr><td><code>skos:</code></td><td>Subject concepts and their hierarchies; alternate labels on status terms.</td></tr>
+<tr><td><code>skos:</code></td><td>Referenced-text concepts and their hierarchies; alternate labels on status terms.</td></tr>
 <tr><td><code>owl:</code></td><td>Class and property declarations, <code>owl:inverseOf</code>.</td></tr>
 <tr><td><code>rdfs:</code></td><td>Labels, comments, domain/range, subclass/subproperty axioms.</td></tr>
 <tr><td><code>dcterms:</code></td><td><code>dcterms:identifier</code> — the internal source-system identifier on each composition.</td></tr>
@@ -236,9 +236,9 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <table>
 <thead><tr><th>File</th><th class="num">Triples</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>midrash-rdf-v1.ttl</code></td><td class="num">9,563</td><td><b>Authoritative file.</b> Ontology and instance data in a single graph.</td></tr>
-<tr><td><code>midrash-ontology-v1.ttl</code></td><td class="num">136</td><td>TBox only — class and property declarations, controlled-vocabulary individuals.</td></tr>
-<tr><td><code>midrash-data-v1.ttl</code></td><td class="num">9,427</td><td>ABox only — instances. Requires the ontology file for interpretation.</td></tr>
+<tr><td><code>midrash-rdf-v1.ttl</code></td><td class="num">9,584</td><td><b>Authoritative file.</b> Ontology and instance data in a single graph.</td></tr>
+<tr><td><code>midrash-ontology-v1.ttl</code></td><td class="num">143</td><td>TBox only — class and property declarations, controlled-vocabulary individuals.</td></tr>
+<tr><td><code>midrash-data-v1.ttl</code></td><td class="num">9,441</td><td>ABox only — instances. Requires the ontology file for interpretation.</td></tr>
 <tr><td><code>midrash-rdf-guide-v1.html</code></td><td class="num">—</td><td>This document.</td></tr>
 <tr><td><code>known-data-issues.csv</code></td><td class="num">—</td><td>Resource-level register of unresolved data conflicts.</td></tr>
 <tr><td><code>scholarly-rationale.pdf</code></td><td class="num">—</td><td>Scholarly justification of the model and its source criticism.</td></tr>
@@ -252,7 +252,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h2 id="core">Core structure</h2>
 
-<p>Coverage is expressed through an intermediate resource. A composition never points at a catalog directly:</p>
+<p>Coverage is expressed through an intermediate resource. A composition never points at an inventory directly:</p>
 
 <div class="flow">
   <span class="n">mdr:Hibbur</span><span class="e">— mdr:hasCatalogEntry →</span><span class="n">mdr:IndexEntry</span><span class="e">— mdr:inCatalog →</span><span class="n">mdr:Catalog</span>
@@ -266,12 +266,12 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <thead><tr><th>From</th><th>Property</th><th>To</th><th class="num">Count</th></tr></thead>
 <tbody>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:hasCatalogEntry</code></td><td><span class="badge b-entry">IndexEntry</span></td><td class="num">1,255</td></tr>
-<tr><td><span class="badge b-entry">IndexEntry</span></td><td><code>mdr:inCatalog</code></td><td><span class="badge b-cat">Catalog</span></td><td class="num">1,247</td></tr>
+<tr><td><span class="badge b-entry">IndexEntry</span></td><td><code>mdr:inCatalog</code></td><td><span class="badge b-cat">Inventory</span></td><td class="num">1,247</td></tr>
 <tr><td><span class="badge b-entry">IndexEntry</span></td><td><code>mdr:coverageStatus</code></td><td><span class="badge b-status">CoverageStatus</span></td><td class="num">1,250</td></tr>
 <tr><td><span class="badge b-entry">IndexEntry</span></td><td><code>mdr:subbedUnder</code></td><td><span class="badge b-entry">IndexEntry</span></td><td class="num">84</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:attestationStatus</code></td><td><span class="badge b-status">AttestationStatus</span></td><td class="num">159</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:hasMazal</code></td><td>Mazal</td><td class="num">85</td></tr>
-<tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:memberOfFamily</code></td><td><span class="badge b-hub">Mishpacha</span></td><td class="num">301</td></tr>
+<tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:memberOfFamily</code></td><td><span class="badge b-hub">Mishpacha</span></td><td class="num">307</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:aboutScripture</code></td><td><span class="badge b-skos">Concept</span></td><td class="num">69</td></tr>
 <tr><td><span class="badge b-work">Hibbur</span></td><td><code>mdr:aboutRabbinicText</code></td><td><span class="badge b-skos">Concept</span></td><td class="num">5</td></tr>
 <tr><td>Mazal</td><td><code>mdr:inAuthorityFile</code></td><td>AuthorityFile</td><td class="num">85</td></tr>
@@ -300,12 +300,12 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <tr>
   <td><span class="badge b-entry">mdr:IndexEntry</span><br/><code>ערך אינדקס</code></td>
   <td>— (standalone)</td>
-  <td>How one composition is recorded, or confirmed absent, in one catalog. Implements the W3C n-ary relation pattern. Explicitly <b>not</b> a subclass of <code>bf:Instance</code>.</td>
+  <td>How one composition is recorded, or confirmed absent, in one inventory. Implements the W3C n-ary relation pattern. Explicitly <b>not</b> a subclass of <code>bf:Instance</code>.</td>
 </tr>
 <tr>
   <td><span class="badge b-cat">mdr:Catalog</span><br/><code>מאגר</code></td>
   <td>— (standalone)</td>
-  <td>An external catalog, encyclopaedia or reference work that indexes midrashic compositions.</td>
+  <td>An external inventory, encyclopaedia or reference work that indexes midrashic compositions.</td>
 </tr>
 <tr>
   <td><code>mdr:Mazal</code><br/><code>מז״ל</code></td>
@@ -330,7 +330,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <tr>
   <td><span class="badge b-skos">skos:Concept</span></td>
   <td>SKOS</td>
-  <td>A scriptural or rabbinic subject unit, organised into three concept schemes with <code>skos:broader</code> hierarchies.</td>
+  <td>A scriptural or rabbinic referenced text unit, organised into three concept schemes with <code>skos:broader</code> hierarchies.</td>
 </tr>
 </tbody>
 </table>
@@ -352,6 +352,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <tr><td><code>mdr:containedIn</code></td><td><code>mdr:Hibbur</code></td><td><code>mdr:Hibbur</code></td><td><code>rdfs:subPropertyOf bf:partOf</code></td></tr>
 <tr><td><code>mdr:memberOfFamily</code></td><td><code>mdr:Hibbur</code></td><td><code>mdr:Mishpacha</code></td><td><code>rdfs:subPropertyOf bf:relation</code><br/><code>owl:inverseOf mdr:hasFamilyMember</code></td></tr>
 <tr><td><code>mdr:hasFamilyMember</code></td><td><code>mdr:Mishpacha</code></td><td><code>mdr:Hibbur</code></td><td>—</td></tr>
+<tr><td><code>mdr:subFamilyOf</code></td><td><code>mdr:Mishpacha</code></td><td><code>mdr:Mishpacha</code></td><td><code>rdfs:subPropertyOf bf:relation</code></td></tr>
 <tr><td><code>mdr:aboutScripture</code></td><td><code>mdr:Hibbur</code></td><td><code>skos:Concept</code></td><td><code>rdfs:subPropertyOf bf:subject</code></td></tr>
 <tr><td><code>mdr:aboutRabbinicText</code></td><td><code>mdr:Hibbur</code></td><td><code>skos:Concept</code></td><td><code>rdfs:subPropertyOf bf:subject</code></td></tr>
 <tr><td><code>mdr:hasMazal</code></td><td><code>mdr:Hibbur</code></td><td><code>mdr:Mazal</code></td><td>—</td></tr>
@@ -364,10 +365,10 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <table>
 <thead><tr><th>Property</th><th class="num">Count</th><th>Use</th></tr></thead>
 <tbody>
-<tr><td><code>bf:subject</code></td><td class="num">74</td><td>Asserted alongside the <code>mdr:</code> subproperties so that BIBFRAME-only consumers see subject links without needing to reason over the subproperty axioms.</td></tr>
+<tr><td><code>bf:subject</code></td><td class="num">74</td><td>Asserted alongside the <code>mdr:</code> subproperties so that BIBFRAME-only consumers see referenced-text links without needing to reason over the subproperty axioms.</td></tr>
 <tr><td><code>bf:identifiedBy</code></td><td class="num">515</td><td>Links a composition or Mazal to a <code>bf:Identifier</code> node.</td></tr>
 <tr><td><code>bf:value</code></td><td class="num">515</td><td>The literal identifier string.</td></tr>
-<tr><td><code>bf:source</code></td><td class="num">515</td><td>Which catalog or authority file issued the identifier.</td></tr>
+<tr><td><code>bf:source</code></td><td class="num">515</td><td>Which inventory or authority file issued the identifier.</td></tr>
 <tr><td><code>dcterms:identifier</code></td><td class="num">159</td><td>The source-spreadsheet identifier of each composition, e.g. <code>"1.1:2:1.0"</code>. Provenance, not an authority identifier.</td></tr>
 <tr><td><code>skos:broader</code></td><td class="num">25</td><td>Concept hierarchy within a scheme.</td></tr>
 <tr><td><code>skos:inScheme</code> / <code>skos:notation</code> / <code>skos:prefLabel</code> / <code>skos:altLabel</code></td><td class="num">—</td><td>Standard SKOS concept description.</td></tr>
@@ -391,11 +392,11 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <thead><tr><th>Individual</th><th>en</th><th>he</th><th>Semantics</th></tr></thead>
 <tbody>
 <tr><td><code>mdr:Attested</code></td><td>Attested</td><td>מאושש</td><td>Existence directly attested.</td></tr>
-<tr><td><code>mdr:Hypothetical</code></td><td>Hypothetical</td><td>חיבור משוער</td><td>Existence inferred. Independent of coverage — a hypothetical composition may still hold a <code>mdr:Standalone</code> entry in one or more catalogs.</td></tr>
+<tr><td><code>mdr:Hypothetical</code></td><td>Hypothetical</td><td>חיבור משוער</td><td>Existence inferred. Independent of coverage — a hypothetical composition may still hold a <code>mdr:Standalone</code> entry in one or more inventories.</td></tr>
 </tbody>
 </table>
 
-<h3>Catalogs</h3>
+<h3>Inventories</h3>
 <table>
 <thead><tr><th>URI</th><th>Label (en)</th><th>Label (he)</th><th class="num">Identifiers issued</th></tr></thead>
 <tbody>
@@ -446,7 +447,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 </table>
 
 <div class="note warn">
-  <p><b>Identifier-bearing URIs are not opaque.</b> The index-entry pattern encodes both catalog and source identifier, which makes the graph readable but couples URIs to the source spreadsheet's numbering. If source identifiers are ever renumbered, existing URIs must be retained as <code>owl:sameAs</code> aliases rather than rewritten.</p>
+  <p><b>Identifier-bearing URIs are not opaque.</b> The index-entry pattern encodes both inventory and source identifier, which makes the graph readable but couples URIs to the source spreadsheet's numbering. If source identifiers are ever renumbered, existing URIs must be retained as <code>owl:sameAs</code> aliases rather than rewritten.</p>
 </div>
 
 <p><code>bf:Identifier</code> nodes are blank nodes. They are not independently addressable and are reached only through <code>bf:identifiedBy</code>.</p>
@@ -459,14 +460,14 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h2 id="d-nary">Decision: the n-ary IndexEntry pattern</h2>
 
-<p>Coverage cannot be modelled as a binary property. The statement being made is not "this composition is related to this catalog" but "in this catalog, this composition is treated in this way" — a three-place relation with an attached status, and in the subsumed case a fourth term (the entry it is subsumed under).</p>
+<p>Coverage cannot be modelled as a binary property. The statement being made is not "this composition is related to this inventory" but "in this inventory, this composition is treated in this way" — a three-place relation with an attached status, and in the subsumed case a fourth term (the entry it is subsumed under).</p>
 
 <p>The dataset follows the <a href="https://www.w3.org/TR/swbp-n-aryRelations/" target="_blank" rel="noopener">W3C n-ary relations note</a>, pattern&nbsp;1: the relation is reified as a resource, and the participants hang off it.</p>
 
 <pre><code><span class="c"># Rejected — cannot carry a status</span>
 <span class="u">mdr:Hibbur_X</span>  <span class="p">mdr:inCatalog</span>  <span class="u">mdr:Catalog_Strack</span> .
 
-<span class="c"># Rejected — property explosion; adding a catalog changes the ontology</span>
+<span class="c"># Rejected — property explosion; adding an inventory changes the ontology</span>
 <span class="u">mdr:Hibbur_X</span>  <span class="p">mdr:strackStatus</span>  <span class="u">mdr:Standalone</span> .
 
 <span class="c"># Adopted</span>
@@ -477,25 +478,25 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <p>Consequences worth noting:</p>
 <ul>
-  <li><b>Extensibility.</b> Adding a ninth catalog adds one <code>mdr:Catalog</code> individual and up to 159 <code>mdr:IndexEntry</code> resources. No ontology change, no modification of existing triples. In the source spreadsheet this operation adds a column and requires revisiting every row.</li>
+  <li><b>Extensibility.</b> Adding a ninth inventory adds one <code>mdr:Catalog</code> individual and up to 159 <code>mdr:IndexEntry</code> resources. No ontology change, no modification of existing triples. In the source spreadsheet this operation adds a column and requires revisiting every row.</li>
   <li><b>Attachable metadata.</b> Page references, editorial notes, retrieval dates, differing readings and provenance can be attached to the entry resource without touching the composition.</li>
   <li><b>Cost.</b> Every query traverses two hops rather than one, and the entry resources dominate the triple count — 1,247 of 159 + 1,247 + 85 + … resources.</li>
 </ul>
 
 <h3><code>mdr:subbedUnder</code></h3>
 
-<p>Subsumption is entry-to-entry, not composition-to-composition. A composition may be treated independently in one catalog and folded into another composition's entry in a second. The relation is therefore a property of the entry:</p>
+<p>Subsumption is entry-to-entry, not composition-to-composition. A composition may be treated independently in one inventory and folded into another composition's entry in a second. The relation is therefore a property of the entry:</p>
 
 <pre><code><span class="u">mdr:idx_EJ_X</span>  <span class="p">mdr:coverageStatus</span>  <span class="u">mdr:Subsumed</span> ;
               <span class="p">mdr:subbedUnder</span>     <span class="u">mdr:idx_EJ_Y</span> .</code></pre>
 
-<p>This is distinct from <code>mdr:containedIn</code>, which asserts a codicological or literary part–whole relation between the compositions themselves, independent of any catalog's editorial choices.</p>
+<p>This is distinct from <code>mdr:containedIn</code>, which asserts a codicological or literary part–whole relation between the compositions themselves, independent of any inventory's editorial choices.</p>
 
 <h2 id="d-instance">Decision: why <code>mdr:IndexEntry</code> is not a <code>bf:Instance</code></h2>
 
 <p>An earlier revision of this model declared <code>mdr:IndexEntry rdfs:subClassOf bf:Instance</code> and linked compositions to entries with <code>bf:hasInstance</code>. This was withdrawn.</p>
 
-<p>In BIBFRAME, an <code>Instance</code> is a <b>material embodiment of a Work</b> — an edition, a printing, a digital publication. A catalog entry is not an embodiment of the composition; it is a third party's <em>statement about</em> the composition. Using <code>bf:hasInstance</code> would have committed the graph to the claim that the <em>Encyclopaedia Judaica</em>'s paragraph on a midrash is a manifestation of that midrash — which is false, and which would produce wrong results for any consumer that reasons over BIBFRAME semantics.</p>
+<p>In BIBFRAME, an <code>Instance</code> is a <b>material embodiment of a Work</b> — an edition, a printing, a digital publication. An inventory entry is not an embodiment of the composition; it is a third party's <em>statement about</em> the composition. Using <code>bf:hasInstance</code> would have committed the graph to the claim that the <em>Encyclopaedia Judaica</em>'s paragraph on a midrash is a manifestation of that midrash — which is false, and which would produce wrong results for any consumer that reasons over BIBFRAME semantics.</p>
 
 <p>The replacement is the dedicated pair <code>mdr:hasCatalogEntry</code> / <code>mdr:catalogEntryFor</code>, and <code>mdr:IndexEntry</code> is declared as a standalone <code>owl:Class</code> with no BIBFRAME superclass. The class carries an <code>rdfs:comment</code> recording this decision explicitly.</p>
 
@@ -505,11 +506,11 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h2 id="d-attest">Decision: attestation is orthogonal to coverage</h2>
 
-<p><code>mdr:attestationStatus</code> answers "does scholarship hold that this composition existed?" <code>mdr:coverageStatus</code> answers "does this particular catalog have an entry for it?" These are independent axes and are modelled separately.</p>
+<p><code>mdr:attestationStatus</code> answers "does scholarship hold that this composition existed?" <code>mdr:coverageStatus</code> answers "does this particular inventory have an entry for it?" These are independent axes and are modelled separately.</p>
 
 <p>Two consequences:</p>
 <ul>
-  <li>A <code>mdr:Hypothetical</code> composition can carry <code>mdr:Standalone</code> entries. Some catalogs assign an entry to a composition whose independent existence is disputed; the graph records both facts without collapsing them.</li>
+  <li>A <code>mdr:Hypothetical</code> composition can carry <code>mdr:Standalone</code> entries. Some inventories assign an entry to a composition whose independent existence is disputed; the graph records both facts without collapsing them.</li>
   <li><code>mdr:attestationStatus</code> is asserted on <b>all 159</b> compositions, never left to default. Under the open-world assumption a missing statement would be indistinguishable from "not yet reviewed", and the two are not the same claim. The ontology records this in an <code>rdfs:comment</code> on the property.</li>
 </ul>
 
@@ -517,7 +518,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h2 id="d-ids">Decision: identifiers are separate from entries</h2>
 
-<p>Two different things could both loosely be called "the catalog's ID for this composition":</p>
+<p>Two different things could both loosely be called "the inventory's ID for this composition":</p>
 
 <table>
 <thead><tr><th></th><th><code>mdr:IndexEntry</code></th><th><code>bf:Identifier</code></th></tr></thead>
@@ -529,7 +530,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 </tbody>
 </table>
 
-<p><code>mdr:Mazal</code> is a further distinction again: a national authority record is a claim about <em>identity</em> — that this composition is a distinct entity worth a persistent identifier — which is a different assertion from being discussed in a reference book. Conflating the two would make "how many catalogs cover this work?" unanswerable.</p>
+<p><code>mdr:Mazal</code> is a further distinction again: a national authority record is a claim about <em>identity</em> — that this composition is a distinct entity worth a persistent identifier — which is a different assertion from being discussed in a reference book. Conflating the two would make "how many inventories cover this work?" unanswerable.</p>
 
 <h2 id="d-custom">Decision: what comes from BIBFRAME and what does not</h2>
 
@@ -542,16 +543,16 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
   <td>
     <code>bf:Work</code> → superclass of <code>mdr:Hibbur</code><br/>
     <code>bf:Hub</code> → superclass of <code>mdr:Mishpacha</code><br/>
-    <code>bf:subject</code> → superproperty of the two subject properties<br/>
+    <code>bf:subject</code> → superproperty of the two referenced-text properties<br/>
     <code>bf:hasPart</code> / <code>bf:partOf</code> → superproperties of <code>mdr:contains</code> / <code>mdr:containedIn</code><br/>
-    <code>bf:relation</code> → superproperty of <code>mdr:memberOfFamily</code><br/>
+    <code>bf:relation</code> → superproperty of <code>mdr:memberOfFamily</code> and <code>mdr:subFamilyOf</code><br/>
     <code>bf:Identifier</code> / <code>bf:identifiedBy</code> / <code>bf:value</code> / <code>bf:source</code> → identifier pattern, used as-is
   </td>
   <td>
-    <b>Catalog coverage as a first-class relation</b> — no BIBFRAME construct expresses "treated / subsumed / absent in reference work X"<br/><br/>
+    <b>Inventory coverage as a first-class relation</b> — no BIBFRAME construct expresses "treated / subsumed / absent in reference work X"<br/><br/>
     <b>Attestation status</b> — BIBFRAME assumes the work exists; this dataset must record uncertainty about that<br/><br/>
     <b>Textual family membership</b> — <code>bf:Hub</code> gives the class but no membership property with the right semantics<br/><br/>
-    <b>Scriptural and rabbinic subject hierarchies</b> — domain-specific subject axes that need to remain distinguishable from each other and from generic subjects
+    <b>Scriptural and rabbinic referenced text hierarchies</b> — domain-specific referenced text axes that need to remain distinguishable from each other and from generic referenced texts
   </td>
 </tr>
 </tbody>
@@ -561,14 +562,14 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h2 id="d-open">Decision: open-world discipline</h2>
 
-<p>RDF is open-world: an absent triple means "unknown", not "false". This dataset is about presence and absence in catalogs, so the distinction is load-bearing and is handled by asserting negatives explicitly.</p>
+<p>RDF is open-world: an absent triple means "unknown", not "false". This dataset is about presence and absence in inventories, so the distinction is load-bearing and is handled by asserting negatives explicitly.</p>
 
 <table>
 <thead><tr><th>Real-world situation</th><th>Encoding</th></tr></thead>
 <tbody>
-<tr><td>Catalog reviewed, composition treated independently</td><td><code>IndexEntry</code> with <code>mdr:Standalone</code></td></tr>
-<tr><td>Catalog reviewed, composition folded into another entry</td><td><code>IndexEntry</code> with <code>mdr:Subsumed</code> + <code>mdr:subbedUnder</code></td></tr>
-<tr><td>Catalog reviewed, composition not present</td><td><code>IndexEntry</code> with <code>mdr:Absent</code></td></tr>
+<tr><td>Inventory reviewed, composition treated independently</td><td><code>IndexEntry</code> with <code>mdr:Standalone</code></td></tr>
+<tr><td>Inventory reviewed, composition folded into another entry</td><td><code>IndexEntry</code> with <code>mdr:Subsumed</code> + <code>mdr:subbedUnder</code></td></tr>
+<tr><td>Inventory reviewed, composition not present</td><td><code>IndexEntry</code> with <code>mdr:Absent</code></td></tr>
 <tr><td>Pair not yet reviewed</td><td>No <code>IndexEntry</code></td></tr>
 </tbody>
 </table>
@@ -593,9 +594,9 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
                           <span class="u">mdr:idx_Wiki_1.1_2_1.0</span> ,
                           <span class="u">mdr:idx_BL_1.1_2_1.0</span> .</code></pre>
 
-<p>Note the redundant <code>bf:subject</code>: it duplicates <code>mdr:aboutScripture</code> deliberately, so that consumers without a reasoner still see the subject link.</p>
+<p>Note the redundant <code>bf:subject</code>: it duplicates <code>mdr:aboutScripture</code> deliberately, so that consumers without a reasoner still see the referenced-text link.</p>
 
-<h2 id="p-entry">Pattern: catalog entry</h2>
+<h2 id="p-entry">Pattern: inventory entry</h2>
 
 <pre><code><span class="c"># Standalone</span>
 <span class="u">mdr:idx_Strack_1.1_2_1.0</span> <span class="p">a</span> <span class="u">mdr:IndexEntry</span> ;
@@ -605,7 +606,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
                           <span class="p">bf:value</span>  <span class="s">"§ 8.2.1"</span> ;
                           <span class="p">bf:source</span> <span class="u">mdr:Catalog_Strack</span> ] .
 
-<span class="c"># Subsumed under another entry in the same catalog</span>
+<span class="c"># Subsumed under another entry in the same inventory</span>
 <span class="u">mdr:idx_EJ_1.1_2_1.0</span> <span class="p">a</span> <span class="u">mdr:IndexEntry</span> ;
     <span class="p">mdr:inCatalog</span>      <span class="u">mdr:Catalog_EJ</span> ;
     <span class="p">mdr:coverageStatus</span> <span class="u">mdr:Subsumed</span> ;
@@ -637,7 +638,13 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <p>Membership is not exclusive: a composition may belong to several families (154 of the 159 compositions belong to at least one; Genesis Rabbah belongs to three). Membership is asserted from the composition. <code>mdr:hasFamilyMember</code> is declared as the inverse and may be materialised by a reasoner; it is not asserted in the data.</p>
 
-<h2 id="p-concept">Pattern: subject concept</h2>
+<p>A family may be a sub-family of a larger one, stated on the sub-family with <code>mdr:subFamilyOf</code>. Its members are linked with <code>mdr:memberOfFamily</code> like those of any family, and their membership in the parent family is stated separately rather than inferred. Two sub-families are recorded: Deuteronomy Rabbah (Deuteronomy Rabbah and Deuteronomy Rabbah Lieberman) within Midrash Rabbah, and Tanhuma (Tanhuma–Yelamdenu, the two printed Tanhuma editions and Tanhuma Buber) within Tanhuma–Yelamdenu.</p>
+
+<pre><code><span class="u">mdr:Mishpacha_DeuteronomyRabbah</span> <span class="p">a</span> <span class="u">mdr:Mishpacha</span> ;
+    <span class="p">rdfs:label</span>      <span class="s">"Deuteronomy Rabbah"</span>@en , <span class="s">"דברים רבה"</span>@he ;
+    <span class="p">mdr:subFamilyOf</span> <span class="u">mdr:Mishpacha_MidrashRabbah</span> .</code></pre>
+
+<h2 id="p-concept">Pattern: referenced-text concept</h2>
 
 <pre><code><span class="u">mdr:Concept_Vayechi</span> <span class="p">a</span> <span class="u">skos:Concept</span> ;
     <span class="p">skos:prefLabel</span> <span class="s">"Vayehi (Gen 47:28–50:26)"</span>@en , <span class="s">"ויחי"</span>@he ;
@@ -657,7 +664,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
   ?st  <span class="u">rdfs:label</span> ?statusLabel  . <span class="k">FILTER</span>(<span class="k">lang</span>(?statusLabel)  = <span class="s">"en"</span>)
 }</code></pre>
 
-<h4>Compositions absent from every catalog</h4>
+<h4>Compositions absent from every inventory</h4>
 <pre><code><span class="k">SELECT</span> ?h ?label <span class="k">WHERE</span> {
   ?h <span class="k">a</span> <span class="u">mdr:Hibbur</span> ; <span class="u">rdfs:label</span> ?label .
   <span class="k">FILTER</span>(<span class="k">lang</span>(?label) = <span class="s">"en"</span>)
@@ -667,7 +674,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
   }
 }</code></pre>
 
-<h4>Coverage density per catalog</h4>
+<h4>Coverage density per inventory</h4>
 <pre><code><span class="k">SELECT</span> ?catalog (<span class="k">COUNT</span>(?e) <span class="k">AS</span> ?covered) <span class="k">WHERE</span> {
   ?e <span class="u">mdr:inCatalog</span> ?cat ; <span class="u">mdr:coverageStatus</span> ?st .
   ?cat <span class="u">rdfs:label</span> ?catalog . <span class="k">FILTER</span>(<span class="k">lang</span>(?catalog) = <span class="s">"en"</span>)
@@ -675,8 +682,8 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 }
 <span class="k">GROUP BY</span> ?catalog <span class="k">ORDER BY DESC</span>(?covered)</code></pre>
 
-<h4>Disagreement between catalogs</h4>
-<p>Compositions treated as standalone by at least one catalog and absent from at least one other — the highest-value cases for editorial review.</p>
+<h4>Disagreement between inventories</h4>
+<p>Compositions treated as standalone by at least one inventory and absent from at least one other — the highest-value cases for editorial review.</p>
 <pre><code><span class="k">SELECT DISTINCT</span> ?label <span class="k">WHERE</span> {
   ?h <span class="k">a</span> <span class="u">mdr:Hibbur</span> ; <span class="u">rdfs:label</span> ?label ;
      <span class="u">mdr:hasCatalogEntry</span> ?e1 , ?e2 .
@@ -685,7 +692,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
   <span class="k">FILTER</span>(<span class="k">lang</span>(?label) = <span class="s">"en"</span>)
 }</code></pre>
 
-<h4>Subsumption chains within a catalog</h4>
+<h4>Subsumption chains within an inventory</h4>
 <pre><code><span class="k">SELECT</span> ?childLabel ?parentLabel ?catalog <span class="k">WHERE</span> {
   ?child <span class="u">mdr:subbedUnder</span> ?parent ; <span class="u">mdr:inCatalog</span> ?cat .
   ?ch <span class="u">mdr:hasCatalogEntry</span> ?child ; <span class="u">rdfs:label</span> ?childLabel .
@@ -731,7 +738,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <tr><td>Every <code>mdr:IndexEntry</code> has at least one <code>mdr:coverageStatus</code></td><td class="num" style="color:var(--green)">holds</td></tr>
 <tr><td>Every <code>mdr:IndexEntry</code> has exactly one <code>mdr:coverageStatus</code></td><td class="num" style="color:var(--yellow)">3 violations</td></tr>
 <tr><td>Every <code>mdr:IndexEntry</code> is the object of exactly one <code>mdr:hasCatalogEntry</code></td><td class="num" style="color:var(--yellow)">8 violations</td></tr>
-<tr><td><code>mdr:subbedUnder</code> targets an entry in the same catalog</td><td class="num" style="color:var(--green)">holds (84/84)</td></tr>
+<tr><td><code>mdr:subbedUnder</code> targets an entry in the same inventory</td><td class="num" style="color:var(--green)">holds (84/84)</td></tr>
 <tr><td><code>dcterms:identifier</code> is unique across compositions</td><td class="num" style="color:var(--yellow)">1 collision</td></tr>
 <tr><td>Every <code>mdr:Hibbur</code> has 8 <code>mdr:hasCatalogEntry</code> links</td><td class="num" style="color:var(--yellow)">8 violations</td></tr>
 <tr><td>Every language-tagged label set includes <code>@he</code> and <code>@en</code></td><td class="num" style="color:var(--green)">holds</td></tr>
@@ -758,8 +765,8 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
   <td><code>mdr:Hibbur_AggadatHanukkah</code> and <code>mdr:Hibbur_StoryOfHanukkah</code> both carry <code>dcterms:identifier "150:T"</code>. This is the root cause of the two errors above: entry URIs are minted from the source identifier, so a collision there propagates.</td>
 </tr>
 <tr>
-  <td>Incomplete catalog review</td><td class="num">8</td><td style="color:var(--yellow)">warning</td>
-  <td>Compositions with fewer than 8 <code>mdr:hasCatalogEntry</code> links: six with 7, one with 3, one with 2. One or more catalogs not yet reviewed for them.</td>
+  <td>Incomplete inventory review</td><td class="num">8</td><td style="color:var(--yellow)">warning</td>
+  <td>Compositions with fewer than 8 <code>mdr:hasCatalogEntry</code> links: six with 7, one with 3, one with 2. One or more inventories not yet reviewed for them.</td>
 </tr>
 <tr>
   <td>Unresolved <code>mdr:subbedUnder</code> targets</td><td class="num">54</td><td style="color:var(--yellow)">warning</td>
@@ -770,7 +777,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 
 <h2 id="extend">Extending the data</h2>
 
-<h4>Adding a catalog</h4>
+<h4>Adding an inventory</h4>
 <ol>
   <li>Mint <code>mdr:Catalog_{Code}</code> with <code>@he</code> and <code>@en</code> labels.</li>
   <li>For each reviewed composition, mint <code>mdr:idx_{Code}_{sourceId}</code> with <code>mdr:inCatalog</code> and <code>mdr:coverageStatus</code> — including <code>mdr:Absent</code> for negative findings.</li>
@@ -782,11 +789,11 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 <ol>
   <li>Mint <code>mdr:Hibbur_{Name}</code> with bilingual <code>rdfs:label</code> and a <code>dcterms:identifier</code>.</li>
   <li>Assert <code>mdr:attestationStatus</code> — mandatory, never left to default.</li>
-  <li>Add subject links (both the <code>mdr:</code> subproperty and the explicit <code>bf:subject</code>), family membership, and authority record if any.</li>
-  <li>Add one <code>IndexEntry</code> per reviewed catalog.</li>
+  <li>Add referenced-text links (both the <code>mdr:</code> subproperty and the explicit <code>bf:subject</code>), family membership, and authority record if any.</li>
+  <li>Add one <code>IndexEntry</code> per reviewed inventory.</li>
 </ol>
 
-<h4>Adding a subject axis</h4>
+<h4>Adding a referenced text axis</h4>
 <p>Mint a new <code>skos:ConceptScheme</code>, populate it with concepts carrying <code>skos:notation</code> and <code>skos:broader</code>, and declare a new <code>mdr:about…</code> property as <code>rdfs:subPropertyOf bf:subject</code>. Continue asserting the plain <code>bf:subject</code> triple alongside it.</p>
 
 <div class="note">
@@ -812,7 +819,7 @@ footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--border);color
 </tbody>
 </table>
 
-<p>Subsequent releases should follow semantic versioning: a <b>major</b> bump for changes to class or property semantics, a <b>minor</b> bump for new catalogs, compositions or concept schemes, and a <b>patch</b> bump for corrections to existing assertions. Each release should be deposited with its own version DOI under a shared concept DOI.</p>
+<p>Subsequent releases should follow semantic versioning: a <b>major</b> bump for changes to class or property semantics, a <b>minor</b> bump for new inventories, compositions or concept schemes, and a <b>patch</b> bump for corrections to existing assertions. Each release should be deposited with its own version DOI under a shared concept DOI.</p>
 
 <footer>
   Midrashic Compositions RDF Dataset · Technical documentation · Version 1.0.0
