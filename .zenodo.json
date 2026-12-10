@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "language": "eng",
   "access_right": "open",
-  "license": "TO-BE-CHOSEN",
-  "publication_date": "TO-BE-COMPLETED",
+  "license": "cc-by-4.0",
+  "doi": "10.5281/zenodo.25050309",
+  "publication_date": "2026-12-10",
 
   "description": "<p>A BIBFRAME-aligned RDF knowledge graph describing <strong>159 midrashic compositions</strong>, their coverage in <strong>eight reference inventories</strong> of rabbinic literature, textual-family membership, external authority identifiers, and scriptural and rabbinic referenced text indexing. All natural-language labels are given in both Hebrew and English.</p><p>Inventory coverage is modelled as a reified n-ary relation (<code>mdr:IndexEntry</code>) following the W3C n-ary relations pattern, so that a composition's treatment in a given inventory &mdash; standalone, subsumed under another entry, or confirmed absent &mdash; is a first-class resource to which page references, notes and provenance can be attached. Negative findings are asserted explicitly rather than left to the open-world assumption, making &lsquo;reviewed and not found&rsquo; distinguishable from &lsquo;not yet reviewed&rsquo;.</p><p>Contents: the full graph in Turtle; a schema-only (TBox) and an instance-only (ABox) distribution; technical documentation covering the ontology, modelling decisions, URI conventions and SPARQL recipes; a scholarly rationale; and a register of known, deliberately uncorrected data conflicts.</p><p>Entities are minted under the version-independent namespace <code>https://elijah-dhlab.github.io/midrash-rdf/ns#</code>; URIs denote entities rather than releases and are not rewritten between versions.</p>",
 
@@ -13,7 +14,20 @@
     {
       "name": "Kashi, Noam",
       "affiliation": "The Hebrew University of Jerusalem",
-      "orcid": "TO-BE-COMPLETED"
+      "orcid": "0009-0002-6407-9291"
+    },
+    {
+      "name": "Lavee, Moshe",
+      "affiliation": "University of Haifa",
+      "orcid": "0000-0001-9077-6176"
+    },
+    {
+      "name": "Caine, Daniel",
+      "affiliation": "University of Haifa",
+      "orcid": "0009-0000-9246-4459"
+    },
+    {
+      "name": "Tzidkani, Natan"
     }
   ],
 
@@ -39,12 +53,12 @@
       "scheme": "url"
     },
     {
-      "relation": "isDocumentedBy",
-      "identifier": "https://elijah-dhlab.github.io/midrash-rdf/",
-      "resource_type": "publication-technicalnote",
+      "relation": "isSupplementedBy",
+      "identifier": "https://kashi-noam.github.io/midrash-rdf-v5/",
+      "resource_type": "other",
       "scheme": "url"
     }
   ],
 
-  "notes": "First public release. Before publication: (1) choose and apply a license; (2) complete the creator list with ORCIDs, affiliations and funders; (3) reserve the DOI and insert it into CITATION.cff and this file; (4) review known-data-issues.csv."
+  "notes": "First public release."
 }

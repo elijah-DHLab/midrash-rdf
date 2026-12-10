@@ -11,7 +11,8 @@ Maintained by the **Elijah DH Lab**.
 |---|---|
 | **Namespace** | `https://elijah-dhlab.github.io/midrash-rdf/ns#` |
 | **Version** | 1.0.0 — first public release |
-| **Archived at** | Zenodo — DOI to be assigned |
+| **Archived at** | Zenodo — https://doi.org/10.5281/zenodo.25050309 |
+| **License** | CC BY 4.0 |
 | **Data portal** | https://kashi-noam.github.io/midrash-rdf-v5/ |
 
 ---
@@ -43,9 +44,9 @@ Use the Zenodo DOI when citing. Use this repository when working.
 │   └── midrash-rdf-guide-v1.html     technical reference
 ├── validation/
 │   ├── known-data-issues.csv         register of unresolved conflicts
-│   └── checksums-sha256.txt
+│   └── checksums-sha256.txt          checksums of the files in the Zenodo deposit
 ├── deposit/
-│   └── scholarly-rationale-DRAFT.md
+│   └── scholarly-rationale.pdf       scholarly rationale for v1.0.0
 ├── CITATION.cff
 └── .zenodo.json
 ```
@@ -185,8 +186,9 @@ concept DOI.
 
 ## Citation
 
-See `CITATION.cff`. Cite the version-specific DOI.
+Cite version 1.0.0 by its DOI: https://doi.org/10.5281/zenodo.25050309. See `CITATION.cff`.
 
 ## License
 
-To be assigned before publication.
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/

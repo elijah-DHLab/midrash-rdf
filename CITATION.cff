@@ -9,22 +9,28 @@ abstract: >-
   positive, subsumed and negative findings to be asserted explicitly.
 type: dataset
 version: "1.0.0"
-date-released: "TO-BE-COMPLETED"     # YYYY-MM-DD, set on deposit
+date-released: "2026-12-10"
 
 authors:
   - family-names: "Kashi"
     given-names: "Noam"
     email: "noam.kashi@mail.huji.ac.il"
     affiliation: "The Hebrew University of Jerusalem"
-    orcid: "https://orcid.org/TO-BE-COMPLETED"
-  # - family-names: "TO-BE-COMPLETED"
-  #   given-names: "TO-BE-COMPLETED"
-  #   affiliation: "TO-BE-COMPLETED"
-  #   orcid: "https://orcid.org/TO-BE-COMPLETED"
+    orcid: "https://orcid.org/0009-0002-6407-9291"
+  - family-names: "Lavee"
+    given-names: "Moshe"
+    affiliation: "University of Haifa"
+    orcid: "https://orcid.org/0000-0001-9077-6176"
+  - family-names: "Caine"
+    given-names: "Daniel"
+    affiliation: "University of Haifa"
+    orcid: "https://orcid.org/0009-0000-9246-4459"
+  - family-names: "Tzidkani"
+    given-names: "Natan"
 
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.TO-BE-RESERVED"
+    value: "10.5281/zenodo.25050309"
     description: "Version 1.0.0"
 
 keywords:
@@ -39,6 +45,6 @@ keywords:
   - Knowledge graph
   - Bibliographic metadata
 
-license: "TO-BE-CHOSEN"              # e.g. CC-BY-4.0 or CC0-1.0
+license: CC-BY-4.0
 repository-code: "https://github.com/elijah-DHLab/midrash-rdf"
-url: "https://elijah-dhlab.github.io/midrash-rdf/"
+url: "https://kashi-noam.github.io/midrash-rdf-v5/"
