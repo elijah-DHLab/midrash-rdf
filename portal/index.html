@@ -2112,6 +2112,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       const svg=svgEl(), c=selectedId&&svg.querySelector(`.node[data-id="${CSS.escape(selectedId)}"] circle`); if(!c){ fitTo(); return; }
       const x=+c.getAttribute('cx'), y=+c.getAttribute('cy'), xs=[x<0?150:-150,x], ys=[y-180,y+180];
       svg.querySelectorAll('.node.family.rg-partial').forEach(g=>{ xs.push(+g.dataset.x*1.06); ys.push(+g.dataset.top-40); });
+      /* 2026-12-11 (Noam): also frame the lit referenced texts (Genesis for Vayehi), so they are on screen */
+      const lit=[...svg.querySelectorAll('.node.concept:not(.dim)')];
+      if(lit.length){ xs[0]=x<0? x+60 : x-60; /* the inventory column gives way, so the labels stay readable */
+        lit.forEach(n=>{ let b; try{ b=n.getBBox(); }catch(e){ return; } if(!b.width&&!b.height) return; xs.push(b.x, b.x+b.width); ys.push(b.y, b.y+b.height); }); }
       fitTo([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]);
     }
     function caption(){
