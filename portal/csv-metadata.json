@@ -1,0 +1,418 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "dc:title": "Midrashic Compositions RDF Dataset",
+  "dc:description": "CSV projections of the RDF graph. triples.csv is the lossless tabular representation; entity tables are normalized research views.",
+  "tables": [
+    {
+      "url": "csv/works.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "uri",
+            "titles": "uri",
+            "datatype": "string"
+          },
+          {
+            "name": "qname",
+            "titles": "qname",
+            "datatype": "string"
+          },
+          {
+            "name": "identifier",
+            "titles": "identifier",
+            "datatype": "string"
+          },
+          {
+            "name": "label_en",
+            "titles": "label_en",
+            "datatype": "string"
+          },
+          {
+            "name": "label_he",
+            "titles": "label_he",
+            "datatype": "string"
+          },
+          {
+            "name": "catalog_entries",
+            "titles": "catalog_entries",
+            "datatype": "string"
+          },
+          {
+            "name": "catalog_entry_count",
+            "titles": "catalog_entry_count",
+            "datatype": "string"
+          },
+          {
+            "name": "families",
+            "titles": "families",
+            "datatype": "string"
+          },
+          {
+            "name": "scripture_subjects",
+            "titles": "scripture_subjects",
+            "datatype": "string"
+          },
+          {
+            "name": "rabbinic_subjects",
+            "titles": "rabbinic_subjects",
+            "datatype": "string"
+          },
+          {
+            "name": "mazal_records",
+            "titles": "mazal_records",
+            "datatype": "string"
+          },
+          {
+            "name": "attestation_status",
+            "titles": "attestation_status",
+            "datatype": "string"
+          },
+          {
+            "name": "contains",
+            "titles": "contains",
+            "datatype": "string"
+          },
+          {
+            "name": "contained_in",
+            "titles": "contained_in",
+            "datatype": "string"
+          }
+        ]
+      },
+      "dialect": {
+        "encoding": "utf-8",
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      }
+    },
+    {
+      "url": "csv/catalog_entries.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "uri",
+            "titles": "uri",
+            "datatype": "string"
+          },
+          {
+            "name": "qname",
+            "titles": "qname",
+            "datatype": "string"
+          },
+          {
+            "name": "owner_uris",
+            "titles": "owner_uris",
+            "datatype": "string"
+          },
+          {
+            "name": "owner_count",
+            "titles": "owner_count",
+            "datatype": "string"
+          },
+          {
+            "name": "catalog_uri",
+            "titles": "catalog_uri",
+            "datatype": "string"
+          },
+          {
+            "name": "coverage_status_uris",
+            "titles": "coverage_status_uris",
+            "datatype": "string"
+          },
+          {
+            "name": "coverage_status_count",
+            "titles": "coverage_status_count",
+            "datatype": "string"
+          },
+          {
+            "name": "catalog_identifiers",
+            "titles": "catalog_identifiers",
+            "datatype": "string"
+          },
+          {
+            "name": "identifier_sources",
+            "titles": "identifier_sources",
+            "datatype": "string"
+          },
+          {
+            "name": "subsumed_under_entries",
+            "titles": "subsumed_under_entries",
+            "datatype": "string"
+          },
+          {
+            "name": "label_en",
+            "titles": "label_en",
+            "datatype": "string"
+          },
+          {
+            "name": "label_he",
+            "titles": "label_he",
+            "datatype": "string"
+          },
+          {
+            "name": "has_status_conflict",
+            "titles": "has_status_conflict",
+            "datatype": "string"
+          },
+          {
+            "name": "is_reused_entry_uri",
+            "titles": "is_reused_entry_uri",
+            "datatype": "string"
+          }
+        ]
+      },
+      "dialect": {
+        "encoding": "utf-8",
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      }
+    },
+    {
+      "url": "csv/catalogs.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "uri",
+            "titles": "uri",
+            "datatype": "string"
+          },
+          {
+            "name": "qname",
+            "titles": "qname",
+            "datatype": "string"
+          },
+          {
+            "name": "label_en",
+            "titles": "label_en",
+            "datatype": "string"
+          },
+          {
+            "name": "label_he",
+            "titles": "label_he",
+            "datatype": "string"
+          },
+          {
+            "name": "entry_count",
+            "titles": "entry_count",
+            "datatype": "string"
+          }
+        ]
+      },
+      "dialect": {
+        "encoding": "utf-8",
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      }
+    },
+    {
+      "url": "csv/families.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "uri",
+            "titles": "uri",
+            "datatype": "string"
+          },
+          {
+            "name": "qname",
+            "titles": "qname",
+            "datatype": "string"
+          },
+          {
+            "name": "label_en",
+            "titles": "label_en",
+            "datatype": "string"
+          },
+          {
+            "name": "label_he",
+            "titles": "label_he",
+            "datatype": "string"
+          },
+          {
+            "name": "member_uris",
+            "titles": "member_uris",
+            "datatype": "string"
+          },
+          {
+            "name": "member_count",
+            "titles": "member_count",
+            "datatype": "string"
+          },
+          {
+            "name": "parent_family_uri",
+            "titles": "parent_family_uri",
+            "datatype": "string"
+          }
+        ]
+      },
+      "dialect": {
+        "encoding": "utf-8",
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      }
+    },
+    {
+      "url": "csv/concepts.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "uri",
+            "titles": "uri",
+            "datatype": "string"
+          },
+          {
+            "name": "qname",
+            "titles": "qname",
+            "datatype": "string"
+          },
+          {
+            "name": "pref_label_en",
+            "titles": "pref_label_en",
+            "datatype": "string"
+          },
+          {
+            "name": "pref_label_he",
+            "titles": "pref_label_he",
+            "datatype": "string"
+          },
+          {
+            "name": "notation",
+            "titles": "notation",
+            "datatype": "string"
+          },
+          {
+            "name": "scheme_uri",
+            "titles": "scheme_uri",
+            "datatype": "string"
+          },
+          {
+            "name": "broader_uri",
+            "titles": "broader_uri",
+            "datatype": "string"
+          },
+          {
+            "name": "top_concept_of",
+            "titles": "top_concept_of",
+            "datatype": "string"
+          }
+        ]
+      },
+      "dialect": {
+        "encoding": "utf-8",
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      }
+    },
+    {
+      "url": "csv/mazal.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "uri",
+            "titles": "uri",
+            "datatype": "string"
+          },
+          {
+            "name": "qname",
+            "titles": "qname",
+            "datatype": "string"
+          },
+          {
+            "name": "label_en",
+            "titles": "label_en",
+            "datatype": "string"
+          },
+          {
+            "name": "label_he",
+            "titles": "label_he",
+            "datatype": "string"
+          },
+          {
+            "name": "identifier_values",
+            "titles": "identifier_values",
+            "datatype": "string"
+          },
+          {
+            "name": "identifier_sources",
+            "titles": "identifier_sources",
+            "datatype": "string"
+          },
+          {
+            "name": "authority_file_uri",
+            "titles": "authority_file_uri",
+            "datatype": "string"
+          },
+          {
+            "name": "work_uris",
+            "titles": "work_uris",
+            "datatype": "string"
+          },
+          {
+            "name": "work_count",
+            "titles": "work_count",
+            "datatype": "string"
+          }
+        ]
+      },
+      "dialect": {
+        "encoding": "utf-8",
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      }
+    },
+    {
+      "url": "csv/triples.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "subject",
+            "titles": "subject",
+            "datatype": "string"
+          },
+          {
+            "name": "subject_type",
+            "titles": "subject_type",
+            "datatype": "string"
+          },
+          {
+            "name": "predicate",
+            "titles": "predicate",
+            "datatype": "string"
+          },
+          {
+            "name": "object",
+            "titles": "object",
+            "datatype": "string"
+          },
+          {
+            "name": "object_type",
+            "titles": "object_type",
+            "datatype": "string"
+          },
+          {
+            "name": "object_language",
+            "titles": "object_language",
+            "datatype": "string"
+          },
+          {
+            "name": "object_datatype",
+            "titles": "object_datatype",
+            "datatype": "string"
+          }
+        ]
+      },
+      "dialect": {
+        "encoding": "utf-8",
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      }
+    }
+  ]
+}

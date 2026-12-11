@@ -1,0 +1,57 @@
+# SPARQL examples for Midrash RDF V5
+PREFIX mdr: <http://example.org/midrash#>
+PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# 1. All compositions with bilingual labels and system identifiers
+SELECT ?work ?id ?labelEn ?labelHe WHERE {
+  ?work a mdr:Hibbur ; dcterms:identifier ?id ;
+        rdfs:label ?labelEn, ?labelHe .
+  FILTER(lang(?labelEn) = "en" && lang(?labelHe) = "he")
+}
+ORDER BY ?id
+
+# 2. Coverage in a selected inventory
+SELECT ?work ?label ?status ?catalogId WHERE {
+  ?work a mdr:Hibbur ; rdfs:label ?label ; mdr:hasCatalogEntry ?entry .
+  FILTER(lang(?label) = "en")
+  ?entry mdr:inCatalog mdr:Catalog_Strack ; mdr:coverageStatus ?status .
+  OPTIONAL { ?entry bf:identifiedBy/rdf:value ?catalogId }
+}
+ORDER BY ?label
+
+# 3. Works present in Strack but absent from Encyclopaedia Judaica
+SELECT ?work ?label WHERE {
+  ?work a mdr:Hibbur ; rdfs:label ?label ;
+        mdr:hasCatalogEntry ?sEntry, ?ejEntry .
+  FILTER(lang(?label) = "en")
+  ?sEntry mdr:inCatalog mdr:Catalog_Strack ; mdr:coverageStatus ?sStatus .
+  FILTER(?sStatus IN (mdr:Standalone, mdr:Subsumed))
+  ?ejEntry mdr:inCatalog mdr:Catalog_EJ ; mdr:coverageStatus mdr:Absent .
+}
+ORDER BY ?label
+
+# 4. Data conflicts: IndexEntries with more than one status or owner
+SELECT ?entry (COUNT(DISTINCT ?status) AS ?statusCount) (COUNT(DISTINCT ?owner) AS ?ownerCount) WHERE {
+  ?entry a mdr:IndexEntry ; mdr:coverageStatus ?status .
+  OPTIONAL { ?owner mdr:hasCatalogEntry ?entry }
+}
+GROUP BY ?entry
+HAVING(COUNT(DISTINCT ?status) != 1 || COUNT(DISTINCT ?owner) != 1)
+
+# 5. Duplicate Hibbur identifiers
+SELECT ?id (COUNT(?work) AS ?count) (GROUP_CONCAT(STR(?work); separator=" | ") AS ?works) WHERE {
+  ?work a mdr:Hibbur ; dcterms:identifier ?id .
+}
+GROUP BY ?id
+HAVING(COUNT(?work) > 1)
+
+# 6. Members of the Midrash Rabbah family
+SELECT ?work ?label WHERE {
+  ?work mdr:memberOfFamily mdr:Mishpacha_MidrashRabbah ; rdfs:label ?label .
+  FILTER(lang(?label) = "en")
+}
+ORDER BY ?label

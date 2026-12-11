@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Midrashic Compositions RDF — Complete Guide (v6)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3350;
+    --text: #dde1f0;
+    --muted: #7880a0;
+    --accent: #6c8efb;
+    --accent2: #a78bfa;
+    --green: #4ade80;
+    --yellow: #fbbf24;
+    --red: #f87171;
+
+    --col-work: #3b6bb5;
+    --col-work-bg: #1a2a4a;
+    --col-hub: #b56b1a;
+    --col-hub-bg: #3a2a0a;
+    --col-inst: #2e8b57;
+    --col-inst-bg: #0a2a1a;
+    --col-maagar: #8b2e8b;
+    --col-maagar-bg: #2a0a2a;
+    --col-status: #6b6b6b;
+    --col-status-bg: #1a1a1a;
+    --col-skos: #2e7a8b;
+    --col-skos-bg: #0a1f2a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    display: flex;
+  }
+
+  /* Sidebar */
+  nav#sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    font-size: 0.82rem;
+  }
+  nav#sidebar h2 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 0 20px 8px;
+    margin-bottom: 4px;
+  }
+  nav#sidebar ul { list-style: none; }
+  nav#sidebar ul li a {
+    display: block;
+    padding: 5px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  nav#sidebar ul li a:hover,
+  nav#sidebar ul li a.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--surface2);
+  }
+  nav#sidebar ul li.sub a { padding-left: 32px; font-size: 0.78rem; }
+
+  /* Main */
+  main {
+    flex: 1;
+    max-width: 900px;
+    padding: 48px 52px;
+    overflow-x: hidden;
+  }
+
+  h1 { font-size: 2rem; color: var(--accent); margin-bottom: 8px; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 40px; }
+
+  h2 {
+    font-size: 1.35rem;
+    color: var(--accent2);
+    margin: 52px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; color: var(--text); margin: 28px 0 10px; }
+  h4 { font-size: 0.9rem; color: var(--muted); margin: 20px 0 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  p { margin-bottom: 14px; color: var(--text); }
+  a { color: var(--accent); }
+
+  /* Node type badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: monospace;
+    vertical-align: middle;
+  }
+  .badge-work    { background: var(--col-work-bg);   color: #7fb3ff; border: 1px solid var(--col-work);   }
+  .badge-hub     { background: var(--col-hub-bg);    color: #ffb86c; border: 1px solid var(--col-hub);    }
+  .badge-inst    { background: var(--col-inst-bg);   color: #6fffaa; border: 1px solid var(--col-inst);   }
+  .badge-maagar  { background: var(--col-maagar-bg); color: #e490e4; border: 1px solid var(--col-maagar); }
+  .badge-status  { background: var(--col-status-bg); color: #aaa;    border: 1px solid #555;              }
+  .badge-skos    { background: var(--col-skos-bg);   color: #7ecfdf; border: 1px solid var(--col-skos);   }
+
+  /* Code */
+  code {
+    font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 0.82rem;
+    background: var(--surface2);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #a8daff;
+  }
+  pre {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+    margin: 16px 0 24px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  /* Syntax colours inside pre */
+  .kw  { color: #c792ea; }   /* keyword: a, @prefix, etc. */
+  .uri { color: #82aaff; }   /* URIs */
+  .str { color: #c3e88d; }   /* strings */
+  .cmt { color: #546e7a; font-style: italic; }  /* comments */
+  .pfx { color: #ffcb6b; }   /* prefix names */
+  .tag { color: #f78c6c; }   /* @prefix, @base */
+
+  /* Node type cards */
+  .node-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    background: var(--surface);
+  }
+  .node-card h3 { margin-top: 0; }
+  .node-card table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 12px; }
+  .node-card table td { padding: 5px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .node-card table td:first-child { color: var(--muted); white-space: nowrap; width: 130px; }
+
+  /* Edge cards */
+  .edge-card {
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 0.88rem;
+  }
+  .edge-card .prop { font-family: monospace; color: var(--accent); font-weight: bold; }
+  .edge-card .domain-range { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+
+  /* Path diagrams */
+  .path {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .path .path-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+  }
+  .path .arrow {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .path .edge-lbl {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .path-node {
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 0.8rem;
+  }
+
+  /* Alert/info boxes */
+  .info-box {
+    background: #1a2a1a;
+    border: 1px solid #2e4a2e;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.88rem;
+    color: #9fdba0;
+  }
+  .warn-box {
+    background: #2a2200;
+    border: 1px solid #4a3e00;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.88rem;
+    color: #ffd77a;
+  }
+
+  /* Tables */
+  table.data { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 16px 0; }
+  table.data th { background: var(--surface2); color: var(--muted); padding: 8px 12px; text-align: left; border-bottom: 2px solid var(--border); }
+  table.data td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+  /* Section separator */
+  .sep { height: 1px; background: var(--border); margin: 40px 0; }
+  .mermaid { margin: 16px 0; overflow-x: auto; }
+  .mermaid svg { max-width: 100%; border-radius: 6px; }
+  #full-graph-container { width: 100%; height: 560px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); margin: 20px 0; }
+  .graph-legend-row { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; font-size:0.78rem; }
+  .graph-legend-row span { padding:3px 9px; border-radius:4px; border: 1px solid; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: true, theme: 'dark',
+  themeVariables: { background:'#0f1117', edgeLabelBackground:'#1a1d27',
+    primaryColor:'#1a2a4a', primaryTextColor:'#7fb3ff', primaryBorderColor:'#3b6bb5',
+    lineColor:'#7880a0', fontFamily:'Arial, sans-serif', fontSize:'12px' }
+});
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/dist/vis-network.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/vis-network.min.js"></script>
+</head>
+<body>
+
+<nav id="sidebar">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#rdf">What is RDF?</a></li>
+    <li class="sub"><a href="#rdf-triples">Triples &amp; Graphs</a></li>
+    <li class="sub"><a href="#rdf-turtle">Turtle Syntax</a></li>
+    <li><a href="#frbr">FRBR / LRM</a></li>
+    <li class="sub"><a href="#frbr-entities">WEMI Entities</a></li>
+    <li class="sub"><a href="#frbr-to-bibframe">FRBR → BIBFRAME</a></li>
+    <li class="sub"><a href="#why-custom">Why mdr: vocabulary?</a></li>
+    <li><a href="#bibframe">BIBFRAME</a></li>
+    <li class="sub"><a href="#bf-classes">Core Classes</a></li>
+    <li class="sub"><a href="#bf-our">How We Use It</a></li>
+    <li><a href="#nodes">Node Types</a></li>
+    <li class="sub"><a href="#node-hibbur">Hibbur (bf:Work)</a></li>
+    <li class="sub"><a href="#node-mishpacha">Family (bf:Hub)</a></li>
+    <li class="sub"><a href="#node-indexentry">IndexEntry</a></li>
+    <li class="sub"><a href="#node-maagar">Catalog</a></li>
+    <li class="sub"><a href="#node-coverage">CoverageStatus</a></li>
+    <li class="sub"><a href="#node-mazal">Mazal (מז"ל)</a></li>
+    <li class="sub"><a href="#node-witness">ManuscriptWitness</a></li>
+    <li class="sub"><a href="#node-status">AttestationStatus</a></li>
+    <li class="sub"><a href="#node-skos">SKOS Concepts</a></li>
+    <li><a href="#edges">Edge Types</a></li>
+    <li><a href="#fullgraph">Full Graph Visual</a></li>
+    <li><a href="#paths">Graph Paths</a></li>
+    <li class="sub"><a href="#path1">Family members</a></li>
+    <li class="sub"><a href="#path2">Catalog coverage</a></li>
+    <li class="sub"><a href="#path3">Scripture subject</a></li>
+    <li class="sub"><a href="#path4">Part-whole</a></li>
+    <li class="sub"><a href="#path5">Cross-catalog</a></li>
+    <li class="sub"><a href="#path6">Hypothetical works</a></li>
+    <li class="sub"><a href="#path7">Hub to all catalogs</a></li>
+    <li class="sub"><a href="#path8">Rabbinic text subject</a></li>
+    <li><a href="#conventions">Conventions Used</a></li>
+    <li><a href="#design">Design Evaluation</a></li>
+    <li><a href="#howto">How to Use This File</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<h1>Midrashic Compositions RDF</h1>
+<p class="subtitle">A complete guide to the ontology, conventions, data model, and graph structure of <code>midrash_ontology_bf.ttl</code> — v6</p>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="rdf">What is RDF?</h2>
+
+<p>RDF (Resource Description Framework) is a W3C standard for representing knowledge as a directed, labeled graph. Everything in an RDF dataset is either a <strong>resource</strong> (identified by a URI), a <strong>literal</strong> (a string, number, or date), or a <strong>blank node</strong> (an anonymous node). Data is expressed as <em>triples</em>: Subject → Predicate → Object.</p>
+
+<h3 id="rdf-triples">Triples &amp; Graphs</h3>
+<p>A triple is the smallest unit of RDF data:</p>
+<pre><code><span class="pfx">mdr:Hibbur_BereshitRabbah</span>  <span class="uri">bf:subject</span>  <span class="pfx">mdr:Concept_Bereshit</span> .</code></pre>
+<p>Read as: <em>"Genesis Rabbah is about the book of Genesis."</em> Many triples together form a <strong>knowledge graph</strong>. Unlike a relational database, the graph has no fixed schema — any resource can carry any property, and new properties can be added without migrating existing data.</p>
+
+<h4>Why RDF instead of a spreadsheet?</h4>
+<p>The source spreadsheet records each catalog's id for a composition in a separate column. If a new catalog is added, a new column is added and every existing row must be revisited. In RDF, adding a new catalog means adding new <code>mdr:IndexEntry</code> nodes linked to that catalog — existing triples about other catalogs are untouched. More importantly, RDF is queryable across relationships in ways a spreadsheet is not: you can ask "find all compositions about Genesis that appear in at least 4 catalogs" with a single SPARQL query.</p>
+
+<h3 id="rdf-turtle">Turtle Syntax</h3>
+<p>Turtle is the most human-readable RDF serialization format (and the one this file uses). Key syntax rules:</p>
+<pre><code><span class="tag">@prefix</span> <span class="pfx">mdr:</span>  <span class="uri">&lt;http://example.org/midrash#&gt;</span> <span class="kw">.</span>
+<span class="tag">@prefix</span> <span class="pfx">bf:</span>   <span class="uri">&lt;http://id.loc.gov/ontologies/bibframe/&gt;</span> <span class="kw">.</span>
+
+<span class="cmt"># A node with multiple properties — semicolons separate predicates</span>
+<span class="pfx">mdr:Hibbur_BereshitRabbah</span>  <span class="kw">a</span>  <span class="pfx">mdr:Hibbur</span> <span class="kw">;</span>
+    <span class="uri">rdfs:label</span>   <span class="str">"בראשית רבה"</span><span class="kw">@he</span> <span class="kw">;</span>
+    <span class="uri">bf:subject</span>   <span class="pfx">mdr:Concept_Bereshit</span> <span class="kw">.</span>
+
+<span class="cmt"># "a" is shorthand for rdf:type</span>
+<span class="cmt"># "@he" is a language tag (Hebrew)</span>
+<span class="cmt"># Commas separate multiple objects for the same predicate</span>
+<span class="pfx">mdr:Hibbur_BereshitRabbah</span>  <span class="pfx">mdr:hasCatalogEntry</span>
+    <span class="pfx">mdr:idx_Strack_BereshitRabbah</span> <span class="kw">,</span>
+    <span class="pfx">mdr:idx_EJ_BereshitRabbah</span> <span class="kw">.</span></code></pre>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="frbr">FRBR / LRM — The Bibliographic Conceptual Model</h2>
+
+<p>FRBR (Functional Requirements for Bibliographic Records), published by IFLA in 1998, defines a conceptual model for library catalogs based on four hierarchical entities called <strong>WEMI</strong>. Its successor, IFLA LRM (Library Reference Model, 2017), refines and extends these concepts.</p>
+
+<h3 id="frbr-entities">The WEMI Hierarchy</h3>
+
+<table class="data">
+  <tr><th>Level</th><th>Entity</th><th>What it represents</th><th>Example</th></tr>
+  <tr><td><strong>W</strong></td><td>Work</td><td>The abstract intellectual/artistic creation — the "idea"</td><td>Genesis Rabbah <em>as a concept</em></td></tr>
+  <tr><td><strong>E</strong></td><td>Expression</td><td>A specific realization of the Work in language/notation</td><td>The Hebrew text of Genesis Rabbah</td></tr>
+  <tr><td><strong>M</strong></td><td>Manifestation</td><td>The physical embodiment of an Expression (a publication)</td><td>Theodor-Albeck critical edition, 1912</td></tr>
+  <tr><td><strong>I</strong></td><td>Item</td><td>A single physical copy</td><td>The copy on shelf B3 in the library</td></tr>
+</table>
+
+<p>In our ontology, the Midrash tradition compresses Work and Expression into one level (there is often no meaningful distinction for ancient texts), so <code>mdr:Hibbur</code> plays the role of <strong>Work/Expression</strong> combined. The <code>mdr:IndexEntry</code> (how a specific catalog indexes the composition) plays the role of <strong>Manifestation</strong>. We have no Item-level data (no specific physical copies).</p>
+
+<p>FRBR also defines a concept of "super-work" or grouping — LRM calls it <em>LRM-W1 Nomen</em> / aggregation. BIBFRAME adopted this as <code>bf:Hub</code>. This is what <code>mdr:Mishpacha</code> models.</p>
+
+<h3 id="frbr-to-bibframe">From FRBR/LRM to BIBFRAME: Why the Step?</h3>
+
+<p>FRBR and LRM are <strong>conceptual models</strong> — they tell you what kinds of things exist (Works, Expressions, Manifestations) and how they relate in theory. They do not give you actual RDF classes or properties to put in a Turtle file. To build a real knowledge graph, you need a <strong>concrete vocabulary</strong>: specific URIs, class definitions, property domains and ranges. That is what BIBFRAME provides.</p>
+
+<p>BIBFRAME (Bibliographic Framework Initiative) is the Library of Congress's RDF/OWL implementation of the FRBR family of concepts. It collapses FRBR's four levels into three — merging Work and Expression into <code>bf:Work</code> — and adds properties like <code>bf:subject</code>, <code>bf:hasPart</code>, and <code>bf:relation</code> that you can write in Turtle and query with SPARQL. The relationship is:</p>
+
+<table class="data">
+  <tr><th>FRBR/LRM</th><th>→</th><th>BIBFRAME</th><th>Role in this ontology</th></tr>
+  <tr><td>Work + Expression</td><td>→</td><td><code>bf:Work</code></td><td><code>mdr:Hibbur</code> (subclass)</td></tr>
+  <tr><td>Aggregation / super-work</td><td>→</td><td><code>bf:Hub</code></td><td><code>mdr:Mishpacha</code> (subclass)</td></tr>
+  <tr><td>Manifestation</td><td>→</td><td><code>bf:Instance</code></td><td><em>not used</em> — no print editions in scope</td></tr>
+  <tr><td>Item</td><td>→</td><td><code>bf:Item</code></td><td><em>not used</em> — no copy-level data</td></tr>
+</table>
+
+<p>We chose BIBFRAME over other options (Schema.org, Dublin Core, a fully custom vocabulary) because it is the established Linked Data standard for library and manuscript collections, it is maintained by the Library of Congress, and tools like Alma, Primo, and LoC's own catalog already speak BIBFRAME. By subclassing <code>bf:Work</code> and <code>bf:Hub</code>, our data is immediately interoperable with any system that queries for BIBFRAME entities.</p>
+
+<h3 id="why-custom">Why Custom <code>mdr:</code> Vocabulary on Top of BIBFRAME?</h3>
+
+<p>BIBFRAME was designed for Western print library cataloging — published books, serials, recordings. It has no concepts for the things that matter in this dataset:</p>
+
+<ul style="margin:10px 0 10px 22px;line-height:2">
+  <li><strong>Attestation status</strong> — is a composition a confirmed work, a hypothetical reconstruction, or only known from a reference in another text? BIBFRAME has no such property.</li>
+  <li><strong>Catalog coverage</strong> — which external reference catalogs include this composition, and with what status (Standalone / Subsumed / Absent)? BIBFRAME's <code>bf:Instance</code> models a published edition (a book with a publisher, date, and extent), not a catalog metadata record. Using it here would be semantically wrong.</li>
+  <li><strong>Scriptural and rabbinic subject hierarchies</strong> — <code>mdr:aboutScripture</code> and <code>mdr:aboutRabbinicText</code> are refinements of <code>bf:subject</code> pointing into domain-specific SKOS schemes (Tanakh, Mishnah, Talmud) that BIBFRAME does not define.</li>
+  <li><strong>Textual family groupings</strong> — <code>mdr:memberOfFamily</code> (linking a Hibbur to its Mishpacha) is a sub-property of <code>bf:relation</code>, but the concept of a thematic/redactional family in midrashic literature is not something BIBFRAME anticipates.</li>
+</ul>
+
+<p>The solution is a <strong>layered design</strong>: BIBFRAME provides the structural backbone (what a Work is, what a Hub is), while the <code>mdr:</code> vocabulary provides domain-specific classes and properties on top of it. This gives us two guarantees simultaneously — <em>interoperability</em> (BIBFRAME-aware tools can process our data) and <em>expressivity</em> (we can say things about midrashic compositions that no general vocabulary could anticipate).</p>
+
+<div class="info-box" style="margin:18px 0">
+  <strong>Decision summary:</strong><br><br>
+  <strong>Use BIBFRAME when:</strong> the concept is generic enough to be in any library catalog — what kind of thing a Work is, how parts relate to wholes, what a work is about, what a Hub groups.<br><br>
+  <strong>Use <code>mdr:</code> when:</strong> the concept is specific to midrashic scholarship — coverage in a reference catalog, attestation confidence, scripture/rabbinic subject type, or textual family membership.<br><br>
+  <strong>Never override BIBFRAME semantics:</strong> if BIBFRAME already defines a property for something, reuse it or subclass it — do not redefine it. If a BIBFRAME property's meaning does not fit (e.g. <code>bf:hasInstance</code> for catalog entries), create a new <code>mdr:</code> property rather than misuse the BIBFRAME one.
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="bibframe">BIBFRAME — The Library of Congress Bibliographic Framework</h2>
+
+<p>BIBFRAME (Bibliographic Framework Initiative) is a Linked Data vocabulary published by the Library of Congress, designed to replace the MARC 21 format. It translates library cataloging into RDF, making library data interoperable with the wider web. The namespace is <code>http://id.loc.gov/ontologies/bibframe/</code>, abbreviated here as <code>bf:</code>.</p>
+
+<h3 id="bf-classes">Core BIBFRAME Classes</h3>
+
+<table class="data">
+  <tr><th>Class</th><th>FRBR analog</th><th>Meaning</th></tr>
+  <tr><td><code>bf:Work</code></td><td>Work/Expression</td><td>The conceptual content — what the work is about</td></tr>
+  <tr><td><code>bf:Hub</code></td><td>Super-Work</td><td>A group of related Works (translations, arrangements, adaptations, thematic families)</td></tr>
+  <tr><td><code>bf:Instance</code></td><td>Manifestation</td><td>A published or otherwise realized version of a Work</td></tr>
+  <tr><td><code>bf:Item</code></td><td>Item</td><td>A specific physical or digital copy (not used in this file)</td></tr>
+</table>
+
+<p>Key BIBFRAME properties used in this file:</p>
+<table class="data">
+  <tr><th>Property</th><th>Direction</th><th>Meaning</th></tr>
+  <tr><td><code>mdr:hasCatalogEntry</code></td><td>Hibbur → IndexEntry</td><td>A Hibbur has this catalog entry (custom domain property; <code>bf:hasInstance</code> is reserved for published editions)</td></tr>
+  <tr><td><code>mdr:catalogEntryFor</code></td><td>IndexEntry → Hibbur</td><td>Inverse of <code>mdr:hasCatalogEntry</code></td></tr>
+  <tr><td><code>bf:subject</code></td><td>Work → Concept/Resource</td><td>The Work is about this subject</td></tr>
+  <tr><td><code>bf:hasPart</code></td><td>Work/Instance → Work</td><td>This resource contains another as a component</td></tr>
+  <tr><td><code>bf:partOf</code></td><td>Work → Work</td><td>This Work is a component of another</td></tr>
+  <tr><td><code>bf:relation</code></td><td>Work → Work/Hub</td><td>Generic relationship between Works</td></tr>
+</table>
+
+<h3 id="bf-our">How This File Uses BIBFRAME</h3>
+
+<p>Rather than replacing the domain-specific <code>mdr:</code> vocabulary entirely, we adopt a <strong>subclassing and subproperty</strong> strategy:</p>
+<pre><code><span class="pfx">mdr:Hibbur</span>     <span class="uri">rdfs:subClassOf</span>    <span class="pfx">bf:Work</span> <span class="kw">.</span>
+<span class="pfx">mdr:Mishpacha</span>  <span class="uri">rdfs:subClassOf</span>    <span class="pfx">bf:Hub</span>  <span class="kw">.</span>
+<span class="cmt"># mdr:IndexEntry has NO bf: superclass — it is a standalone domain class.</span>
+<span class="cmt"># bf:Instance = a published edition; IndexEntry = catalog metadata. Different things.</span>
+
+<span class="pfx">mdr:aboutScripture</span> <span class="uri">rdfs:subPropertyOf</span> <span class="pfx">bf:subject</span> <span class="kw">.</span></code></pre>
+<p>This means: any tool that queries for <code>bf:Work</code> will find <code>mdr:Hibbur</code> individuals by OWL inference. <code>mdr:IndexEntry</code> has no BIBFRAME superclass — it sits directly under <code>owl:Thing</code>. In class hierarchy browsers (Protégé, GraphDB) it will appear as a root domain class, not inside the BIBFRAME tree. That is correct and expected: an IndexEntry is catalog metadata, not a published manifestation.</p>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="nodes">Node Types</h2>
+
+<!-- HIBBUR -->
+<div class="node-card" id="node-hibbur">
+  <h3><span class="badge badge-work">mdr:Hibbur</span> &nbsp;↳ subClassOf <code>bf:Work</code></h3>
+  <p>A discrete midrashic composition — the core entity of this dataset. Roughly equivalent to a <strong>FRBR Work/Expression</strong>: the intellectual content as a distinct work, independent of any one catalog's record.</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td><code>bf:Work</code></td></tr>
+    <tr><td>Key properties</td><td><code>rdfs:label</code> (name in he/en), <code>dcterms:identifier</code> (ID מערכת — master system id), <code>bf:subject</code> (scriptural subject), <code>mdr:hasCatalogEntry</code> (links to each catalog's entry), <code>mdr:memberOfFamily</code> (links to its Family), <code>bf:partOf</code> (if sub-unit of a larger work)</td></tr>
+    <tr><td>Example</td><td><code>mdr:Hibbur_BereshitRabbah</code> — "בראשית רבה"</td></tr>
+    <tr><td>Why not just bf:Work?</td><td>The <code>mdr:Hibbur</code> subclass lets us add domain-specific constraints (e.g. <code>mdr:attestationStatus</code>) and query specifically for midrashic compositions, while remaining compatible with generic BIBFRAME tools.</td></tr>
+  </table>
+  <pre><code><span class="pfx">mdr:Hibbur_BereshitRabbah</span> <span class="kw">a</span> <span class="pfx">mdr:Hibbur</span> <span class="kw">;</span>
+    <span class="uri">rdfs:label</span>          <span class="str">"Genesis Rabbah"</span><span class="kw">@en</span>, <span class="str">"בראשית רבה"</span><span class="kw">@he</span> <span class="kw">;</span>
+    <span class="uri">dcterms:identifier</span>  <span class="str">"1.1:1:1.1"</span> <span class="kw">;</span>   <span class="cmt"># ID מערכת — format: {unit}:{running}:{subdivision}</span>
+    <span class="pfx">mdr:memberOfFamily</span>  <span class="pfx">mdr:Mishpacha_MidrashRabbah</span> <span class="kw">;</span>
+    <span class="pfx">mdr:aboutScripture</span>  <span class="pfx">mdr:Concept_Bereshit</span> <span class="kw">;</span>
+    <span class="pfx">mdr:hasCatalogEntry</span>   <span class="pfx">mdr:idx_Strack_1.1_1_1.1</span>, <span class="pfx">mdr:idx_EJ_1.1_1_1.1</span> <span class="kw">.</span></code></pre>
+</div>
+
+<!-- MISHPACHA -->
+<div class="node-card" id="node-mishpacha">
+  <h3><span class="badge badge-hub">mdr:Mishpacha</span> — Family &nbsp;↳ subClassOf <code>bf:Hub</code></h3>
+  <p>A <strong>family grouping</strong> of related חיבורים. For example, "מדרש רבה" is the family to which Genesis Rabbah, Exodus Rabbah, Leviticus Rabbah, and the Five Megillot Rabbahs all belong. Maps to BIBFRAME's <code>bf:Hub</code>, which groups related Works (originally conceived for musical works and their arrangements/translations).</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td><code>bf:Hub</code></td></tr>
+    <tr><td>Key properties</td><td><code>rdfs:label</code> (name in he/en), inverse of <code>mdr:memberOfFamily</code> (all members point to it)</td></tr>
+    <tr><td>Critical distinction</td><td>A Family is <em>not</em> a Hibbur. Even if a family shares its name with one of its member compositions (as "מדרש רבה על התורה" does), the family node and the composition node are two different individuals with different types.</td></tr>
+    <tr><td>2 instances</td><td><code>mdr:Mishpacha_MidrashRabbah</code> (Midrash Rabbah, Torah + Megillot) · <code>mdr:Mishpacha_TanhumaYelamdenu</code> (Tanhuma–Yelamdenu)</td></tr>
+  </table>
+  <pre><code><span class="pfx">mdr:Mishpacha_MidrashRabbah</span>  <span class="kw">a</span>  <span class="pfx">mdr:Mishpacha</span> <span class="kw">;</span>
+    <span class="uri">rdfs:label</span>  <span class="str">"Midrash Rabbah"</span><span class="kw">@en</span>,
+                <span class="str">"מדרש רבה"</span><span class="kw">@he</span> <span class="kw">.</span></code></pre>
+</div>
+
+<!-- INDEXENTRY -->
+<div class="node-card" id="node-indexentry">
+  <h3><span class="badge badge-inst">mdr:IndexEntry</span> &nbsp;↳ standalone domain class (no BIBFRAME superclass)</h3>
+  <p>How one specific מאגר (catalog) indexes a particular חיבור: it carries that catalog's own id and label for the composition. This node type implements the <strong>W3C n-ary relation pattern</strong> — without it, you could express "Genesis Rabbah appears in Strack-Stemberger" as a single triple, but you could not simultaneously record <em>which id</em> Strack-Stemberger uses, what label they use, or any per-entry status.</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td>None — IndexEntry is <em>not</em> a subclass of <code>bf:Instance</code>. <code>bf:Instance</code> is a material/digital manifestation (an edition with publisher, date, extent). An IndexEntry is catalog metadata — a reference, not a publication. Subclassing would cause BIBFRAME tools to report N editions where there are zero edition data.</td></tr>
+    <tr><td>Key properties</td><td><code>mdr:inCatalog</code> (which catalog), <code>bf:identifiedBy</code> (structured identifier node with <code>rdf:value</code> + <code>bf:source</code>), <code>rdfs:label</code> (that catalog's label for the work), <code>mdr:coverageStatus</code> (Standalone / Subsumed / Absent)</td></tr>
+    <tr><td>Why needed</td><td>The same composition may have id "9" in Strack-Stemberger but id "1" in the MRT. A triple alone can't carry both facts; the IndexEntry node can.</td></tr>
+    <tr><td>Optional additions</td><td>Could carry a per-entry attestation status, a URL, or a note about what kind of entry it is (e.g. "included as part of a larger file" vs "standalone entry").</td></tr>
+  </table>
+  <pre><code><span class="pfx">mdr:idx_Strack_BereshitRabbah</span>  <span class="kw">a</span>  <span class="pfx">mdr:IndexEntry</span> <span class="kw">;</span>
+    <span class="pfx">mdr:inCatalog</span>      <span class="pfx">mdr:Catalog_Strack</span> <span class="kw">;</span>
+    <span class="pfx">mdr:coverageStatus</span>  <span class="pfx">mdr:Standalone</span> <span class="kw">;</span>
+    <span class="uri">bf:identifiedBy</span>     <span class="kw">[</span> <span class="kw">a</span> <span class="uri">bf:Identifier</span> <span class="kw">;</span>
+                          <span class="uri">rdf:value</span>  <span class="str">"9"</span> <span class="kw">;</span>
+                          <span class="uri">bf:source</span>  <span class="pfx">mdr:Catalog_Strack</span> <span class="kw">]</span> <span class="kw">;</span>
+    <span class="uri">rdfs:label</span>          <span class="str">"Genesis Rabbah"</span><span class="kw">@en</span> <span class="kw">.</span></code></pre>
+</div>
+
+<!-- CATALOG -->
+<div class="node-card" id="node-maagar">
+  <h3><span class="badge badge-maagar">mdr:Catalog</span> — Catalog &nbsp;(custom — no BIBFRAME equivalent)</h3>
+  <p>An external catalog or reference work that indexes midrashic compositions. Examples: Strack-Stemberger, Friedberg, Encyclopaedia Judaica, Wikipedia. There is no clean BIBFRAME equivalent — <code>bf:Agent</code> is the closest (an agent that produces catalog records), but a Catalog is better thought of as a <em>source authority</em>. We keep it as a domain-specific class.</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td>None (custom class)</td></tr>
+    <tr><td>Key properties</td><td><code>rdfs:label</code> (name in he/en)</td></tr>
+    <tr><td>8 instances</td><td>Catalog_MRT, Catalog_Strack, Catalog_EJ, Catalog_Wikipedia, Catalog_Responsa, Catalog_Reizel, Catalog_Friedberg, Catalog_BialikLerner</td></tr>
+    <tr><td>Future extension</td><td>Could add <code>bf:identifiedBy</code> (a URL), <code>dcterms:type</code> ("scholarly monograph", "digital corpus"), access rights, or a date range.</td></tr>
+  </table>
+</div>
+
+<!-- COVERAGE STATUS -->
+<div class="node-card" id="node-coverage">
+  <h3><span class="badge badge-status">mdr:CoverageStatus</span> &nbsp;(custom controlled vocabulary)</h3>
+  <p>A controlled vocabulary expressing how a specific catalog covers a given Hibbur. Every IndexEntry node carries exactly one <code>mdr:coverageStatus</code> value. The three-way distinction replaces the old open-world absence: "no IndexEntry node" now genuinely means <em>not yet mapped</em>, not "not present."</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td>None (domain-specific)</td></tr>
+    <tr><td>Instances</td><td><code>mdr:Standalone</code> — dedicated entry in this catalog<br><code>mdr:Subsumed</code> — covered within a larger bundled entry (+ <code>mdr:subbedUnder</code> → parent IndexEntry)<br><code>mdr:Absent</code> — confirmed not listed (חוסר in source spreadsheet)</td></tr>
+    <tr><td>Why needed</td><td>53% of work×catalog cells were absent and 13% subsumed in the source data. Without explicit coverage values, the model could not distinguish confirmed absence from simply unmapped data — a critical difference for a scholarly catalog.</td></tr>
+  </table>
+</div>
+
+<!-- MAZAL -->
+<div class="node-card" id="node-mazal">
+  <h3><span class="badge badge-status">mdr:Mazal</span> — מז"ל &nbsp;(מזהה זהות לאומי — Authority identity record)</h3>
+  <p>An external authority identifier for a Hibbur, issued by a national or institutional authority file. <strong>Distinct from <code>mdr:IndexEntry</code></strong>: an IndexEntry answers "does catalog X list this work?" (a coverage question); a Mazal answers "what is this work's persistent ID in authority file Y?" (an identity question). The ID goes on the Hibbur itself via <code>mdr:hasMazal</code>, not through a coverage workflow.</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td>None (domain-specific). The identifier value is carried in a <code>bf:Identifier</code> blank node via <code>bf:identifiedBy</code>.</td></tr>
+    <tr><td>Key properties</td><td><code>mdr:inAuthorityFile</code> (which authority file), <code>bf:identifiedBy</code> (the persistent ID value + source)</td></tr>
+    <tr><td>No coverageStatus</td><td>Unlike IndexEntry, Mazal nodes do not carry <code>mdr:coverageStatus</code>. Absence of a Mazal node simply means "ID not yet mapped."</td></tr>
+    <tr><td>First instance</td><td><code>mdr:Auth_NLI</code> — the National Library of Israel authority file</td></tr>
+  </table>
+  <pre><code><span class="pfx">mdr:mazal_NLI_BereshitRabbah</span>  <span class="kw">a</span>  <span class="pfx">mdr:Mazal</span> <span class="kw">;</span>
+    <span class="pfx">mdr:inAuthorityFile</span>  <span class="pfx">mdr:Auth_NLI</span> <span class="kw">;</span>
+    <span class="uri">bf:identifiedBy</span>      <span class="kw">[</span> <span class="kw">a</span> <span class="uri">bf:Identifier</span> <span class="kw">;</span>
+                           <span class="uri">rdf:value</span>  <span class="str">"987..."</span> <span class="kw">;</span>
+                           <span class="uri">bf:source</span>  <span class="pfx">mdr:Auth_NLI</span> <span class="kw">]</span> <span class="kw">.</span>
+
+<span class="pfx">mdr:Hibbur_BereshitRabbah</span>  <span class="pfx">mdr:hasMazal</span>  <span class="pfx">mdr:mazal_NLI_BereshitRabbah</span> <span class="kw">.</span></code></pre>
+</div>
+
+<!-- MANUSCRIPT WITNESS -->
+<div class="node-card" id="node-witness">
+  <h3><span class="badge badge-inst">mdr:ManuscriptWitness</span> — Manuscript Witness &nbsp;(subclass of <code>bf:Item</code>)</h3>
+  <p>Some rows in the source spreadsheet are physical manuscript witnesses — e.g. <em>כת"י וינה 26:4, דפים 1א-8א</em> — not compositions. Typing these as <code>mdr:Hibbur</code> (a Work subclass) would misclassify a physical artifact as an intellectual work. <code>mdr:ManuscriptWitness</code> (subclass of <code>bf:Item</code>) gives them the correct type. A triage pass over the full spreadsheet is needed before bulk ingestion to classify each row as Hibbur, ManuscriptWitness, or other.</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td><code>bf:Item</code> (a physical/held exemplar)</td></tr>
+    <tr><td>Key distinction</td><td>A Hibbur is an intellectual work (bf:Work). A ManuscriptWitness is a physical object that transmits it (bf:Item). The same midrash may survive in multiple witnesses; witnesses are related to works via <code>bf:itemOf</code>.</td></tr>
+  </table>
+</div>
+
+<!-- ATTESTATION STATUS -->
+<div class="node-card" id="node-status">
+  <h3><span class="badge badge-status">mdr:AttestationStatus</span> &nbsp;(custom)</h3>
+  <p>A controlled vocabulary node representing the scholarly standing of a composition. Two individuals: <code>mdr:Attested</code> (standard, recognized composition) and <code>mdr:Hypothetical</code> (posited by only one source, not generally recognized as an independent work). By design, <code>mdr:attestationStatus</code> is <em>omitted</em> for attested works — the absence of the triple means "attested" (the common case). Only hypothetical works get the property.</p>
+  <table>
+    <tr><td>BIBFRAME parent</td><td>None (domain-specific)</td></tr>
+    <tr><td>Instances</td><td><code>mdr:Attested</code>, <code>mdr:Hypothetical</code></td></tr>
+  </table>
+</div>
+
+<!-- SKOS -->
+<div class="node-card" id="node-skos">
+  <h3><span class="badge badge-skos">skos:Concept</span> &nbsp;/ <code>skos:ConceptScheme</code></h3>
+  <p>Scripture subjects and rabbinic text subjects are modeled using SKOS (Simple Knowledge Organization System), a W3C standard for concept schemes, thesauri, and controlled vocabularies. The ontology currently has <strong>three SKOS ConceptSchemes</strong>, covering different literary unit domains.</p>
+  <table>
+    <tr><td>Standard</td><td>SKOS 1.0, W3C Recommendation 2009</td></tr>
+    <tr><td>Properties used</td><td><code>skos:inScheme</code>, <code>skos:broader</code>, <code>skos:topConceptOf</code>, <code>skos:prefLabel</code>, <code>skos:notation</code></td></tr>
+    <tr><td>3 schemes</td><td>
+      <strong>mdr:TanakhScheme</strong> — 25 concepts covering Tanakh books and groupings (notation: "1", "1.1", "1.1-5", "1.17-21", etc.). Linked to Hibburim via <code>mdr:aboutScripture</code>.<br><br>
+      <strong>mdr:MishnahScheme</strong> — Mishnah hierarchy (Mishnah → Seder Nezikin → Avot). Linked via <code>mdr:aboutRabbinicText</code>.<br><br>
+      <strong>mdr:TalmudScheme</strong> — Talmud (top-level concept). Linked via <code>mdr:aboutRabbinicText</code>.
+    </td></tr>
+    <tr><td>TanakhScheme notation</td><td>Hierarchical decimal: "1" = מקרא, "1.1" = בראשית, "1.1.12" = ויחי, "1.17-21" = חמש מגילות, "1.25" = הפטרות ומועדי השנה (under NeviimKetuvim)</td></tr>
+    <tr><td>Works with no scheme</td><td>Unit T (Townsend catalogue), Unit 3 (לא מקראי), Unit 4 (לא מזוהה), Unit 1.26 (לא מזוהה) — these carry no <code>mdr:aboutScripture</code> or <code>mdr:aboutRabbinicText</code> triple. Absence = not applicable, not unknown.</td></tr>
+    <tr><td>Why SKOS?</td><td>The standard Linked Data vocabulary for controlled hierarchies. Any SPARQL engine can traverse the hierarchy; tools like VoCol or SkoHub index it automatically.</td></tr>
+  </table>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="edges">Edge Types (Properties)</h2>
+
+<div class="edge-card">
+  <div class="prop">mdr:memberOfFamily</div>
+  <div class="domain-range">mdr:Hibbur → mdr:Mishpacha &nbsp;|&nbsp; subPropertyOf: <code>bf:relation</code> &nbsp;|&nbsp; inverse: <code>mdr:hasFamilyMember</code></div>
+  <p style="margin-top:8px">Links a חיבור to the family grouping it belongs to. Declared as a subproperty of <code>bf:relation</code> (BIBFRAME's generic Work-to-Work relationship). The inverse <code>mdr:hasFamilyMember</code> is defined for reasoning but not asserted on instances — navigating from Hub to members requires traversing back via <code>memberOfFamily</code> or using <code>hasFamilyMember</code> with a reasoner.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:hasCatalogEntry</div>
+  <div class="domain-range">mdr:Hibbur → mdr:IndexEntry &nbsp;|&nbsp; custom domain property &nbsp;|&nbsp; inverse: <code>mdr:catalogEntryFor</code></div>
+  <p style="margin-top:8px">The primary Work-to-catalog-record link. Every row in the original spreadsheet that has a non-empty cell for a catalog becomes a <code>mdr:IndexEntry</code> reached by this property. Using the BIBFRAME name directly means generic BIBFRAME tools can query the graph without knowing the <code>mdr:</code> namespace.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:inCatalog</div>
+  <div class="domain-range">mdr:IndexEntry → mdr:Catalog &nbsp;|&nbsp; custom (no BIBFRAME equivalent)</div>
+  <p style="margin-top:8px">Links an IndexEntry to its source catalog. The closest BIBFRAME analog would be <code>bf:heldBy</code> (used for Items held by libraries), but that semantic doesn't fit — a Catalog here is a source authority, not a holding institution. Kept as custom. Note: the assigning authority is also encoded in the <code>bf:source</code> of the <code>bf:Identifier</code> blank node on Standalone entries, making join-free identifier lookup possible.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">bf:subject</div>
+  <div class="domain-range">mdr:Hibbur → skos:Concept &nbsp;|&nbsp; BIBFRAME canonical (mdr:aboutScripture is a subproperty)</div>
+  <p style="margin-top:8px">Links a חיבור to its place in the Tanakh SKOS hierarchy. Using <code>bf:subject</code> directly makes the file compatible with any BIBFRAME-aware tool for subject-based retrieval. <code>mdr:aboutScripture</code> is kept as a named subproperty in the TBox for domain documentation, but not used on instances.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">bf:partOf &nbsp;/&nbsp; bf:hasPart</div>
+  <div class="domain-range">mdr:Hibbur → mdr:Hibbur (partOf) &nbsp;|&nbsp; mdr:Hibbur → mdr:Hibbur (hasPart)</div>
+  <p style="margin-top:8px">Expresses canonical content relationships between Hibburim only — e.g. "שמות רבה - חלק א" <code>bf:partOf</code> "שמות רבה". This is a scholarly/canonical fact, not a catalog-presentation fact. Catalog-specific bundling (e.g. Friedberg covering בראשית רבה only inside its combined מדרש רבה על התורה file) is modeled separately via <code>mdr:coverageStatus mdr:Subsumed</code> + <code>mdr:subbedUnder</code> on the relevant IndexEntry, keeping catalog-record facts cleanly separated from compositional structure.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:coverageStatus</div>
+  <div class="domain-range">mdr:IndexEntry → mdr:CoverageStatus &nbsp;|&nbsp; custom</div>
+  <p style="margin-top:8px">Every IndexEntry carries exactly one coverageStatus. <code>mdr:Standalone</code>: dedicated entry. <code>mdr:Subsumed</code>: covered within a larger bundle — always paired with <code>mdr:subbedUnder</code> pointing to the parent IndexEntry. <code>mdr:Absent</code>: confirmed not listed (חוסר). Nodes without any IndexEntry at all = not yet mapped.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:subbedUnder</div>
+  <div class="domain-range">mdr:IndexEntry → mdr:IndexEntry &nbsp;|&nbsp; custom</div>
+  <p style="margin-top:8px">Used on Subsumed IndexEntries to identify the parent IndexEntry that bundles this work. For example, <code>mdr:idx_Friedberg_BereshitRabbah</code> points to <code>mdr:idx_Friedberg_MidrashRabbahTorah</code> — because Friedberg covers בראשית רבה only as part of its combined מדרש רבה על התורה file (#36).</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:attestationStatus</div>
+  <div class="domain-range">mdr:Hibbur → mdr:AttestationStatus &nbsp;|&nbsp; custom</div>
+  <p style="margin-top:8px">Omitted for attested works (the default/majority case). Only asserted when <em>all</em> mentioning sources agree a work is hypothetical (<code>mdr:Hypothetical</code>). If sources disagree, the judgment stays as a note on the relevant IndexEntry rather than a claim on the Hibbur.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:hasMazal &nbsp;/&nbsp; mdr:inAuthorityFile</div>
+  <div class="domain-range">mdr:Hibbur → mdr:Mazal → mdr:AuthorityFile &nbsp;|&nbsp; custom</div>
+  <p style="margin-top:8px">The authority identity chain: a Hibbur points to a Mazal node, which carries the persistent ID (via <code>bf:identifiedBy</code>) and points to the issuing AuthorityFile. The pattern is deliberately parallel to <code>mdr:hasCatalogEntry → mdr:inCatalog</code>, making SPARQL queries consistent across both coverage and identity lookups. The first AuthorityFile instance is <code>mdr:Auth_NLI</code> (National Library of Israel).</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:aboutScripture</div>
+  <div class="domain-range">mdr:Hibbur → skos:Concept (in mdr:TanakhScheme) &nbsp;|&nbsp; subPropertyOf: <code>bf:subject</code></div>
+  <p style="margin-top:8px">Links a Hibbur to its place in the <strong>Tanakh</strong> SKOS hierarchy. Used for all compositions in units 1.x (Tanakh books and groupings). Not used for Mishnah/Talmud works (unit 2), Townsend works (unit T), or non-scriptural works (unit 3).</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">mdr:aboutRabbinicText</div>
+  <div class="domain-range">mdr:Hibbur → skos:Concept (in mdr:MishnahScheme or mdr:TalmudScheme) &nbsp;|&nbsp; subPropertyOf: <code>bf:subject</code></div>
+  <p style="margin-top:8px">Links a Hibbur to its place in the <strong>Mishnah</strong> or <strong>Talmud</strong> SKOS hierarchy (unit 2 works). Kept as a separate property from <code>mdr:aboutScripture</code> because the target schemes are distinct domains — Tanakh on one side, Mishnah/Talmud on the other. Currently 5 works use this property: the three versions of Avot de-Rabbi Natan → <code>mdr:Concept_Avot</code>; Ayin Yaakov and Hagadot HaTalmud → <code>mdr:Concept_Talmud</code>.</p>
+</div>
+
+<div class="edge-card">
+  <div class="prop">skos:broader</div>
+  <div class="domain-range">skos:Concept → skos:Concept (within any ConceptScheme)</div>
+  <p style="margin-top:8px">Expresses hierarchy within each scheme. In TanakhScheme: ויחי → בראשית → תורה → מקרא; הפטרות ומועדי השנה → נביאים וכתובים. In MishnahScheme: אבות → סדר נזיקין → משנה. Navigating upward (via <code>skos:broader</code>) or downward (via <code>skos:narrower</code>) enables subject-tree traversal in SPARQL.</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="paths">Graph Paths</h2>
+<p>The following examples show the paths that can be traversed in this graph, each with a flow diagram and the SPARQL query that realizes it. Together these demonstrate the data flows the RDF structure enables.</p>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="fullgraph">Full Graph Visual</h2>
+<p>Overview of the complete data structure. Only representative IndexEntries shown (5 of ~1,254) to keep the graph readable. Dashed edges = <code>mdr:subbedUnder</code> (catalog-specific bundling: a Subsumed IndexEntry pointing to its parent). The full 9,032-triple graph is in the <code>.ttl</code> file.</p>
+
+<div class="graph-legend-row">
+  <span style="background:#1a2a4a;border-color:#3b6bb5;color:#7fb3ff">bf:Work (Composition)</span>
+  <span style="background:#1a1520;border-color:#7777bb;color:#aaaadd">bf:Work – Hypothetical</span>
+  <span style="background:#3a2a0a;border-color:#b56b1a;color:#ffb86c">bf:Hub (Family)</span>
+  <span style="background:#0a2a1a;border-color:#2e8b57;color:#6fffaa">mdr:IndexEntry (catalog metadata)</span>
+  <span style="background:#2a0a2a;border-color:#8b2e8b;color:#e490e4">Catalog</span>
+  <span style="background:#0a1f2a;border-color:#2e7a8b;color:#7ecfdf">skos:Concept ◆</span>
+  <span style="background:#1a1a1a;border-color:#555;color:#aaa">AttestationStatus</span>
+</div>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart LR
+  subgraph FAM["bf:Hub — Family Grouping"]
+    M(["Family:\nMidrash Rabbah\nal-Torah"]):::hub
+  end
+
+  subgraph WORKS["bf:Work — Compositions"]
+    H0["Midrash Rabbah al-Torah\ncombined — ID 1:1.1-5"]:::work
+    H2["Bereshit Rabbah\nGenesis Rabbah — ID 1:1.1"]:::work
+    H3["Shemot Rabbah\nExodus Rabbah — ID 1:1.2"]:::work
+    H4["Vayikra Rabbah\nLeviticus Rabbah — ID 1:1.3"]:::work
+    H5["Bereshit R. - Vayechi\nsub-unit — ID 2:1.1"]:::work
+    H8["Mekhilta on Leviticus?\nHypothetical — ID :0"]:::hyp
+  end
+
+  subgraph IDX["mdr:IndexEntry — Index Entries (5 of ~55 shown)"]
+    I1["IndexEntry\nFriedberg #36"]:::inst
+    I2["IndexEntry\nStrack BR #9"]:::inst
+    I3["IndexEntry\nEJ BR #1"]:::inst
+    I4["IndexEntry\nStrack Hyp #4"]:::inst
+    I5["IndexEntry\nEJ Vayechi #20"]:::inst
+  end
+
+  subgraph DBS["Catalogs"]
+    DB1["Catalog:\nFriedberg"]:::maagar
+    DB2["Catalog:\nStrack-Stemberger"]:::maagar
+    DB3["Catalog:\nEncyclopaedia Judaica"]:::maagar
+  end
+
+  subgraph SKS["SKOS Scripture Taxonomy"]
+    S1{{"Tanakh\n1"}}:::skos
+    S2{{"Torah\n1.1-5"}}:::skos
+    S3{{"Bereshit\n1.1"}}:::skos
+    S5{{"Vayikra\n1.3"}}:::skos
+  end
+
+  AS(["AttestationStatus\nmdr:Hypothetical"]):::status
+
+  H0 & H2 & H3 & H4 -->|"memberOfFamily"| M
+  H5 -->|"bf:partOf"| H2
+
+  H0 -->|"mdr:hasCatalogEntry"| I1
+  H2 -->|"mdr:hasCatalogEntry"| I2 & I3
+  H5 -->|"mdr:hasCatalogEntry"| I5
+  H8 -->|"mdr:hasCatalogEntry"| I4
+
+  I1 -->|"inCatalog"| DB1
+  I2 -->|"inCatalog"| DB2
+  I3 & I5 -->|"inCatalog"| DB3
+  I4 -->|"inCatalog"| DB2
+
+  I1 -.->|"bf:hasPart"| H2
+
+  H2 -->|"bf:subject"| S3
+  H4 & H8 -->|"bf:subject"| S5
+  S3 & S5 -->|"skos:broader"| S2
+  S2 -->|"skos:broader"| S1
+
+  H8 -->|"attestationStatus"| AS
+
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef hyp fill:#1a1520,stroke:#7777bb,color:#aaaadd
+  classDef hub fill:#3a2a0a,stroke:#b56b1a,color:#ffb86c
+  classDef inst fill:#0a2a1a,stroke:#2e8b57,color:#6fffaa
+  classDef maagar fill:#2a0a2a,stroke:#8b2e8b,color:#e490e4
+  classDef skos fill:#0a1f2a,stroke:#2e7a8b,color:#7ecfdf
+  classDef status fill:#1a1a1a,stroke:#555,color:#aaa
+  </div>
+
+<!-- PATH 1 -->
+<div class="path" id="path1">
+  <h3>Path 1 — All members of a family</h3>
+  <p>Starting from a family (Hub), find all individual compositions that belong to it.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart RL
+  M(["Family:\nMidrash Rabbah al-Torah\nbf:Hub"]):::hub
+  H0["Midrash Rabbah al-Torah\n(combined Work)\nID: 1:1.1-5"]:::work
+  H2["Bereshit Rabbah\n(Genesis Rabbah)\nID: 1:1.1"]:::work
+  H3["Shemot Rabbah\n(Exodus Rabbah)\nID: 1:1.2"]:::work
+  H4["Vayikra Rabbah\n(Leviticus Rabbah)\nID: 1:1.3"]:::work
+  H0 -->|"mdr:memberOfFamily"| M
+  H2 -->|"mdr:memberOfFamily"| M
+  H3 -->|"mdr:memberOfFamily"| M
+  H4 -->|"mdr:memberOfFamily"| M
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef hub fill:#3a2a0a,stroke:#b56b1a,color:#ffb86c
+  </div>
+  <pre><code><span class="kw">SELECT</span> ?work ?label <span class="kw">WHERE</span> {
+  ?work  mdr:memberOfFamily  mdr:Mishpacha_MidrashRabbahTorah <span class="kw">;</span>
+         rdfs:label           ?label .
+  <span class="kw">FILTER</span>(lang(?label) = <span class="str">"he"</span>)
+}</code></pre>
+  <p><strong>Result:</strong> מדרש רבה על התורה (the combined work), בראשית רבה, שמות רבה, ויקרא רבה.</p>
+</div>
+
+<!-- PATH 2 -->
+<div class="path" id="path2">
+  <h3>Path 2 — All catalogs where a composition is indexed</h3>
+  <p>Starting from a composition, find every catalog that has an entry for it.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart LR
+  W["Bereshit Rabbah\n(Genesis Rabbah)\nbf:Work"]:::work
+  I1["IndexEntry\nStrack-Stemberger #9"]:::inst
+  I2["IndexEntry\nEncyclopaedia Judaica #1"]:::inst
+  I3["IndexEntry\nWikipedia #9"]:::inst
+  I4["IndexEntry\nResponsa Project #11"]:::inst
+  I5["IndexEntry\nReizel #9"]:::inst
+  M1["Catalog:\nStrack-Stemberger"]:::maagar
+  M2["Catalog:\nEncyclopaedia Judaica"]:::maagar
+  M3["Catalog:\nWikipedia"]:::maagar
+  M4["Catalog:\nResponsa Project"]:::maagar
+  M5["Catalog:\nReizel"]:::maagar
+  W -->|"mdr:hasCatalogEntry"| I1 & I2 & I3 & I4 & I5
+  I1 -->|"mdr:inCatalog"| M1
+  I2 -->|"mdr:inCatalog"| M2
+  I3 -->|"mdr:inCatalog"| M3
+  I4 -->|"mdr:inCatalog"| M4
+  I5 -->|"mdr:inCatalog"| M5
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef inst fill:#0a2a1a,stroke:#2e8b57,color:#6fffaa
+  classDef maagar fill:#2a0a2a,stroke:#8b2e8b,color:#e490e4
+  </div>
+  <pre><code><span class="kw">SELECT</span> ?db ?dbLabel ?dbId <span class="kw">WHERE</span> {
+  mdr:Hibbur_BereshitRabbah  mdr:hasCatalogEntry  ?entry .
+  ?entry  mdr:inCatalog        ?maagar <span class="kw">;</span>
+          dcterms:identifier  ?dbId .
+  ?db  rdfs:label         ?dbLabel .
+  <span class="kw">FILTER</span>(lang(?dbLabel) = <span class="str">"en"</span>)
+}
+<span class="kw">ORDER BY</span> ?dbLabel</code></pre>
+  <p><strong>Result:</strong> 6 rows — MRT/#1, Strack-Stemberger/#9, EJ/#1, Wikipedia/#9, Responsa Project/#11, Reizel/#9.</p>
+</div>
+
+<!-- PATH 3 -->
+<div class="path" id="path3">
+  <h3>Path 3 — Find all compositions about a scriptural book</h3>
+  <p>Starting from a SKOS concept (e.g. ויקרא), find every Hibbur about it.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart LR
+  H4["Vayikra Rabbah\n(Leviticus Rabbah)\nbf:Work"]:::work
+  H8["Mekhilta on Leviticus?\n[Hypothetical]\nbf:Work"]:::hyp
+  CV{{"skos:Concept\nVayikra ויקרא\nnotation: 1.3"}}:::skos
+  CT{{"skos:Concept\nTorah תורה\nnotation: 1.1-5"}}:::skos
+  CM{{"skos:Concept\nTanakh מקרא\nnotation: 1"}}:::skos
+  H4 -->|"bf:subject"| CV
+  H8 -->|"bf:subject"| CV
+  CV -->|"skos:broader"| CT
+  CT -->|"skos:broader"| CM
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef hyp fill:#1a1520,stroke:#7777bb,color:#aaaadd
+  classDef skos fill:#0a1f2a,stroke:#2e7a8b,color:#7ecfdf
+  </div>
+  <pre><code><span class="kw">SELECT</span> ?work ?label <span class="kw">WHERE</span> {
+  ?work  bf:subject  mdr:Concept_Vayikra <span class="kw">;</span>
+         rdfs:label  ?label .
+  <span class="kw">FILTER</span>(lang(?label) = <span class="str">"he"</span>)
+}</code></pre>
+  <p><strong>Result:</strong> ויקרא רבה, and A 'Mekhilta' on Leviticus? (hypothetical).</p>
+</div>
+
+<!-- PATH 4 -->
+<div class="path" id="path4">
+  <h3>Path 4 — Part-whole relationship between compositions</h3>
+  <p>Find the sub-units of a composition, and which catalog specifically attests each sub-unit.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart LR
+  SR["Shemot Rabbah\n(Exodus Rabbah — whole)\nID: 1:1.2"]:::work
+  P1["Shemot Rabbah - Part 1\n(sub-unit)\nID: 1.1:1.2"]:::work
+  P2["Shemot Rabbah - Part 2\n(sub-unit)\nID: 1.2:1.2"]:::work
+  I1["IndexEntry\nEJ Part 1 #24"]:::inst
+  I2["IndexEntry\nMRT Part 1 #2.1"]:::inst
+  I3["IndexEntry\nWikipedia Part 1 #37"]:::inst
+  I4["IndexEntry\nEJ Part 2 #19"]:::inst
+  I5["IndexEntry\nMRT Part 2 #2.2"]:::inst
+  M1["Catalog:\nEncyclopaedia Judaica"]:::maagar
+  M2["Catalog:\nMRT"]:::maagar
+  M3["Catalog:\nWikipedia"]:::maagar
+  P1 -->|"bf:partOf"| SR
+  P2 -->|"bf:partOf"| SR
+  P1 -->|"mdr:hasCatalogEntry"| I1 & I2 & I3
+  P2 -->|"mdr:hasCatalogEntry"| I4 & I5
+  I1 & I4 -->|"mdr:inCatalog"| M1
+  I2 & I5 -->|"mdr:inCatalog"| M2
+  I3 -->|"mdr:inCatalog"| M3
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef inst fill:#0a2a1a,stroke:#2e8b57,color:#6fffaa
+  classDef maagar fill:#2a0a2a,stroke:#8b2e8b,color:#e490e4
+  </div>
+  <pre><code><span class="kw">SELECT</span> ?part ?partLabel ?db ?dbId <span class="kw">WHERE</span> {
+  ?part  bf:partOf    mdr:Hibbur_ShemotRabbah <span class="kw">;</span>
+         rdfs:label   ?partLabel <span class="kw">;</span>
+         mdr:hasCatalogEntry ?entry .
+  ?entry  mdr:inCatalog        ?db <span class="kw">;</span>
+          dcterms:identifier  ?dbId .
+  ?db  rdfs:label  ?dbLabel .
+  <span class="kw">FILTER</span>(lang(?partLabel) = <span class="str">"he"</span>)
+}</code></pre>
+  <p><strong>Result:</strong> שמות רבה - חלק א and שמות רבה - חלק ב, each in MRT, EJ, and Wikipedia with their respective ids.</p>
+</div>
+
+<!-- PATH 5 -->
+<div class="path" id="path5">
+  <h3>Path 5 — Cross-catalog: which catalogs cover Genesis?</h3>
+  <p>Traverse subject → composition → IndexEntry → catalog to find all catalogs that have any Genesis-related entry.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart TD
+  CB{{"skos:Concept\nBereshit בראשית\n1.1"}}:::skos
+  CV{{"skos:Concept\nVayechi ויחי\n1.1.12"}}:::skos
+  CV -->|"skos:broader"| CB
+  H2["Bereshit Rabbah\nbf:Work"]:::work
+  H5["Bereshit R. - Vayechi\nsub-unit bf:Work"]:::work
+  H2 -->|"bf:subject"| CB
+  H5 -->|"bf:subject"| CV
+  I1["IndexEntry\nStrack BR #9"]:::inst
+  I2["IndexEntry\nEJ BR #1"]:::inst
+  I3["IndexEntry\nWiki BR #9"]:::inst
+  I4["IndexEntry\nMRT BR #1"]:::inst
+  H2 -->|"mdr:hasCatalogEntry"| I1 & I2 & I3 & I4
+  M1["Catalog: Strack-Stemberger"]:::maagar
+  M2["Catalog: Encyclopaedia Judaica"]:::maagar
+  M3["Catalog: Wikipedia"]:::maagar
+  M4["Catalog: MRT"]:::maagar
+  I1 -->|"inCatalog"| M1
+  I2 -->|"inCatalog"| M2
+  I3 -->|"inCatalog"| M3
+  I4 -->|"inCatalog"| M4
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef inst fill:#0a2a1a,stroke:#2e8b57,color:#6fffaa
+  classDef maagar fill:#2a0a2a,stroke:#8b2e8b,color:#e490e4
+  classDef skos fill:#0a1f2a,stroke:#2e7a8b,color:#7ecfdf
+  </div>
+  <pre><code><span class="kw">SELECT DISTINCT</span> ?db ?dbLabel <span class="kw">WHERE</span> {
+  ?work  bf:subject    mdr:Concept_Bereshit <span class="kw">;</span>
+         mdr:hasCatalogEntry ?entry .
+  ?entry  mdr:inCatalog  ?db .
+  ?db     rdfs:label    ?dbLabel .
+  <span class="kw">FILTER</span>(lang(?dbLabel) = <span class="str">"en"</span>)
+}</code></pre>
+  <p><strong>Result:</strong> MRT, Strack-Stemberger, EJ, Wikipedia, Responsa Project, Reizel (all 6 catalogs that cover בראשית רבה and/or its sub-units).</p>
+</div>
+
+<!-- PATH 6 -->
+<div class="path" id="path6">
+  <h3>Path 6 — Find hypothetical compositions</h3>
+  <p>Navigate from the AttestationStatus controlled-vocabulary node to all compositions it governs.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart LR
+  AS(["AttestationStatus\nmdr:Hypothetical"]):::status
+  H8["Mekhilta on Leviticus?\nbf:Work — ID: :0"]:::hyp
+  I["IndexEntry\nStrack-Stemberger #4"]:::inst
+  M["Catalog:\nStrack-Stemberger"]:::maagar
+  H8 -->|"mdr:attestationStatus"| AS
+  H8 -->|"mdr:hasCatalogEntry"| I
+  I -->|"mdr:inCatalog"| M
+  classDef hyp fill:#1a1520,stroke:#7777bb,color:#aaaadd
+  classDef status fill:#1a1a1a,stroke:#555,color:#aaa
+  classDef inst fill:#0a2a1a,stroke:#2e8b57,color:#6fffaa
+  classDef maagar fill:#2a0a2a,stroke:#8b2e8b,color:#e490e4
+  </div>
+  <pre><code><span class="kw">SELECT</span> ?work ?workLabel ?db ?dbId <span class="kw">WHERE</span> {
+  ?work  mdr:attestationStatus  mdr:Hypothetical <span class="kw">;</span>
+         rdfs:label              ?workLabel <span class="kw">;</span>
+         mdr:hasCatalogEntry          ?entry .
+  ?entry  mdr:inCatalog        ?db <span class="kw">;</span>
+          dcterms:identifier  ?dbId .
+  ?db  rdfs:label  ?dbLabel .
+}</code></pre>
+  <p><strong>Result:</strong> "A 'Mekhilta' on Leviticus?" — attested only in Strack-Stemberger (#4).</p>
+</div>
+
+<!-- PATH 7 -->
+<div class="path" id="path7">
+  <h3>Path 7 — Hub to all catalogs (full family coverage map)</h3>
+  <p>From a family Hub, find every catalog that covers any of its member compositions.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart TD
+  M(["Family: Midrash Rabbah al-Torah\nbf:Hub — family grouping"]):::hub
+  H2["Bereshit Rabbah"]:::work
+  H3["Shemot Rabbah"]:::work
+  H4["Vayikra Rabbah"]:::work
+  H2 & H3 & H4 -->|"mdr:memberOfFamily"| M
+  I2a["IndexEntry\nStrack BR #9"]:::inst
+  I3a["IndexEntry\nStrack SR #16"]:::inst
+  I4a["IndexEntry\nStrack VR #11"]:::inst
+  I2b["IndexEntry\nEJ BR #1"]:::inst
+  I3b["IndexEntry\nEJ SR Part 1 #24"]:::inst
+  I4b["IndexEntry\nEJ VR #2"]:::inst
+  DS["Catalog:\nStrack-Stemberger"]:::maagar
+  DE["Catalog:\nEncyclopaedia Judaica"]:::maagar
+  H2 -->|"mdr:hasCatalogEntry"| I2a & I2b
+  H3 -->|"mdr:hasCatalogEntry"| I3a & I3b
+  H4 -->|"mdr:hasCatalogEntry"| I4a & I4b
+  I2a & I3a & I4a -->|"mdr:inCatalog"| DS
+  I2b & I3b & I4b -->|"mdr:inCatalog"| DE
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef hub fill:#3a2a0a,stroke:#b56b1a,color:#ffb86c
+  classDef inst fill:#0a2a1a,stroke:#2e8b57,color:#6fffaa
+  classDef maagar fill:#2a0a2a,stroke:#8b2e8b,color:#e490e4
+  </div>
+  <pre><code><span class="kw">SELECT DISTINCT</span> ?work ?workLabel ?db ?dbLabel ?dbId <span class="kw">WHERE</span> {
+  ?work  mdr:memberOfFamily  mdr:Mishpacha_MidrashRabbahTorah <span class="kw">;</span>
+         rdfs:label           ?workLabel <span class="kw">;</span>
+         mdr:hasCatalogEntry       ?entry .
+  ?entry  mdr:inCatalog        ?db <span class="kw">;</span>
+          dcterms:identifier  ?dbId .
+  ?db  rdfs:label  ?dbLabel .
+  <span class="kw">FILTER</span>(lang(?workLabel) = <span class="str">"he"</span> &amp;&amp; lang(?dbLabel) = <span class="str">"en"</span>)
+}
+<span class="kw">ORDER BY</span> ?workLabel ?dbLabel</code></pre>
+  <p>This is the "coverage matrix" query — the full equivalent of the spreadsheet's multi-column view, but expressed as graph traversal.</p>
+</div>
+
+
+<!-- PATH 8 -->
+<div class="path" id="path8">
+  <h3>Path 8 — Find compositions about a Mishnah tractate</h3>
+  <p>Using <code>mdr:aboutRabbinicText</code> to find works linked to the Mishnah hierarchy. These works use <code>mdr:MishnahScheme</code> or <code>mdr:TalmudScheme</code> — not TanakhScheme.</p>
+  <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'background':'#0f1117','edgeLabelBackground':'#1a1d27','fontFamily':'Arial,sans-serif'}}}%%
+flowchart LR
+  CA{{"MishnahScheme\nskos:Concept\nAvot"}}:::skos
+  CN{{"MishnahScheme\nskos:Concept\nSeder Nezikin"}}:::skos
+  CM{{"MishnahScheme\nskos:Concept\nMishnah"}}:::skos
+  H1["Avot de-Rabbi Natan\nbf:Work"]:::work
+  H2["Avot de-Rabbi Natan A\nbf:Work"]:::work
+  H3["Avot de-Rabbi Natan B\nbf:Work"]:::work
+  CT{{"TalmudScheme\nskos:Concept\nTalmud"}}:::skos
+  H4["Ayin Yaakov\nbf:Work"]:::work
+  H5["Hagadot HaTalmud\nbf:Work"]:::work
+  H1 & H2 & H3 -->|"mdr:aboutRabbinicText"| CA
+  CA -->|"skos:broader"| CN
+  CN -->|"skos:broader"| CM
+  H4 & H5 -->|"mdr:aboutRabbinicText"| CT
+  classDef work fill:#1a2a4a,stroke:#3b6bb5,color:#7fb3ff
+  classDef skos fill:#0a1f2a,stroke:#2e7a8b,color:#7ecfdf
+  </div>
+  <pre><code><span class="kw">SELECT</span> ?work ?label ?concept <span class="kw">WHERE</span> {
+  ?work  mdr:aboutRabbinicText  ?concept <span class="kw">;</span>
+         rdfs:label              ?label .
+  <span class="kw">FILTER</span>(lang(?label) = <span class="str">"he"</span>)
+}
+<span class="kw">ORDER BY</span> ?concept ?label</code></pre>
+  <p><strong>Result:</strong> אבות דרבי נתן, אבות דרבי נתן א, אבות דרבי נתן ב (→ Avot), עין יעקב, הגדות התלמוד (→ Talmud).</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="conventions">Conventions &amp; Vocabularies Used</h2>
+
+<table class="data">
+  <tr><th>Prefix</th><th>Namespace</th><th>Role in this file</th></tr>
+  <tr><td><code>bf:</code></td><td><code>http://id.loc.gov/ontologies/bibframe/</code></td><td>BIBFRAME classes (Work, Hub, Instance) and properties (hasInstance, subject, hasPart, partOf)</td></tr>
+  <tr><td><code>mdr:</code></td><td><code>http://example.org/midrash#</code></td><td>Domain-specific classes (Hibbur, Family/Mishpacha, Catalog, IndexEntry, ManuscriptWitness, AttestationStatus, CoverageStatus, Mazal, AuthorityFile) and properties (memberOfFamily, hasCatalogEntry, catalogEntryFor, inCatalog, coverageStatus, subbedUnder, attestationStatus, aboutScripture, aboutRabbinicText, hasMazal, inAuthorityFile)</td></tr>
+  <tr><td><code>skos:</code></td><td><code>http://www.w3.org/2004/02/skos/core#</code></td><td>Tanakh concept hierarchy (Concept, ConceptScheme, broader, prefLabel, notation)</td></tr>
+  <tr><td><code>dcterms:</code></td><td><code>http://purl.org/dc/terms/</code></td><td><code>dcterms:identifier</code> for both the master system ID (on Hibbur) and the per-catalog ID (on IndexEntry)</td></tr>
+  <tr><td><code>rdfs:</code></td><td><code>http://www.w3.org/2000/01/rdf-schema#</code></td><td>Labels (<code>rdfs:label</code>), comments, domain/range declarations, subClassOf, subPropertyOf</td></tr>
+  <tr><td><code>owl:</code></td><td><code>http://www.w3.org/2002/07/owl#</code></td><td>Class and property declarations, <code>owl:inverseOf</code> for bidirectional navigation</td></tr>
+</table>
+
+<h3>The two uses of <code>dcterms:identifier</code></h3>
+<div class="warn-box">
+  <code>dcterms:identifier</code> is used at <strong>two levels</strong> — this is intentional but requires care:<br><br>
+  <strong>On a Hibbur:</strong> The master system ID. Format: <code>{unit}:{running}:{subdivision}</code>, e.g. <code>"1.1:1:1.1"</code> for Genesis Rabbah (unit 1.1 = Bereshit, running #1, subdivision 1.1). Townsend works use the format <code>{townsend_number}:T</code>, e.g. <code>"41:T"</code> for Pirkei de-Rabbi Eliezer.<br><br>
+  <strong>On an IndexEntry:</strong> That specific מאגר's own id for this composition, e.g. Strack-Stemberger's <code>"9"</code> for Genesis Rabbah.<br><br>
+  To distinguish them in a SPARQL query, always join via the node type: <code>?node a mdr:Hibbur</code> vs <code>?node a mdr:IndexEntry</code>.
+</div>
+
+<h3>Literary unit categories and scheme coverage</h3>
+<div class="warn-box">
+  Not all compositions link to a SKOS subject scheme. The יחידה ספרותית column in the source data determines which property (if any) is used:<br><br>
+  <strong>Unit 1.x (Tanakh)</strong> → <code>mdr:aboutScripture</code> → concept in <code>mdr:TanakhScheme</code><br>
+  <strong>Unit 2 (Mishnah/Talmud)</strong> → <code>mdr:aboutRabbinicText</code> → concept in <code>mdr:MishnahScheme</code> or <code>mdr:TalmudScheme</code><br>
+  <strong>Unit T (Townsend catalogue)</strong> → <em>no subject property</em>. 58 works classified by Townsend's bibliographic catalogue; scripture affiliation not recorded in this dataset.<br>
+  <strong>Unit 3 (לא מקראי)</strong> → <em>no subject property</em>. 22 non-scriptural works (e.g. Seder Olam, Haggadah shel Pesach).<br>
+  <strong>Unit 4 / 1.26 (לא מזוהה)</strong> → <em>no subject property</em>. Literary unit unknown; work's existence is not disputed.<br>
+  <strong>Unit 0 (מדרשי הלכה)</strong> → <em>deferred</em>. Halakhic Midrashim rows (Mekhilta, Sifra, Sifrei) are incomplete in the source data and will be added in a future version.
+</div>
+
+<h3>The TBox / ABox separation</h3>
+<p>The file mixes schema (TBox — class and property definitions) with instance data (ABox — actual compositions and catalog entries) in one file. Both are valid Turtle, and the file parses correctly as a single RDF graph. When visualizing, filtering to ABox-only (by excluding nodes typed as <code>owl:Class</code> or <code>owl:ObjectProperty</code>) produces the legible graph seen in the visualizations.</p>
+
+<h3>Language tags</h3>
+<p>All Hebrew labels carry <code>@he</code> and English labels carry <code>@en</code>. SPARQL can filter by language: <code>FILTER(lang(?label) = "he")</code>. When no English label is provided (e.g. sub-units of שמות רבה), only the Hebrew label is given.</p>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="design">Design Evaluation — Is the Graph Well-Connected?</h2>
+
+<h3>What the structure does well</h3>
+<div class="info-box">
+  Every Hibbur is linked to its family (Hub), its scriptural subject (SKOS Concept), and every confirmed catalog cell via an explicit IndexEntry node carrying a <code>mdr:coverageStatus</code>. Canonical containment (<code>bf:partOf</code>) and catalog-specific bundling (<code>mdr:subbedUnder</code> on IndexEntry) are cleanly separated. Confirmed absences (חוסר) are now represented as IndexEntry nodes with <code>mdr:coverageStatus mdr:Absent</code>, so "no node" genuinely means "not yet mapped."
+</div>
+
+<h3>Potential gaps and open questions</h3>
+
+<table class="data">
+  <tr><th>Gap</th><th>Description</th><th>Suggested resolution</th></tr>
+  <tr>
+    <td>Missing reverse link: Hub → members</td>
+    <td><code>mdr:hasFamilyMember</code> is declared (as inverse of <code>memberOfFamily</code>) but never asserted on instances. Without an OWL reasoner, navigating from Hub to members requires a reverse SPARQL pattern (<code>?w mdr:memberOfFamily ?hub</code>).</td>
+    <td>Either assert <code>mdr:hasFamilyMember</code> explicitly, or document the reverse-traverse convention.</td>
+  </tr>
+  <tr>
+    <td>Catalog metadata thin</td>
+    <td>Catalog nodes only have labels. No URL, no type (digital corpus vs. printed monograph), no date, no access rights.</td>
+    <td>Add <code>foaf:page</code> (URL), <code>dcterms:type</code>, <code>dcterms:date</code> as needed.</td>
+  </tr>
+  <tr>
+    <td>Non-composition rows not yet typed</td>
+    <td>Some spreadsheet rows are manuscript witnesses (e.g. כת"י וינה 26:4), editions, or notes — not compositions. Typing them all as <code>mdr:Hibbur</code> would misclassify physical artifacts as Works. The class <code>mdr:ManuscriptWitness</code> (subclass of <code>bf:Item</code>) is now defined in the TBox. Requires a triage pass over the full spreadsheet before bulk ingestion.</td>
+    <td>Classify each row as Hibbur / ManuscriptWitness / other before converting. One approach: add a "rowType" triage column to the spreadsheet.</td>
+  </tr>
+  <tr>
+    <td>Hypothetical per source vs. per work</td>
+    <td><code>mdr:attestationStatus mdr:Hypothetical</code> is asserted on the Hibbur as an aggregate judgment, valid only when all mentioning sources agree. If sources disagree (e.g. מדרש איוב is hypothetical in MRT but real in Strack), the per-work assertion is wrong. The per-source judgment currently has no explicit home in the model.</td>
+    <td>For disagreement cases: remove the Hibbur-level assertion and add a note on the relevant IndexEntry, or introduce a per-entry attestation property on IndexEntry.</td>
+  </tr>
+  <tr>
+    <td>Friedberg bilingual labels</td>
+    <td>Friedberg has both Hebrew and English label columns in the spreadsheet. Currently only one label per entry is populated; ingestion should emit both <code>@he</code> and <code>@en</code> for Friedberg IndexEntries.</td>
+    <td>Update the conversion script to emit both labels from the two Friedberg columns.</td>
+  </tr>
+  <tr>
+    <td>mdr: namespace placeholder</td>
+    <td><code>http://example.org/midrash#</code> is not a resolvable, persistent URI. Publishing this data requires a stable namespace you control.</td>
+    <td>Replace with a URI under your institution's domain before publishing, e.g. <code>https://catalog.huji.ac.il/ontology/midrash#</code>.</td>
+  </tr>
+</table>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2 id="howto">How to Use This File</h2>
+
+<h3>Opening and viewing</h3>
+<ul style="margin: 12px 0 20px 20px; line-height: 2;">
+  <li><strong>RDF Grapher</strong> (<a href="https://www.ldf.fi/service/rdf-grapher" target="_blank">ldf.fi</a>) — paste Turtle content, select "Send as HTTP POST" for large files, choose SVG output</li>
+  <li><strong>issemantic.net/rdf-visualizer</strong> — upload or paste, renders an interactive graph</li>
+  <li><strong>VisGraph³</strong> (<a href="https://visgraph3.github.io" target="_blank">visgraph3.github.io</a>) — upload Turtle, interact with and edit the graph</li>
+  <li>Any browser — open the <code>midrash_clean.svg</code> file directly (the curated ABox-only visualization)</li>
+</ul>
+
+<h3>Parsing and querying in Python</h3>
+<pre><code><span class="kw">import</span> rdflib
+
+g = rdflib.Graph()
+g.parse(<span class="str">"midrash_ontology_bf.ttl"</span>, format=<span class="str">"turtle"</span>)
+
+BF  = rdflib.Namespace(<span class="str">"http://id.loc.gov/ontologies/bibframe/"</span>)
+MDR = rdflib.Namespace(<span class="str">"http://example.org/midrash#"</span>)
+DCTERMS = rdflib.Namespace(<span class="str">"http://purl.org/dc/terms/"</span>)
+RDFS = rdflib.RDFS
+
+<span class="cmt"># Find all compositions about Genesis</span>
+<span class="kw">for</span> work <span class="kw">in</span> g.subjects(BF.subject, MDR.Concept_Bereshit):
+    label = g.value(work, RDFS.label)
+    print(label)
+
+<span class="cmt"># Find all standalone entries for a given work with their catalog ids</span>
+work = MDR.Hibbur_BereshitRabbah
+<span class="kw">for</span> entry <span class="kw">in</span> g.objects(work, MDR.hasCatalogEntry):
+    db    = g.value(entry, MDR.inCatalog)
+    status = g.value(entry, MDR.coverageStatus)
+    db_label = g.value(db, RDFS.label)
+    <span class="cmt"># bf:identifiedBy is a blank node — get its rdf:value</span>
+    id_node = g.value(entry, BF.identifiedBy)
+    db_id = g.value(id_node, rdflib.RDF.value) <span class="kw">if</span> id_node <span class="kw">else</span> <span class="str">"—"</span>
+    print(db_label, status.fragment <span class="kw">if</span> status <span class="kw">else</span> <span class="str">"?"</span>, db_id)</code></pre>
+
+<h3>Running SPARQL queries</h3>
+<pre><code><span class="cmt"># In Python with rdflib</span>
+results = g.query(<span class="str">"""
+PREFIX mdr:  &lt;http://example.org/midrash#&gt;
+PREFIX bf:   &lt;http://id.loc.gov/ontologies/bibframe/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+SELECT ?work ?label WHERE {
+  ?work  mdr:memberOfFamily  mdr:Mishpacha_MidrashRabbahTorah ;
+         rdfs:label           ?label .
+  FILTER(lang(?label) = "he")
+}
+"""</span>)
+<span class="kw">for</span> row <span class="kw">in</span> results:
+    print(row.label)</code></pre>
+
+<p>For a full SPARQL endpoint, load the file into a triple store such as <strong>Apache Jena Fuseki</strong> (free, open source) or <strong>GraphDB</strong> (free tier available) and query via the SPARQL interface.</p>
+
+<h3>Extending the data</h3>
+<p>To add a new חיבור: create a new <code>mdr:Hibbur</code> individual with a <code>dcterms:identifier</code> (ID מערכת), a <code>rdfs:label</code>, a <code>bf:subject</code>, optionally a <code>mdr:memberOfFamily</code>, and one <code>mdr:IndexEntry</code> per catalog in which it appears, linked from the Hibbur via <code>mdr:hasCatalogEntry</code>. No schema changes are required.</p>
+
+<p>To add a new catalog: create a <code>mdr:Catalog</code> individual with a label. Then add <code>mdr:IndexEntry</code> nodes for each composition that appears in it, linked via <code>mdr:inCatalog</code> to the new catalog node, and via <code>mdr:hasCatalogEntry</code> from the relevant Hibburim.</p>
+
+<div class="info-box">
+  <strong>File statistics (midrash_ontology_bf.ttl, v6):</strong><br><br>
+  9,038 triples &nbsp;·&nbsp; valid Turtle (rdflib validated)<br><br>
+  <strong>Compositions:</strong> 158 Hibburim &nbsp;·&nbsp; 1 ManuscriptWitness (כת"י וינה 26:4)<br>
+  <strong>Coverage:</strong> 1,254 IndexEntries (Standalone + Subsumed + Absent) across 8 catalogs<br>
+  <strong>Authority:</strong> 84 Mazal nodes (NLI authority IDs) &nbsp;·&nbsp; 3 with ref label only (NLI ID pending)<br>
+  <strong>Families:</strong> 2 Mishpacha nodes (Midrash Rabbah · Tanhuma–Yelamdenu)<br>
+  <strong>Schemes:</strong> 3 SKOS ConceptSchemes (TanakhScheme · MishnahScheme · TalmudScheme) &nbsp;·&nbsp; 28 Concepts<br>
+  <strong>Subject links:</strong> <code>mdr:aboutScripture</code> (Tanakh works) &nbsp;·&nbsp; <code>mdr:aboutRabbinicText</code> (5 Mishnah/Talmud works)<br>
+  <strong>Deferred:</strong> 11 Halakhic Midrashim (unit 0) — incomplete source data, will be added in next version &nbsp;·&nbsp; 54 unresolved <code>mdr:subbedUnder</code> TODOs (complex parent chains, flagged as comments in TTL)
+</div>
+
+</main>
+
+<script>
+// Highlight active sidebar link on scroll
+const headings = document.querySelectorAll('h2[id], h3[id], div[id]');
+const links = document.querySelectorAll('nav#sidebar a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('nav#sidebar a[href="#' + e.target.id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+headings.forEach(h => observer.observe(h));
+</script>
+</body>
+</html>

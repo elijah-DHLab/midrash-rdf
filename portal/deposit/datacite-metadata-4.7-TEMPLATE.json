@@ -1,0 +1,93 @@
+{
+  "data": {
+    "type": "dois",
+    "attributes": {
+      "creators": [
+        {
+          "name": "TO BE COMPLETED",
+          "nameType": "Personal",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "https://orcid.org/TO-BE-COMPLETED",
+              "nameIdentifierScheme": "ORCID",
+              "schemeUri": "https://orcid.org"
+            }
+          ]
+        }
+      ],
+      "titles": [
+        {
+          "title": "Midrashic Compositions RDF Dataset"
+        }
+      ],
+      "publisher": {
+        "name": "TO BE COMPLETED: repository/publishing institution",
+        "lang": "en"
+      },
+      "publicationYear": 2026,
+      "types": {
+        "resourceTypeGeneral": "Dataset",
+        "resourceType": "RDF knowledge graph and ontology"
+      },
+      "version": "5.0.0",
+      "language": "en",
+      "descriptions": [
+        {
+          "description": "A BIBFRAME-aligned RDF knowledge graph describing midrashic compositions, families, inventory coverage, authority identifiers, and biblical/rabbinic referenced-text concepts.",
+          "descriptionType": "Abstract"
+        }
+      ],
+      "subjects": [
+        {
+          "subject": "Midrash"
+        },
+        {
+          "subject": "Jewish Studies"
+        },
+        {
+          "subject": "Digital Humanities"
+        },
+        {
+          "subject": "RDF"
+        },
+        {
+          "subject": "BIBFRAME"
+        },
+        {
+          "subject": "Knowledge Graph"
+        }
+      ],
+      "rightsList": [
+        {
+          "rights": "TO BE CHOSEN; recommended CC BY 4.0 or CC0 1.0",
+          "rightsUri": "TO-BE-COMPLETED"
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-07-20",
+          "dateType": "Created"
+        }
+      ],
+      "formats": [
+        "text/turtle",
+        "application/ld+json",
+        "application/rdf+xml",
+        "application/n-triples",
+        "application/trig",
+        "application/n-quads",
+        "text/csv"
+      ],
+      "alternateIdentifiers": [
+        {
+          "alternateIdentifier": "urn:uuid:88e452a1-0d5f-5ca7-8c09-441f9b34a0ba",
+          "alternateIdentifierType": "UUID"
+        }
+      ],
+      "relatedIdentifiers": [],
+      "doi": "10.XXXX/TO-BE-RESERVED",
+      "url": "https://TO-BE-COMPLETED.example/dataset-landing-page",
+      "schemaVersion": "http://datacite.org/schema/kernel-4"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+@prefix mdr: <http://example.org/midrash#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Replace the subject IRI and example.org namespace after choosing the permanent namespace.
+<https://TO-BE-COMPLETED.example/midrash/ontology> a owl:Ontology ;
+    dcterms:title "Midrashic Compositions Ontology"@en ;
+    dcterms:title "אונטולוגיה של חיבורים מדרשיים"@he ;
+    dcterms:description "BIBFRAME-aligned ontology and data model for midrashic compositions and catalog coverage."@en ;
+    dcterms:creator <https://orcid.org/TO-BE-COMPLETED> ;
+    dcterms:publisher <https://ror.org/TO-BE-COMPLETED> ;
+    dcterms:issued "2026-07-20"^^xsd:date ;
+    dcterms:modified "2026-07-20"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/TO-BE-COMPLETED/> ;
+    owl:versionInfo "5.0.0" ;
+    owl:versionIRI <https://TO-BE-COMPLETED.example/midrash/ontology/5.0.0> ;
+    vann:preferredNamespacePrefix "mdr" ;
+    vann:preferredNamespaceUri "https://TO-BE-COMPLETED.example/midrash#" .

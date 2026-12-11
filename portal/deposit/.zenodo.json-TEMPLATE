@@ -1,0 +1,27 @@
+{
+  "title": "Midrashic Compositions RDF Dataset",
+  "upload_type": "dataset",
+  "description": "A BIBFRAME-aligned RDF knowledge graph describing midrashic compositions, families, inventory coverage, authority identifiers, and biblical/rabbinic referenced-text concepts.",
+  "creators": [
+    {
+      "name": "TO BE COMPLETED",
+      "orcid": "TO-BE-COMPLETED",
+      "affiliation": "TO BE COMPLETED"
+    }
+  ],
+  "version": "5.0.0",
+  "publication_date": "2026-07-20",
+  "access_right": "open",
+  "license": "TO-BE-CHOSEN",
+  "keywords": [
+    "Midrash",
+    "Jewish Studies",
+    "Digital Humanities",
+    "RDF",
+    "BIBFRAME",
+    "Knowledge Graph"
+  ],
+  "language": "eng",
+  "related_identifiers": [],
+  "notes": "Before publication: replace example.org namespace; choose license; add all creators/ORCIDs and funders; reserve DOI and insert it into metadata files."
+}

@@ -1,0 +1,68 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix mdr: <http://example.org/midrash#> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Validation profile for Midrash RDF V5. It intentionally reports known
+# conflicts instead of silently resolving them.
+
+mdr:HibburShape a sh:NodeShape ;
+    sh:targetClass mdr:Hibbur ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 2 ; sh:uniqueLang true ; sh:languageIn ("en" "he") ] ;
+    sh:property [ sh:path mdr:hasCatalogEntry ; sh:minCount 1 ; sh:class mdr:IndexEntry ] ;
+    # One IndexEntry per inventory is expected, except for hypothetical compositions:
+    # where the source marks a cell <חיבור משוער> no IndexEntry is created, so those
+    # Hibburim legitimately carry fewer than eight.
+    sh:or ( [ sh:path mdr:attestationStatus ; sh:hasValue mdr:Hypothetical ]
+            [ sh:path mdr:hasCatalogEntry ; sh:minCount 8 ; sh:maxCount 8 ] ) ;
+    sh:severity sh:Warning ;
+    sh:message "Expected one IndexEntry for each of the eight inventories, unless the composition is mdr:Hypothetical."@en ;
+    # A composition may belong to several families (source sheet, "Family" column, 2026-12-01).
+    sh:property [ sh:path mdr:memberOfFamily ; sh:class mdr:Mishpacha ] ;
+    sh:property [ sh:path mdr:attestationStatus ; sh:maxCount 1 ; sh:class mdr:AttestationStatus ] ;
+    sh:sparql [
+       sh:message "dcterms:identifier is reused by another Hibbur."@en ;
+       sh:select """
+          SELECT $this WHERE {
+            $this dcterms:identifier ?id .
+            ?other a mdr:Hibbur ; dcterms:identifier ?id .
+            FILTER(?other != $this)
+          }
+       """
+    ] .
+
+mdr:IndexEntryShape a sh:NodeShape ;
+    sh:targetClass mdr:IndexEntry ;
+    sh:property [ sh:path mdr:inCatalog ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mdr:Catalog ] ;
+    sh:property [ sh:path mdr:coverageStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in (mdr:Standalone mdr:Subsumed mdr:Absent) ] ;
+    sh:property [ sh:path [ sh:inversePath mdr:hasCatalogEntry ] ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Each IndexEntry URI should belong to exactly one described resource."@en ] ;
+    sh:property [ sh:path mdr:subbedUnder ; sh:class mdr:IndexEntry ] .
+
+mdr:CatalogShape a sh:NodeShape ;
+    sh:targetClass mdr:Catalog ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 2 ; sh:uniqueLang true ; sh:languageIn ("en" "he") ] .
+
+mdr:MishpachaShape a sh:NodeShape ;
+    sh:targetClass mdr:Mishpacha ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 2 ; sh:uniqueLang true ; sh:languageIn ("en" "he") ] ;
+    # A sub-family has one parent family (mdr:subFamilyOf, 2026-12-01).
+    sh:property [ sh:path mdr:subFamilyOf ; sh:maxCount 1 ; sh:class mdr:Mishpacha ] .
+
+mdr:MazalShape a sh:NodeShape ;
+    sh:targetClass mdr:Mazal ;
+    sh:property [ sh:path mdr:inAuthorityFile ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mdr:AuthorityFile ] ;
+    sh:property [ sh:path bf:identifiedBy ; sh:minCount 1 ; sh:class bf:Identifier ] ;
+    sh:property [ sh:path [ sh:inversePath mdr:hasMazal ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Warning ] .
+
+mdr:ConceptShape a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [ sh:path skos:inScheme ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:ConceptScheme ] ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 2 ; sh:uniqueLang true ; sh:languageIn ("en" "he") ] ;
+    sh:property [ sh:path skos:broader ; sh:maxCount 1 ; sh:class skos:Concept ] .

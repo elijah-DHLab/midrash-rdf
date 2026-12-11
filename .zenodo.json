@@ -54,7 +54,7 @@
     },
     {
       "relation": "isSupplementedBy",
-      "identifier": "https://kashi-noam.github.io/midrash-rdf-v5/",
+      "identifier": "https://elijah-dhlab.github.io/midrash-rdf/portal/",
       "resource_type": "other",
       "scheme": "url"
     }

@@ -1,0 +1,9 @@
+uri,qname,label_en,label_he,entry_count
+http://example.org/midrash#Catalog_BialikLerner,mdr:Catalog_BialikLerner,Bialik-Lerner,מ. ביאליק-לרנר,158
+http://example.org/midrash#Catalog_EJ,mdr:Catalog_EJ,Encyclopaedia Judaica,"אנציקלופדיה יודאיקה (מ""ד הר)",157
+http://example.org/midrash#Catalog_Friedberg,mdr:Catalog_Friedberg,Friedberg,פרידברג,155
+http://example.org/midrash#Catalog_MRT,mdr:Catalog_MRT,Midrash Registration Table,טבלת רישום מדרשים,155
+http://example.org/midrash#Catalog_Reizel,mdr:Catalog_Reizel,Reizel,רייזל,155
+http://example.org/midrash#Catalog_Responsa,mdr:Catalog_Responsa,Responsa Project,"פרוייקט השו""ת",156
+http://example.org/midrash#Catalog_Strack,mdr:Catalog_Strack,Strack-Stemberger,שטראק-שטמברגר,157
+http://example.org/midrash#Catalog_Wikipedia,mdr:Catalog_Wikipedia,Wikipedia,ויקיפדיה,154

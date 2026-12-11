@@ -1,0 +1,109 @@
+{
+  "generated": "2026-07-26",
+  "validator": "Custom RDFLib structural checks equivalent to the supplied SHACL profile",
+  "source_file": "midrash_ontology_bf_V5.ttl",
+  "triple_count": 9584,
+  "conforms_for_publication": false,
+  "summary": {
+    "warning": 60,
+    "error": 15
+  },
+  "checks": [
+    {
+      "check": "Turtle syntax",
+      "passed": true,
+      "severity": "error",
+      "count": 0,
+      "detail": "Parsed successfully with RDFLib; 9,584 triples."
+    },
+    {
+      "check": "Persistent project namespace",
+      "passed": false,
+      "severity": "error",
+      "count": 0,
+      "detail": "Current namespace is http://example.org/midrash#; replace it with a controlled persistent HTTPS namespace."
+    },
+    {
+      "check": "Ontology metadata resource",
+      "passed": false,
+      "severity": "error",
+      "count": 0,
+      "detail": "No owl:Ontology resource with title, version, creators, dates, license and preferred namespace URI."
+    },
+    {
+      "check": "Explicit license",
+      "passed": false,
+      "severity": "error",
+      "count": 0,
+      "detail": "No explicit dataset/ontology license is present in the RDF."
+    },
+    {
+      "check": "Eight inventory links per Hibbur",
+      "passed": false,
+      "severity": "warning",
+      "count": 6,
+      "detail": "6 Hibbur resources have an inventory-link count other than eight. Hypothetical compositions are exempt: no IndexEntry is created where the source marks a cell <חיבור משוער>. Cells left empty in the source are likewise unmapped."
+    },
+    {
+      "check": "Exactly one coverage status per IndexEntry",
+      "passed": false,
+      "severity": "error",
+      "count": 3,
+      "detail": "3 IndexEntry resources have more than one coverage status."
+    },
+    {
+      "check": "Exactly one owner per IndexEntry URI",
+      "passed": false,
+      "severity": "error",
+      "count": 8,
+      "detail": "8 IndexEntry URIs are linked from more than one resource."
+    },
+    {
+      "check": "Unique Hibbur identifiers",
+      "passed": false,
+      "severity": "error",
+      "count": 1,
+      "detail": "1 identifier value is reused by more than one Hibbur."
+    },
+    {
+      "check": "No unresolved TODO relations",
+      "passed": false,
+      "severity": "warning",
+      "count": 54,
+      "detail": "54 unresolved subbedUnder TODO comments remain in the source."
+    },
+    {
+      "check": "Attestation status used in data",
+      "passed": true,
+      "severity": "warning",
+      "count": 0,
+      "detail": "All 159 Hibburim carry an explicit mdr:attestationStatus (157 Attested, 2 Hypothetical). Absence of the property is not used to mean anything."
+    },
+    {
+      "check": "Documentation version matches V5",
+      "passed": false,
+      "severity": "error",
+      "count": 0,
+      "detail": "The supplied V5 guide labels itself v6 in title/subtitle/statistics."
+    },
+    {
+      "check": "Guide SPARQL example uses existing family URI",
+      "passed": false,
+      "severity": "error",
+      "count": 0,
+      "detail": "Guide references mdr:Mishpacha_MidrashRabbahTorah, but the graph uses mdr:Mishpacha_MidrashRabbah."
+    },
+    {
+      "check": "Blank nodes documented",
+      "passed": true,
+      "severity": "info",
+      "count": 0,
+      "detail": "515 blank nodes are used for BIBFRAME identifier structures. This is legal RDF; their local labels are not stable identifiers."
+    }
+  ],
+  "notes": [
+    "RDF syntax validity is separate from research-data consistency.",
+    "No conflicting scholarly value was automatically changed.",
+    "The SHACL shapes are included in rdf/midrash-v5-shapes.ttl."
+  ]
+}

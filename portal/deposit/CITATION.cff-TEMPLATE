@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite the archived version and DOI."
+title: "Midrashic Compositions RDF Dataset"
+type: dataset
+version: "5.0.0"
+date-released: "2026-07-20"
+authors:
+  - family-names: "TO BE COMPLETED"
+    given-names: "TO BE COMPLETED"
+    orcid: "https://orcid.org/TO-BE-COMPLETED"
+identifiers:
+  - type: doi
+    value: "10.XXXX/TO-BE-RESERVED"
+repository-code: "TO-BE-COMPLETED"
+license: "TO-BE-CHOSEN"

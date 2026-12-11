@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resource xmlns="http://datacite.org/schema/kernel-4"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.7/metadata.xsd">
+  <identifier identifierType="DOI">10.XXXX/TO-BE-RESERVED</identifier>
+  <creators>
+    <creator>
+      <creatorName nameType="Personal">TO BE COMPLETED</creatorName>
+      <givenName>TO BE COMPLETED</givenName>
+      <familyName>TO BE COMPLETED</familyName>
+      <nameIdentifier nameIdentifierScheme="ORCID" schemeURI="https://orcid.org">https://orcid.org/TO-BE-COMPLETED</nameIdentifier>
+      <affiliation affiliationIdentifier="https://ror.org/TO-BE-COMPLETED" affiliationIdentifierScheme="ROR">TO BE COMPLETED</affiliation>
+    </creator>
+  </creators>
+  <titles>
+    <title xml:lang="en">Midrashic Compositions RDF Dataset</title>
+    <title titleType="TranslatedTitle" xml:lang="he">מאגר RDF של חיבורים מדרשיים</title>
+  </titles>
+  <publisher xml:lang="en">TO BE COMPLETED: repository/publishing institution</publisher>
+  <publicationYear>2026</publicationYear>
+  <resourceType resourceTypeGeneral="Dataset">RDF knowledge graph and ontology</resourceType>
+  <subjects>
+    <subject>Midrash</subject><subject>Jewish Studies</subject><subject>Digital Humanities</subject>
+    <subject>RDF</subject><subject>BIBFRAME</subject><subject>Knowledge Graph</subject>
+  </subjects>
+  <language>en</language>
+  <version>5.0.0</version>
+  <rightsList>
+    <rights rightsURI="TO-BE-COMPLETED">TO BE CHOSEN; recommended CC BY 4.0 or CC0 1.0</rights>
+  </rightsList>
+  <descriptions>
+    <description descriptionType="Abstract" xml:lang="en">A BIBFRAME-aligned RDF knowledge graph describing midrashic compositions, families, inventory coverage, authority identifiers, and biblical/rabbinic referenced-text concepts.</description>
+  </descriptions>
+  <dates><date dateType="Created">2026-07-20</date></dates>
+  <formats>
+    <format>text/turtle</format><format>application/ld+json</format><format>application/rdf+xml</format>
+    <format>application/n-triples</format><format>application/trig</format><format>application/n-quads</format><format>text/csv</format>
+  </formats>
+</resource>

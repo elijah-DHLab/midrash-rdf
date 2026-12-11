@@ -13,7 +13,7 @@ Maintained by the **Elijah DH Lab**.
 | **Version** | 1.0.0 — first public release |
 | **Archived at** | Zenodo — https://doi.org/10.5281/zenodo.25050309 |
 | **License** | CC BY 4.0 |
-| **Data portal** | https://kashi-noam.github.io/midrash-rdf-v5/ |
+| **Data portal** | https://elijah-dhlab.github.io/midrash-rdf/portal/ |
 
 ---
 
