@@ -1951,10 +1951,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   function home(){ const [w,h]=stageSize(); if(!w||!h){st.needFit=true; return;} const v=VB();
     if(w<600){ setK(Math.max(minK(),0.85),-(XL+BOXW/2),v.y,w/2,0); st.needFit=false; return; }
     fitTo(); }
-  function fitTo(bb){
+  function fitTo(bb, pad0){
     const [w,h]=stageSize(); if(!w||!h){st.needFit=true; return;}
     if(!bb){ st.k=minK(); applyT(); stageEl().scrollLeft=0; stageEl().scrollTop=0; placeCols(); }
-    else { const pad=60, bw=Math.max(bb[2]-bb[0],200)+2*pad, bh=Math.max(bb[3]-bb[1],200)+2*pad; setK(Math.min(K_MAX,Math.max(0.7,Math.min(w/bw,h/bh))),(bb[0]+bb[2])/2,(bb[1]+bb[3])/2,w/2,h/2); }
+    else { const pad=pad0==null? 60 : pad0, bw=Math.max(bb[2]-bb[0],200)+2*pad, bh=Math.max(bb[3]-bb[1],200)+2*pad; setK(Math.min(K_MAX,Math.max(0.7,Math.min(w/bw,h/bh))),(bb[0]+bb[2])/2,(bb[1]+bb[3])/2,w/2,h/2); }
     st.needFit=false;
   }
   function zoomAt(fk,cx,cy){const [wx,wy]=worldAt(cx,cy); setK(st.k*fk,wx,wy,cx,cy);}
@@ -2114,9 +2114,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       svg.querySelectorAll('.node.family.rg-partial').forEach(g=>{ xs.push(+g.dataset.x*1.06); ys.push(+g.dataset.top-40); });
       /* 2026-12-11 (Noam): also frame the lit referenced texts (Genesis for Vayehi), so they are on screen */
       const lit=[...svg.querySelectorAll('.node.concept:not(.dim)')];
-      if(lit.length){ xs[0]=x<0? x+60 : x-60; /* the inventory column gives way, so the labels stay readable */
+      if(lit.length){ xs[0]=x<0? 180 : -180; /* Genesis at one edge, the whole inventory column at the other (clear of the zoom slider) */
         lit.forEach(n=>{ let b; try{ b=n.getBBox(); }catch(e){ return; } if(!b.width&&!b.height) return; xs.push(b.x, b.x+b.width); ys.push(b.y, b.y+b.height); }); }
-      fitTo([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]);
+      fitTo([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)], lit.length? 24 : undefined);
     }
     function caption(){
       const frame=document.querySelector('#tab-graph .rg-frame'); if(!frame) return;
