@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Midrash RDF Ontology — Namespace Document</title>
+<meta name="description" content="Namespace document for the Midrashic Compositions RDF vocabulary (mdr:)."/>
+<link rel="alternate" type="text/turtle" href="ns.ttl" title="Ontology in Turtle"/>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--border:#2e3350;
+--text:#dde1f0;--muted:#7880a0;--muted2:#5a6180;--accent:#6c8efb;--accent2:#a78bfa;--cyan:#7ecfdf;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);
+color:var(--text);line-height:1.65;font-size:15px;padding:48px 24px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:1.7rem;color:var(--accent);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:6px}
+.ns{font-family:var(--mono);font-size:.82rem;color:var(--cyan);background:var(--surface2);
+padding:8px 12px;border-radius:5px;display:inline-block;margin:14px 0 30px;word-break:break-all}
+h2{font-size:1.15rem;color:var(--accent2);margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+p{margin-bottom:12px}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.85em;background:var(--surface2);padding:1px 5px;border-radius:3px;color:var(--cyan)}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.84rem}
+th{background:var(--surface2);color:var(--muted);text-align:left;padding:7px 10px;border:1px solid var(--border);
+font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+td{padding:7px 10px;border:1px solid var(--border);vertical-align:top}
+td code{white-space:nowrap}
+.note{border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--surface);
+border-radius:0 5px 5px 0;padding:12px 15px;margin:16px 0;font-size:.87rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.links a{background:var(--surface);border:1px solid var(--border);border-radius:5px;
+padding:9px 14px;text-decoration:none;font-size:.85rem}
+.links a:hover{border-color:var(--accent)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted2);font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Midrash RDF Ontology</h1>
+<p class="sub">Namespace document for the Midrashic Compositions RDF vocabulary</p>
+<div class="ns">https://elijah-dhlab.github.io/midrash-rdf/ns#</div>
+
+<p>This is the namespace document for the <code>mdr:</code> vocabulary, which describes midrashic
+compositions, their coverage in reference inventories of rabbinic literature, textual-family
+membership, authority identifiers, and scriptural and rabbinic referenced text indexing.</p>
+
+<p>The vocabulary is aligned with <a href="https://id.loc.gov/ontologies/bibframe/" target="_blank" rel="noopener">BIBFRAME</a>
+and <a href="https://www.w3.org/2004/02/skos/" target="_blank" rel="noopener">SKOS</a>. Domain terms are minted
+here only where no suitable term exists in those vocabularies.</p>
+
+<div class="links">
+  <a href="ns.ttl">Ontology (Turtle)</a>
+  <a href="portal/">Interactive data portal</a>
+</div>
+
+<div class="note">
+  <p><b>This namespace is version-independent.</b> A URI denotes an entity, not a release:
+  <code>mdr:Hibbur_AggadatBereshit</code> is the same composition in every version of the dataset.
+  URIs are never rewritten between releases. Corrections change the statements made about a
+  resource, never the resource's identifier.</p>
+</div>
+
+<h2>Classes</h2>
+<table>
+<thead><tr><th>Term</th><th>Superclass</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td><code>mdr:Hibbur</code></td><td><code>bf:Work</code></td><td>A discrete midrashic composition.</td></tr>
+<tr><td><code>mdr:Mishpacha</code></td><td><code>bf:Hub</code></td><td>A named grouping of related compositions.</td></tr>
+<tr><td><code>mdr:IndexEntry</code></td><td>—</td><td>How one composition is recorded, or confirmed absent, in one inventory. Not a subclass of <code>bf:Instance</code>.</td></tr>
+<tr><td><code>mdr:Catalog</code></td><td>—</td><td>An external inventory or reference work indexing midrashic compositions.</td></tr>
+<tr><td><code>mdr:Mazal</code></td><td>—</td><td>An authority identity record.</td></tr>
+<tr><td><code>mdr:AuthorityFile</code></td><td>—</td><td>A national or institutional authority file.</td></tr>
+<tr><td><code>mdr:CoverageStatus</code></td><td>—</td><td>Enumerated class: Standalone, Subsumed, Absent.</td></tr>
+<tr><td><code>mdr:AttestationStatus</code></td><td>—</td><td>Enumerated class: Attested, Hypothetical.</td></tr>
+</tbody>
+</table>
+
+<h2>Properties</h2>
+<table>
+<thead><tr><th>Term</th><th>Domain → Range</th><th>Superproperty</th></tr></thead>
+<tbody>
+<tr><td><code>mdr:hasCatalogEntry</code></td><td>Hibbur → IndexEntry</td><td>—</td></tr>
+<tr><td><code>mdr:catalogEntryFor</code></td><td>IndexEntry → Hibbur</td><td>—</td></tr>
+<tr><td><code>mdr:inCatalog</code></td><td>IndexEntry → Catalog</td><td>—</td></tr>
+<tr><td><code>mdr:coverageStatus</code></td><td>IndexEntry → CoverageStatus</td><td>—</td></tr>
+<tr><td><code>mdr:subbedUnder</code></td><td>IndexEntry → IndexEntry</td><td>—</td></tr>
+<tr><td><code>mdr:attestationStatus</code></td><td>Hibbur → AttestationStatus</td><td>—</td></tr>
+<tr><td><code>mdr:contains</code></td><td>Hibbur → Hibbur</td><td><code>bf:hasPart</code></td></tr>
+<tr><td><code>mdr:containedIn</code></td><td>Hibbur → Hibbur</td><td><code>bf:partOf</code></td></tr>
+<tr><td><code>mdr:memberOfFamily</code></td><td>Hibbur → Mishpacha</td><td><code>bf:relation</code></td></tr>
+<tr><td><code>mdr:hasFamilyMember</code></td><td>Mishpacha → Hibbur</td><td>—</td></tr>
+<tr><td><code>mdr:aboutScripture</code></td><td>Hibbur → skos:Concept</td><td><code>bf:subject</code></td></tr>
+<tr><td><code>mdr:aboutRabbinicText</code></td><td>Hibbur → skos:Concept</td><td><code>bf:subject</code></td></tr>
+<tr><td><code>mdr:hasMazal</code></td><td>Hibbur → Mazal</td><td>—</td></tr>
+<tr><td><code>mdr:inAuthorityFile</code></td><td>Mazal → AuthorityFile</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h2>Dataset</h2>
+<p>The vocabulary is used by the <b>Midrashic Compositions RDF Dataset</b>, archived on Zenodo with a
+persistent DOI. Full technical documentation — modelling decisions, URI conventions and SPARQL
+recipes — is distributed with the dataset.</p>
+
+<footer>
+  Midrash RDF Ontology · Namespace document<br/>
+  Maintained alongside the Midrashic Compositions RDF Dataset.
+</footer>
+
+</div>
+</body>
+</html>
